@@ -36,6 +36,9 @@ __pycache__/
 .venv/
 venv/
 
+# Local App Data (macOS dev storage)
+.speaking-data/
+
 # Editors
 .vscode/
 .idea/

@@ -24,6 +24,7 @@ public final class NuanceAxesStore {
     public var query: String = ""
     public var isSearchVisible: Bool = false
     public var selected: SelectedAxisStop? = nil
+    public var expandedAxisId: String? = nil
 
     public init() {}
 
@@ -90,6 +91,18 @@ public final class NuanceAxesStore {
         return (axis, idx, axis.stops[idx], phrase)
     }
 
+    public func toggleAxis(_ axisId: String) {
+        if expandedAxisId == axisId {
+            expandedAxisId = nil
+        } else {
+            expandedAxisId = axisId
+        }
+    }
+
+    public func isAxisExpanded(_ axisId: String) -> Bool {
+        expandedAxisId == axisId
+    }
+
     public func select(axisId: String, phraseId: String, tts: TTSService? = nil) {
         tts?.stop()
         let candidate = SelectedAxisStop(axisId: axisId, phraseId: phraseId)
@@ -97,12 +110,14 @@ public final class NuanceAxesStore {
             selected = nil
         } else {
             selected = candidate
+            expandedAxisId = axisId
         }
     }
 
     public func selectStop(axisId: String, phraseId: String, tts: TTSService? = nil) {
         tts?.stop()
         selected = SelectedAxisStop(axisId: axisId, phraseId: phraseId)
+        expandedAxisId = axisId
     }
 
     public func closeInspector(tts: TTSService? = nil) {
@@ -130,6 +145,7 @@ public final class NuanceAxesStore {
     public func resetToRoot(tts: TTSService? = nil) {
         tts?.stop()
         selected = nil
+        expandedAxisId = nil
         clearFilters()
     }
 

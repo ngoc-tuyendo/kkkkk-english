@@ -11,7 +11,6 @@ public struct NuanceStopInspectorView: View {
     public let ttsRate: Double
     public let preferredVoiceId: String?
     public let paletteResolver: (VerbID) -> DomainPalette
-    public let onSelectRate: (Double) -> Void
     public let onSelectNeighbor: (String) -> Void
     public let onClose: () -> Void
 
@@ -183,12 +182,28 @@ public struct NuanceStopInspectorView: View {
 
                     // Part 2 & 3: Ví dụ đời thường 2 vế (Ôn chéo) + Nút loa phát âm (en-US)
                     VStack(alignment: .leading, spacing: 12) {
+                        let utteranceId = "axis-\(axis.id)-\(phrase.id)"
+                        let speaking = tts.isSpeaking && tts.activeUtteranceId == utteranceId
+
                         HStack(spacing: 8) {
                             Text("VÍ DỤ 2 VẾ (ÔN CHÉO)")
                                 .font(AppTheme.FontStyle.microHeader)
                                 .foregroundStyle(AppTheme.textMuted)
                             LogicChipBadge(logic: phrase.example.logicType)
                             Spacer()
+                            IconActionButton(
+                                systemName: speaking ? "stop.fill" : "speaker.wave.2.fill",
+                                label: speaking ? "Stop" : "Listen",
+                                isActive: speaking,
+                                size: 32
+                            ) {
+                                tts.speak(
+                                    text: phrase.example.fullSentenceEn,
+                                    rateMultiplier: ttsRate,
+                                    preferredVoiceId: preferredVoiceId,
+                                    utteranceId: utteranceId
+                                )
+                            }
                         }
 
                         Text(highlightedCrossSentence)
@@ -215,44 +230,6 @@ public struct NuanceStopInspectorView: View {
                                     .foregroundStyle(AppTheme.textMuted)
                                     .lineLimit(1)
                             }
-                        }
-
-                        Rectangle()
-                            .fill(AppTheme.divider)
-                            .frame(height: 1)
-
-                        // Audio Controls (en-US TTS)
-                        HStack(spacing: 8) {
-                            let utteranceId = "axis-\(axis.id)-\(phrase.id)"
-                            let speaking = tts.isSpeaking && tts.activeUtteranceId == utteranceId
-
-                            Button {
-                                tts.speak(
-                                    text: phrase.example.fullSentenceEn,
-                                    rateMultiplier: ttsRate,
-                                    preferredVoiceId: preferredVoiceId,
-                                    utteranceId: utteranceId
-                                )
-                            } label: {
-                                HStack(spacing: 6) {
-                                    Image(systemName: speaking ? "stop.fill" : "speaker.wave.2.fill")
-                                        .font(.system(size: 12, weight: .bold))
-                                    Text(speaking ? "Stop" : "Listen (en-US)")
-                                        .font(AppTheme.FontStyle.control)
-                                }
-                                .foregroundStyle(speaking ? AppTheme.accent : AppTheme.primaryCtaText)
-                                .padding(.horizontal, 12)
-                                .frame(height: 32)
-                                .background(
-                                    RoundedRectangle(cornerRadius: AppTheme.Radius.sm, style: .continuous)
-                                        .fill(speaking ? AppTheme.selectedBg : AppTheme.primaryCtaBg)
-                                )
-                            }
-                            .buttonStyle(.plain)
-
-                            Spacer()
-
-                            TTSRateSelector(selectedRate: ttsRate, onSelect: onSelectRate)
                         }
                     }
                     .padding(14)

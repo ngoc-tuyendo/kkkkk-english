@@ -58,6 +58,9 @@
       "items": {
         "$ref": "#/$defs/NuanceAxis"
       }
+    },
+    "academic": {
+      "$ref": "#/$defs/AcademicPack"
     }
   },
   "$defs": {
@@ -435,6 +438,232 @@
           "items": {
             "$ref": "#/$defs/NuanceAxisStop"
           }
+        }
+      }
+    },
+    "AcademicSlot": {
+      "type": "string",
+      "enum": ["opener", "core", "closer"]
+    },
+    "AcademicContext": {
+      "type": "string",
+      "enum": ["presentation", "qa"]
+    },
+    "AcademicChunkGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "slot", "title", "subtitleVi", "icon"],
+      "properties": {
+        "id": { "$ref": "#/$defs/KebabId" },
+        "slot": { "$ref": "#/$defs/AcademicSlot" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "subtitleVi": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "icon": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:\\.[a-z0-9]+)*$",
+          "minLength": 2,
+          "maxLength": 64
+        }
+      }
+    },
+    "AcademicChunk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "slot", "groupId", "template", "spokenForm", "grammarTag", "meaningVi", "nuanceNote"],
+      "properties": {
+        "id": { "$ref": "#/$defs/KebabId" },
+        "slot": { "$ref": "#/$defs/AcademicSlot" },
+        "groupId": { "$ref": "#/$defs/KebabId" },
+        "template": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "spokenForm": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "grammarTag": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "meaningVi": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "nuanceNote": { "type": "string", "minLength": 2, "maxLength": 260 },
+        "defaultX": { "type": ["string", "null"], "maxLength": 80 },
+        "defaultY": { "type": ["string", "null"], "maxLength": 80 }
+      }
+    },
+    "AcademicExample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "openerId", "coreId", "closerId", "openerSpan", "coreSpan", "closerSpan", "fullEn", "fullVi"],
+      "properties": {
+        "id": { "$ref": "#/$defs/KebabId" },
+        "openerId": { "$ref": "#/$defs/KebabId" },
+        "coreId": { "$ref": "#/$defs/KebabId" },
+        "closerId": { "$ref": "#/$defs/KebabId" },
+        "openerSpan": { "type": "string", "minLength": 2 },
+        "coreSpan": { "type": "string", "minLength": 2 },
+        "closerSpan": { "type": "string", "minLength": 2 },
+        "fullEn": { "type": "string", "minLength": 12 },
+        "fullVi": { "type": "string", "minLength": 8 }
+      }
+    },
+    "AcademicFormula": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "context",
+        "order",
+        "title",
+        "subtitleVi",
+        "triggerVi",
+        "icon",
+        "openerGroupIds",
+        "coreGroupIds",
+        "closerGroupIds",
+        "examples"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/KebabId" },
+        "context": { "$ref": "#/$defs/AcademicContext" },
+        "order": { "type": "integer", "minimum": 1 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "subtitleVi": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "triggerVi": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "icon": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:\\.[a-z0-9]+)*$",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "openerGroupIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/KebabId" }
+        },
+        "coreGroupIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/KebabId" }
+        },
+        "closerGroupIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/KebabId" }
+        },
+        "examples": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/AcademicExample" }
+        }
+      }
+    },
+    "AcademicQAPrompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "formulaId",
+        "roleLabel",
+        "questionEn",
+        "questionVi",
+        "modelAnswerEn",
+        "modelAnswerVi",
+        "openerSpan",
+        "coreSpan",
+        "closerSpan",
+        "tipVi"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/KebabId" },
+        "formulaId": { "$ref": "#/$defs/KebabId" },
+        "roleLabel": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "questionEn": { "type": "string", "minLength": 8 },
+        "questionVi": { "type": "string", "minLength": 6 },
+        "modelAnswerEn": { "type": "string", "minLength": 12 },
+        "modelAnswerVi": { "type": "string", "minLength": 8 },
+        "openerSpan": { "type": "string", "minLength": 2 },
+        "coreSpan": { "type": "string", "minLength": 2 },
+        "closerSpan": { "type": "string", "minLength": 2 },
+        "tipVi": { "type": "string", "minLength": 4, "maxLength": 220 }
+      }
+    },
+    "AcademicFlowStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stageLabel",
+        "formulaId",
+        "lineEn",
+        "lineVi",
+        "openerSpan",
+        "coreSpan",
+        "closerSpan"
+      ],
+      "properties": {
+        "stageLabel": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "formulaId": { "$ref": "#/$defs/KebabId" },
+        "lineEn": { "type": "string", "minLength": 12 },
+        "lineVi": { "type": "string", "minLength": 8 },
+        "openerSpan": { "type": "string", "minLength": 2 },
+        "coreSpan": { "type": "string", "minLength": 2 },
+        "closerSpan": { "type": "string", "minLength": 2 }
+      }
+    },
+    "AcademicFlowSprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "context", "subtitleVi", "steps"],
+      "properties": {
+        "id": { "$ref": "#/$defs/KebabId" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "context": { "$ref": "#/$defs/AcademicContext" },
+        "subtitleVi": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "steps": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "$ref": "#/$defs/AcademicFlowStep" }
+        }
+      }
+    },
+    "AcademicDomainPreset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "slotX", "slotY", "subject"],
+      "properties": {
+        "id": { "$ref": "#/$defs/KebabId" },
+        "label": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "topic": { "type": ["string", "null"], "maxLength": 60 },
+        "slotX": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "slotY": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "condition": { "type": ["string", "null"], "maxLength": 60 }
+      }
+    },
+    "AcademicPack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["groups", "chunks", "formulas", "qaPrompts", "flowSprints", "domainPresets"],
+      "properties": {
+        "groups": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/$defs/AcademicChunkGroup" }
+        },
+        "chunks": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/$defs/AcademicChunk" }
+        },
+        "formulas": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/AcademicFormula" }
+        },
+        "qaPrompts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AcademicQAPrompt" }
+        },
+        "flowSprints": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AcademicFlowSprint" }
+        },
+        "domainPresets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AcademicDomainPreset" }
         }
       }
     },

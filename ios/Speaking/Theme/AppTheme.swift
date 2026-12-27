@@ -169,13 +169,13 @@ public struct DomainPalette: Sendable {
 // MARK: - Universal Design System Tokens (ui_ux.md §2)
 
 public enum AppTheme {
-    // §2.1 Neutral Surfaces
+    // §2.1 Neutral Surfaces (translucent glass for ambient wallpaper per ui_ux.md)
     public static let pageBg = Color.adaptive(light: 0xF8FAFC, dark: 0x020617)
-    public static let cardBg = Color.adaptive(light: 0xFFFFFF, lightAlpha: 0.96, dark: 0x0F172A, darkAlpha: 0.94)
-    public static let barBg = Color.adaptive(light: 0xFFFFFF, lightAlpha: 0.92, dark: 0x0F172A, darkAlpha: 0.90)
-    public static let subtleBg = Color.adaptive(light: 0xF1F5F9, lightAlpha: 0.92, dark: 0x1E293B, darkAlpha: 0.86)
-    public static let nestedBg = Color.adaptive(light: 0xF8FAFC, lightAlpha: 0.82, dark: 0x1E293B, darkAlpha: 0.52)
-    public static let inputBg = Color.adaptive(light: 0xFFFFFF, lightAlpha: 0.96, dark: 0x020617, darkAlpha: 0.90)
+    public static let cardBg = Color.adaptive(light: 0xFFFFFF, lightAlpha: 0.84, dark: 0x0F172A, darkAlpha: 0.80)
+    public static let barBg = Color.adaptive(light: 0xFFFFFF, lightAlpha: 0.86, dark: 0x0F172A, darkAlpha: 0.84)
+    public static let subtleBg = Color.adaptive(light: 0xF1F5F9, lightAlpha: 0.84, dark: 0x1E293B, darkAlpha: 0.78)
+    public static let nestedBg = Color.adaptive(light: 0xF8FAFC, lightAlpha: 0.76, dark: 0x1E293B, darkAlpha: 0.52)
+    public static let inputBg = Color.adaptive(light: 0xFFFFFF, lightAlpha: 0.90, dark: 0x020617, darkAlpha: 0.84)
     public static let backdrop = Color.hex(0x020617, alpha: 0.50)
 
     // §2.1 Borders & Dividers

@@ -318,7 +318,190 @@ public enum DataValidator {
             }
         }
 
+        // Academic Pack integrity (optional extension field)
+        if let academic = pack.academic {
+            validateAcademicPack(academic, errors: &errors)
+        }
+
         return DataValidationReport(errors: errors, warnings: warnings)
+    }
+
+    private static func validateAcademicPack(_ academic: AcademicPack, errors: inout [String]) {
+        var groupMap: [String: AcademicChunkGroup] = [:]
+        for group in academic.groups {
+            if !matches(kebabRegex, group.id) {
+                errors.append("[Rule 2] Invalid academic group id '\(group.id)'.")
+                continue
+            }
+            if groupMap[group.id] != nil {
+                errors.append("[Rule 2] Duplicate academic group id '\(group.id)'.")
+                continue
+            }
+            if !matches(sfSymbolRegex, group.icon) {
+                errors.append("[Rule 7] Academic group '\(group.id)' has invalid SF Symbol '\(group.icon)'.")
+            }
+            if group.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+                group.subtitleVi.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                errors.append("[Rule 7] Academic group '\(group.id)' has empty required fields.")
+            }
+            groupMap[group.id] = group
+        }
+
+        var chunkMap: [String: AcademicChunk] = [:]
+        for chunk in academic.chunks {
+            if !matches(kebabRegex, chunk.id) {
+                errors.append("[Rule 2] Invalid academic chunk id '\(chunk.id)'.")
+                continue
+            }
+            if chunkMap[chunk.id] != nil {
+                errors.append("[Rule 2] Duplicate academic chunk id '\(chunk.id)'.")
+                continue
+            }
+            guard let group = groupMap[chunk.groupId] else {
+                errors.append("[Rule 5] Academic chunk '\(chunk.id)' references missing group '\(chunk.groupId)'.")
+                continue
+            }
+            if group.slot != chunk.slot {
+                errors.append("[Rule 5] Academic chunk '\(chunk.id)' slot mismatches group '\(group.id)'.")
+            }
+            if chunk.template.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+                chunk.spokenForm.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+                chunk.meaningVi.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                errors.append("[Rule 7] Academic chunk '\(chunk.id)' has empty required fields.")
+            }
+            chunkMap[chunk.id] = chunk
+        }
+
+        func checkThreeSpans(label: String, text: String, opener: String, core: String, closer: String) {
+            let entries: [(String, String)] = [
+                ("openerSpan", opener),
+                ("coreSpan", core),
+                ("closerSpan", closer)
+            ]
+            var found: [(String, Range<String.Index>)] = []
+            for (name, span) in entries {
+                let ranges = exactRanges(of: span, in: text)
+                if ranges.count != 1 {
+                    errors.append("[Rule 4] \(label) \(name) matched \(ranges.count) times (must be 1).")
+                } else {
+                    found.append((name, ranges[0]))
+                }
+            }
+            if found.count == 3 {
+                for i in 0..<3 {
+                    for j in (i + 1)..<3 {
+                        if rangesOverlap(found[i].1, found[j].1) {
+                            errors.append("[Rule 4] \(label) \(found[i].0) and \(found[j].0) overlap.")
+                        }
+                    }
+                }
+            }
+        }
+
+        var formulaMap: [String: AcademicFormula] = [:]
+        var exampleIds = Set<String>()
+        for formula in academic.formulas {
+            if !matches(kebabRegex, formula.id) {
+                errors.append("[Rule 2] Invalid academic formula id '\(formula.id)'.")
+                continue
+            }
+            if formulaMap[formula.id] != nil {
+                errors.append("[Rule 2] Duplicate academic formula id '\(formula.id)'.")
+                continue
+            }
+            if !matches(sfSymbolRegex, formula.icon) {
+                errors.append("[Rule 7] Academic formula '\(formula.id)' has invalid SF Symbol '\(formula.icon)'.")
+            }
+            for slot in AcademicSlot.allCases {
+                let gids = formula.groupIds(for: slot)
+                if gids.isEmpty {
+                    errors.append("[Rule 5] Academic formula '\(formula.id)' missing groups for slot '\(slot.rawValue)'.")
+                }
+                for gid in gids {
+                    if let g = groupMap[gid] {
+                        if g.slot != slot {
+                            errors.append("[Rule 5] Academic formula '\(formula.id)' group '\(gid)' mismatches slot '\(slot.rawValue)'.")
+                        }
+                    } else {
+                        errors.append("[Rule 5] Academic formula '\(formula.id)' references missing group '\(gid)'.")
+                    }
+                }
+            }
+            if formula.examples.isEmpty {
+                errors.append("[Rule 7] Academic formula '\(formula.id)' must have >= 1 example.")
+            }
+            for ex in formula.examples {
+                if !matches(kebabRegex, ex.id) {
+                    errors.append("[Rule 2] Invalid academic example id '\(ex.id)'.")
+                }
+                if !exampleIds.insert(ex.id).inserted {
+                    errors.append("[Rule 2] Duplicate academic example id '\(ex.id)'.")
+                }
+                for slot in AcademicSlot.allCases {
+                    let cid = ex.chunkId(for: slot)
+                    if let ch = chunkMap[cid] {
+                        if ch.slot != slot {
+                            errors.append("[Rule 5] Academic example '\(ex.id)' chunk '\(cid)' has wrong slot.")
+                        }
+                    } else {
+                        errors.append("[Rule 5] Academic example '\(ex.id)' references missing chunk '\(cid)'.")
+                    }
+                }
+                checkThreeSpans(
+                    label: "Academic example '\(ex.id)'",
+                    text: ex.fullEn,
+                    opener: ex.openerSpan,
+                    core: ex.coreSpan,
+                    closer: ex.closerSpan
+                )
+            }
+            formulaMap[formula.id] = formula
+        }
+
+        var promptIds = Set<String>()
+        for prompt in academic.qaPrompts {
+            if !matches(kebabRegex, prompt.id) {
+                errors.append("[Rule 2] Invalid academic qaPrompt id '\(prompt.id)'.")
+            }
+            if !promptIds.insert(prompt.id).inserted {
+                errors.append("[Rule 2] Duplicate academic qaPrompt id '\(prompt.id)'.")
+            }
+            if formulaMap[prompt.formulaId] == nil {
+                errors.append("[Rule 5] Academic qaPrompt '\(prompt.id)' references missing formula '\(prompt.formulaId)'.")
+            }
+            checkThreeSpans(
+                label: "Academic qaPrompt '\(prompt.id)'",
+                text: prompt.modelAnswerEn,
+                opener: prompt.openerSpan,
+                core: prompt.coreSpan,
+                closer: prompt.closerSpan
+            )
+        }
+
+        var sprintIds = Set<String>()
+        for sprint in academic.flowSprints {
+            if !matches(kebabRegex, sprint.id) {
+                errors.append("[Rule 2] Invalid academic flowSprint id '\(sprint.id)'.")
+            }
+            if !sprintIds.insert(sprint.id).inserted {
+                errors.append("[Rule 2] Duplicate academic flowSprint id '\(sprint.id)'.")
+            }
+            if sprint.steps.count != 3 {
+                errors.append("[Rule 6] Academic flowSprint '\(sprint.id)' must have exactly 3 steps.")
+            }
+            for (idx, step) in sprint.steps.enumerated() {
+                if formulaMap[step.formulaId] == nil {
+                    errors.append("[Rule 5] Academic flowSprint '\(sprint.id)' step[\(idx)] references missing formula '\(step.formulaId)'.")
+                }
+                checkThreeSpans(
+                    label: "Academic flowSprint '\(sprint.id)' step[\(idx)]",
+                    text: step.lineEn,
+                    opener: step.openerSpan,
+                    core: step.coreSpan,
+                    closer: step.closerSpan
+                )
+            }
+        }
     }
 
     // MARK: - Span Helpers (Shared with Highlighting Engine)

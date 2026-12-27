@@ -3,13 +3,28 @@ import Observation
 
 // MARK: - Multi-Dimensional Filter State (spec.md §5.1)
 
+public enum MasteryFilter: String, Equatable, Hashable, CaseIterable, Sendable {
+    case unmastered
+    case mastered
+}
+
 public struct SpectrumFilter: Equatable, Hashable, Sendable {
     public var tier: Int? = nil           // nil = All, 1 = Tier 1 (80/20), 2 = Tier 2
     public var verb: VerbID? = nil
     public var shape: LaneShape? = nil
     public var onlyVIngTrap: Bool = false
-    public var onlyUnmastered: Bool = false
+    public var mastery: MasteryFilter? = nil
     public var query: String = ""
+
+    public var onlyUnmastered: Bool {
+        get { mastery == .unmastered }
+        set { mastery = newValue ? .unmastered : (mastery == .unmastered ? nil : mastery) }
+    }
+
+    public var onlyMastered: Bool {
+        get { mastery == .mastered }
+        set { mastery = newValue ? .mastered : (mastery == .mastered ? nil : mastery) }
+    }
 
     public init(
         tier: Int? = nil,
@@ -17,13 +32,14 @@ public struct SpectrumFilter: Equatable, Hashable, Sendable {
         shape: LaneShape? = nil,
         onlyVIngTrap: Bool = false,
         onlyUnmastered: Bool = false,
+        mastery: MasteryFilter? = nil,
         query: String = ""
     ) {
         self.tier = tier
         self.verb = verb
         self.shape = shape
         self.onlyVIngTrap = onlyVIngTrap
-        self.onlyUnmastered = onlyUnmastered
+        self.mastery = mastery ?? (onlyUnmastered ? .unmastered : nil)
         self.query = query
     }
 
@@ -31,7 +47,7 @@ public struct SpectrumFilter: Equatable, Hashable, Sendable {
         tier != nil ||
         verb != nil ||
         onlyVIngTrap ||
-        onlyUnmastered ||
+        mastery != nil ||
         !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
@@ -51,6 +67,7 @@ public final class SpectrumStore {
     public var selectedId: String? = nil
     public var isClause2Revealed: Bool = false
     public var scrollToPhraseId: String? = nil
+    public var expandedLaneId: String? = nil
 
     private var cachedSearchIndex: [String: String] = [:]
     private var indexedPhraseCount: Int = -1
@@ -95,7 +112,14 @@ public final class SpectrumStore {
             if let tier = filter.tier, phrase.tier != tier { continue }
             if let verb = filter.verb, phrase.verb != verb { continue }
             if filter.onlyVIngTrap && !phrase.vIngTrap { continue }
-            if filter.onlyUnmastered && masteredIds.contains(phrase.id) { continue }
+            switch filter.mastery {
+            case .unmastered:
+                if masteredIds.contains(phrase.id) { continue }
+            case .mastered:
+                if !masteredIds.contains(phrase.id) { continue }
+            case nil:
+                break
+            }
             if !normalizedQuery.isEmpty {
                 let haystack = cachedSearchIndex[phrase.id] ?? ""
                 if !haystack.contains(normalizedQuery) { continue }
@@ -150,6 +174,18 @@ public final class SpectrumStore {
 
     // MARK: - Actions
 
+    public func toggleLane(_ laneId: String) {
+        if expandedLaneId == laneId {
+            expandedLaneId = nil
+        } else {
+            expandedLaneId = laneId
+        }
+    }
+
+    public func isLaneExpanded(_ laneId: String) -> Bool {
+        expandedLaneId == laneId
+    }
+
     public func selectPhrase(_ id: String?, tts: TTSService? = nil) {
         tts?.stop()
         if selectedId == id {
@@ -174,8 +210,16 @@ public final class SpectrumStore {
     /// Jumps from the currently selected phrase to its cross-verb target phrase,
     /// relaxing any incompatible filters so the target card is guaranteed to be visible.
     public func jumpToPartner(in dataset: MergedDataset, masteredIds: Set<String>, tts: TTSService? = nil) {
-        guard let current = selectedPhrase(in: dataset),
-              let target = dataset.phraseMap[current.example.targetId] else {
+        guard let current = selectedPhrase(in: dataset) else {
+            return
+        }
+        focusPhrase(current.example.targetId, in: dataset, masteredIds: masteredIds, tts: tts)
+    }
+
+    /// Focuses any phrase in Spectrum: relaxes incompatible filters, expands its lane,
+    /// selects it, and sets scrollToPhraseId.
+    public func focusPhrase(_ phraseId: String, in dataset: MergedDataset, masteredIds: Set<String>, tts: TTSService? = nil) {
+        guard let target = dataset.phraseMap[phraseId] else {
             return
         }
         tts?.stop()
@@ -190,8 +234,10 @@ public final class SpectrumStore {
         if filter.onlyVIngTrap && !target.vIngTrap {
             filter.onlyVIngTrap = false
         }
-        if filter.onlyUnmastered && masteredIds.contains(target.id) {
-            filter.onlyUnmastered = false
+        if filter.mastery == .unmastered && masteredIds.contains(target.id) {
+            filter.mastery = nil
+        } else if filter.mastery == .mastered && !masteredIds.contains(target.id) {
+            filter.mastery = nil
         }
         if !filter.query.isEmpty {
             filter.query = ""
@@ -206,6 +252,12 @@ public final class SpectrumStore {
 
         selectedId = target.id
         isClause2Revealed = false
+        let targetLanes = dataset.laneIdsByPhrase[target.id] ?? []
+        if let currentExpanded = expandedLaneId, targetLanes.contains(currentExpanded) {
+            // Keep current lane expanded if target is in the same lane
+        } else if let firstTargetLane = targetLanes.first {
+            expandedLaneId = firstTargetLane
+        }
         scrollToPhraseId = target.id
     }
 
@@ -222,6 +274,7 @@ public final class SpectrumStore {
         tts?.stop()
         selectedId = nil
         isClause2Revealed = false
+        expandedLaneId = nil
         isSearchVisible = false
         filter = SpectrumFilter()
     }

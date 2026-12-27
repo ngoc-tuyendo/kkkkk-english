@@ -158,7 +158,7 @@ public struct StudioTabView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
-        .background(AppTheme.pageBg)
+        .background(Color.clear)
     }
 
     // MARK: - Focus Stage (Pipeline + Active Recall Sentence + Controls)
@@ -173,18 +173,16 @@ public struct StudioTabView: View {
                         .foregroundStyle(AppTheme.textPrimary)
                         .lineLimit(2)
                     Spacer()
-                    Button {
+                    IconActionButton(
+                        systemName: engine.isHideMode ? "eye.slash" : "eye",
+                        label: engine.isHideMode ? "Recall" : "Open",
+                        isActive: engine.isHideMode,
+                        size: 32
+                    ) {
                         withAnimation(AppTheme.Motion.quick) {
                             engine.isHideMode.toggle()
                         }
-                    } label: {
-                        Label(
-                            engine.isHideMode ? "Recall" : "Open",
-                            systemImage: engine.isHideMode ? "eye.slash" : "eye"
-                        )
-                        .font(AppTheme.FontStyle.control)
                     }
-                    .buttonStyle(SubtlePressPillButtonStyle())
                 }
 
                 VStack(spacing: 8) {
@@ -283,37 +281,23 @@ public struct StudioTabView: View {
                     .fill(AppTheme.divider)
                     .frame(height: 1)
 
-                // Audio + Speed + Vietnamese Toggle
+                // Audio + Vietnamese Toggle
                 HStack(spacing: 8) {
                     let utteranceId = "studio-\(item.id)"
                     let speaking = tts.isSpeaking && tts.activeUtteranceId == utteranceId
 
-                    Button {
+                    IconActionButton(
+                        systemName: speaking ? "stop.fill" : "speaker.wave.2.fill",
+                        label: speaking ? "Stop" : "Listen",
+                        isActive: speaking,
+                        size: 32
+                    ) {
                         tts.speak(
                             text: item.fullEn,
                             rateMultiplier: repository.settings.ttsRate,
                             preferredVoiceId: repository.settings.preferredVoiceId,
                             utteranceId: utteranceId
                         )
-                    } label: {
-                        HStack(spacing: 6) {
-                            Image(systemName: speaking ? "stop.fill" : "speaker.wave.2.fill")
-                                .font(.system(size: 12, weight: .bold))
-                            Text(speaking ? "Stop" : "Listen")
-                                .font(AppTheme.FontStyle.control)
-                        }
-                        .foregroundStyle(speaking ? AppTheme.accent : AppTheme.textPrimary)
-                        .padding(.horizontal, 12)
-                        .frame(height: 32)
-                        .background(
-                            RoundedRectangle(cornerRadius: AppTheme.Radius.sm, style: .continuous)
-                                .fill(speaking ? AppTheme.selectedBg : AppTheme.subtleBg)
-                        )
-                    }
-                    .buttonStyle(.plain)
-
-                    TTSRateSelector(selectedRate: repository.settings.ttsRate) { rate in
-                        repository.updateSettings { $0.ttsRate = rate }
                     }
 
                     Spacer()

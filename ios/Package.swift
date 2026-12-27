@@ -27,7 +27,9 @@ let package = Package(
                 "Info.plist"
             ],
             resources: [
-                .copy("Resources/seed_data.json")
+                .copy("Resources/seed_data.json"),
+                .copy("Resources/background.jpg"),
+                .copy("Resources/app_icon.png")
             ]
         ),
         .executableTarget(

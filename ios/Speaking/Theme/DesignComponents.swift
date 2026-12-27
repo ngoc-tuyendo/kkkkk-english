@@ -1,5 +1,10 @@
 import SwiftUI
 import UniformTypeIdentifiers
+#if os(iOS)
+import UIKit
+#elseif os(macOS)
+import AppKit
+#endif
 
 // MARK: - Generic JSON Backup FileDocument (for iOS/macOS fileExporter & fileImporter)
 
@@ -20,15 +25,185 @@ public struct BackupJSONDocument: FileDocument {
     }
 }
 
-// MARK: - App Background View (Solid Neutral Canvas)
+// MARK: - App Background View (Ambient Wallpaper + Adaptive Veil per ui_ux.md §1 & §2.1)
 
 public struct AppBackgroundView: View {
-    public init() {}
+    public var resourceName: String
+    public var resourceExtension: String
+    @Environment(\.colorScheme) private var colorScheme
+
+    public init(resourceName: String = "background", resourceExtension: String = "jpg") {
+        self.resourceName = resourceName
+        self.resourceExtension = resourceExtension
+    }
 
     public var body: some View {
-        AppTheme.pageBg
-            .ignoresSafeArea()
-            .allowsHitTesting(false)
+        Group {
+            if let wallpaper = Self.loadWallpaper(named: resourceName, ext: resourceExtension) {
+                GeometryReader { geo in
+                    ZStack {
+                        wallpaper
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: geo.size.width, height: geo.size.height)
+                            .clipped()
+
+                        (colorScheme == .dark
+                            ? Color.hex(0x020617, alpha: 0.56)
+                            : Color.hex(0xF8FAFC, alpha: 0.36))
+                    }
+                }
+            } else {
+                AppTheme.pageBg
+            }
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+    }
+
+    private static let cachedDefaultWallpaper: Image? = decodeWallpaper(named: "background", ext: "jpg")
+
+    private static func loadWallpaper(named name: String, ext: String) -> Image? {
+        if name == "background" && ext == "jpg" {
+            return cachedDefaultWallpaper
+        }
+        return decodeWallpaper(named: name, ext: ext)
+    }
+
+    private static func decodeWallpaper(named name: String, ext: String) -> Image? {
+        let bundle = Bundle.speakingResources
+        guard let url = bundle.url(forResource: name, withExtension: ext)
+            ?? bundle.url(forResource: name, withExtension: ext, subdirectory: "Resources") else {
+            return nil
+        }
+        #if os(iOS)
+        if let uiImage = UIImage(contentsOfFile: url.path) {
+            return Image(uiImage: uiImage)
+        }
+        #elseif os(macOS)
+        if let nsImage = NSImage(contentsOf: url) {
+            return Image(nsImage: nsImage)
+        }
+        #endif
+        return nil
+    }
+}
+
+// MARK: - App Icon Badge & Profile Avatar Views (ui_ux.md §2.5 & §5.5)
+
+public struct AppIconBadgeView: View {
+    public var size: CGFloat
+
+    public init(size: CGFloat = 38) {
+        self.size = size
+    }
+
+    private var cornerRadius: CGFloat {
+        size * 0.225
+    }
+
+    public var body: some View {
+        Group {
+            if let icon = Self.cachedAppIcon {
+                icon
+                    .resizable()
+                    .scaledToFill()
+            } else {
+                ZStack {
+                    DomainPalette.blue.softBg
+                    Image(systemName: "bubble.left.and.text.bubble.right.fill")
+                        .font(.system(size: size * 0.44, weight: .bold))
+                        .foregroundStyle(DomainPalette.blue.solid)
+                }
+            }
+        }
+        .frame(width: size, height: size)
+        .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .stroke(AppTheme.border, lineWidth: 1)
+        )
+        .shadow(color: .black.opacity(0.08), radius: 2, y: 1)
+    }
+
+    private static let cachedAppIcon: Image? = loadAppIcon()
+
+    private static func loadAppIcon() -> Image? {
+        let bundle = Bundle.speakingResources
+        if let url = bundle.url(forResource: "app_icon", withExtension: "png")
+            ?? bundle.url(forResource: "app_icon", withExtension: "png", subdirectory: "Resources") {
+            #if os(iOS)
+            if let uiImage = UIImage(contentsOfFile: url.path) {
+                return Image(uiImage: uiImage)
+            }
+            #elseif os(macOS)
+            if let nsImage = NSImage(contentsOf: url) {
+                return Image(nsImage: nsImage)
+            }
+            #endif
+        }
+        #if os(macOS)
+        if let appIcon = NSApplication.shared.applicationIconImage {
+            return Image(nsImage: appIcon)
+        }
+        #endif
+        return nil
+    }
+}
+
+public struct ProfileAvatarView: View {
+    public let imageData: Data?
+    public let initials: String
+    public var size: CGFloat
+
+    public init(imageData: Data?, initials: String = "", size: CGFloat = 64) {
+        self.imageData = imageData
+        self.initials = initials
+        self.size = size
+    }
+
+    public var body: some View {
+        Group {
+            if let image = decodedImage {
+                image
+                    .resizable()
+                    .scaledToFill()
+            } else if !initials.isEmpty {
+                ZStack {
+                    DomainPalette.blue.softBg
+                    Text(initials)
+                        .font(.system(size: size * 0.34, weight: .heavy))
+                        .foregroundStyle(DomainPalette.blue.text)
+                }
+            } else {
+                ZStack {
+                    DomainPalette.blue.softBg
+                    Image(systemName: "person.fill")
+                        .font(.system(size: size * 0.40, weight: .semibold))
+                        .foregroundStyle(DomainPalette.blue.solid)
+                }
+            }
+        }
+        .frame(width: size, height: size)
+        .clipShape(Circle())
+        .overlay(
+            Circle()
+                .stroke(imageData != nil ? AppTheme.border : DomainPalette.blue.border, lineWidth: 1)
+        )
+    }
+
+    private var decodedImage: Image? {
+        guard let imageData else { return nil }
+        #if os(iOS)
+        if let uiImage = UIImage(data: imageData) {
+            return Image(uiImage: uiImage)
+        }
+        #elseif os(macOS)
+        if let nsImage = NSImage(data: imageData) {
+            return Image(nsImage: nsImage)
+        }
+        #endif
+        return nil
     }
 }
 

@@ -5,13 +5,14 @@ import SwiftUI
 public struct SpectrumTabView: View {
     @Environment(AppRepository.self) private var repository
     @Environment(TTSService.self) private var tts
+    @Environment(ToastCenter.self) private var toast
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @Bindable public var store: SpectrumStore
-    public let onOpenSettings: () -> Void
+    @State private var showMasteredSheet: Bool = false
 
-    public init(store: SpectrumStore, onOpenSettings: @escaping () -> Void) {
+    public init(store: SpectrumStore) {
         self.store = store
-        self.onOpenSettings = onOpenSettings
     }
 
     private enum VerbFilterSelection: Hashable {
@@ -57,7 +58,9 @@ public struct SpectrumTabView: View {
                             onRevealClause2: { store.revealClause2() },
                             onToggleMastered: { repository.toggleMastered(selected.id) },
                             onJumpToPartner: {
-                                store.jumpToPartner(in: dataset, masteredIds: masteredIds, tts: tts)
+                                withAnimation(AppTheme.Motion.spring) {
+                                    store.jumpToPartner(in: dataset, masteredIds: masteredIds, tts: tts)
+                                }
                             },
                             onClose: { store.closeInspector(tts: tts) }
                         )
@@ -100,6 +103,29 @@ public struct SpectrumTabView: View {
         .onDisappear {
             tts.stop()
         }
+        .sheet(isPresented: $showMasteredSheet) {
+            MasteredChunksSheetView(
+                onSelectPhrase: { phraseId in
+                    showMasteredSheet = false
+                    Task { @MainActor in
+                        try? await Task.sleep(for: .milliseconds(220))
+                        withAnimation(AppTheme.Motion.spring) {
+                            store.focusPhrase(
+                                phraseId,
+                                in: repository.dataset,
+                                masteredIds: repository.masteredIds,
+                                tts: tts
+                            )
+                        }
+                    }
+                }
+            )
+            .environment(repository)
+            .environment(tts)
+            .environment(toast)
+            .presentationDetents([.medium, .large])
+            .presentationDragIndicator(.visible)
+        }
     }
 
     // MARK: - Header & Filters
@@ -112,17 +138,49 @@ public struct SpectrumTabView: View {
                         .font(AppTheme.FontStyle.pageTitle)
                         .foregroundStyle(AppTheme.textPrimary)
 
-                    HStack(spacing: 4) {
-                        Image(systemName: "checkmark.circle.fill")
-                            .font(.system(size: 11, weight: .bold))
-                            .foregroundStyle(AppTheme.success)
-                        Text("\(repository.masteredCountInDataset)/\(dataset.phrases.count)")
-                            .font(.system(size: 11.5, weight: .bold).monospacedDigit())
-                            .foregroundStyle(AppTheme.textBody)
+                    Button {
+                        showMasteredSheet = true
+                    } label: {
+                        HStack(spacing: 4) {
+                            Image(systemName: "checkmark.circle.fill")
+                                .font(.system(size: 11, weight: .bold))
+                                .foregroundStyle(AppTheme.success)
+                            Text("\(repository.masteredCountInDataset)/\(dataset.phrases.count)")
+                                .font(.system(size: 11.5, weight: .bold).monospacedDigit())
+                                .foregroundStyle(
+                                    repository.masteredCountInDataset > 0
+                                        ? DomainPalette.emerald.text
+                                        : AppTheme.textBody
+                                )
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 8.5, weight: .bold))
+                                .foregroundStyle(
+                                    repository.masteredCountInDataset > 0
+                                        ? DomainPalette.emerald.text.opacity(0.75)
+                                        : AppTheme.textSubtle
+                                )
+                        }
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 4)
+                        .background(
+                            Capsule().fill(
+                                repository.masteredCountInDataset > 0
+                                    ? DomainPalette.emerald.softBg
+                                    : AppTheme.subtleBg
+                            )
+                        )
+                        .overlay(
+                            Capsule().stroke(
+                                repository.masteredCountInDataset > 0
+                                    ? DomainPalette.emerald.border
+                                    : Color.clear,
+                                lineWidth: 1
+                            )
+                        )
                     }
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(Capsule().fill(AppTheme.subtleBg))
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("View mastered chunks, \(repository.masteredCountInDataset) of \(dataset.phrases.count)")
+                    .help("View mastered chunks")
 
                     Spacer()
 
@@ -138,12 +196,6 @@ public struct SpectrumTabView: View {
                             }
                         }
                     }
-
-                    IconActionButton(
-                        systemName: "gearshape",
-                        label: "Settings",
-                        action: onOpenSettings
-                    )
                 }
 
                 if store.isSearchVisible {
@@ -213,9 +265,17 @@ public struct SpectrumTabView: View {
                     }
 
                     toggleChip(
+                        label: "Mastered",
+                        isActive: store.filter.onlyMastered,
+                        tint: DomainPalette.emerald
+                    ) {
+                        store.filter.onlyMastered.toggle()
+                    }
+
+                    toggleChip(
                         label: "Unmastered",
                         isActive: store.filter.onlyUnmastered,
-                        tint: DomainPalette.emerald
+                        tint: DomainPalette.violet
                     ) {
                         store.filter.onlyUnmastered.toggle()
                     }
@@ -254,7 +314,7 @@ public struct SpectrumTabView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
-        .background(AppTheme.pageBg)
+        .background(Color.clear)
     }
 
     private func toggleChip(
@@ -325,7 +385,17 @@ public struct SpectrumTabView: View {
                                 matchedIds: matchedIds,
                                 masteredIds: masteredIds,
                                 store: store,
+                                isExpanded: store.isLaneExpanded(lane.id),
                                 paletteResolver: repository.palette(for:),
+                                onToggleExpand: {
+                                    if reduceMotion {
+                                        store.toggleLane(lane.id)
+                                    } else {
+                                        withAnimation(AppTheme.Motion.spring) {
+                                            store.toggleLane(lane.id)
+                                        }
+                                    }
+                                },
                                 onSelectPhrase: { pid in
                                     withAnimation(AppTheme.Motion.spring) {
                                         store.selectPhrase(pid, tts: tts)
@@ -357,5 +427,239 @@ public struct SpectrumTabView: View {
                 }
             }
         }
+    }
+}
+
+// MARK: - Mastered Chunks Review Sheet
+
+private struct MasteredChunksSheetView: View {
+    @Environment(AppRepository.self) private var repository
+    @Environment(TTSService.self) private var tts
+    @Environment(ToastCenter.self) private var toast
+    @Environment(\.dismiss) private var dismiss
+
+    let onSelectPhrase: (String) -> Void
+
+    private enum VerbFilter: Hashable {
+        case all
+        case verb(VerbID)
+    }
+
+    @State private var selectedVerb: VerbFilter = .all
+
+    private var allMasteredPhrases: [PhraseItem] {
+        repository.dataset.phrases.filter { repository.isMastered($0.id) }
+    }
+
+    private var filteredMasteredPhrases: [PhraseItem] {
+        switch selectedVerb {
+        case .all:
+            return allMasteredPhrases
+        case .verb(let verb):
+            return allMasteredPhrases.filter { $0.verb == verb }
+        }
+    }
+
+    var body: some View {
+        let totalCount = repository.dataset.phrases.count
+        let masteredCount = allMasteredPhrases.count
+        let progress = totalCount > 0 ? Double(masteredCount) / Double(totalCount) : 0
+
+        VStack(spacing: 0) {
+            FrostedHeaderBar {
+                VStack(spacing: 10) {
+                    HStack(spacing: 10) {
+                        Text("Mastered")
+                            .font(AppTheme.FontStyle.pageTitle)
+                            .foregroundStyle(AppTheme.textPrimary)
+
+                        HStack(spacing: 4) {
+                            Image(systemName: "checkmark.circle.fill")
+                                .font(.system(size: 11, weight: .bold))
+                                .foregroundStyle(AppTheme.success)
+                            Text("\(masteredCount)/\(totalCount)")
+                                .font(.system(size: 11.5, weight: .bold).monospacedDigit())
+                                .foregroundStyle(DomainPalette.emerald.text)
+                        }
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Capsule().fill(DomainPalette.emerald.softBg))
+
+                        Spacer()
+
+                        Button {
+                            dismiss()
+                        } label: {
+                            Text("Done")
+                                .font(AppTheme.FontStyle.control)
+                                .foregroundStyle(AppTheme.accent)
+                                .padding(.horizontal, 10)
+                                .frame(height: 32)
+                                .background(
+                                    RoundedRectangle(cornerRadius: AppTheme.Radius.sm, style: .continuous)
+                                        .fill(AppTheme.selectedBg)
+                                )
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    FlatProgressBar(value: progress, color: AppTheme.success, height: 5)
+                }
+            }
+
+            if !allMasteredPhrases.isEmpty {
+                verbFilterStrip
+            }
+
+            ScrollView {
+                VStack(spacing: 10) {
+                    if allMasteredPhrases.isEmpty {
+                        EmptyDashedState(
+                            icon: "checkmark.circle",
+                            title: "No mastered chunks yet",
+                            subtitle: "Open any chunk in Spectrum and tap the checkmark to track what you've mastered."
+                        )
+                        .padding(.top, 24)
+                    } else if filteredMasteredPhrases.isEmpty {
+                        EmptyDashedState(
+                            icon: "line.3.horizontal.decrease.circle",
+                            title: "No mastered chunks for this verb",
+                            ctaTitle: "Show All",
+                            onCTA: { selectedVerb = .all }
+                        )
+                        .padding(.top, 24)
+                    } else {
+                        ForEach(filteredMasteredPhrases) { phrase in
+                            masteredRow(phrase: phrase)
+                        }
+                    }
+                }
+                .padding(16)
+            }
+        }
+        #if os(macOS)
+        .frame(minWidth: 420, idealWidth: 480, minHeight: 520, idealHeight: 620)
+        #endif
+        .background(AppTheme.pageBg)
+        .onDisappear {
+            tts.stop()
+        }
+    }
+
+    private var verbFilterStrip: some View {
+        var items: [FilterPillItem<VerbFilter>] = [
+            FilterPillItem(value: .all, label: "All", count: allMasteredPhrases.count)
+        ]
+        for def in repository.dataset.verbs {
+            let count = allMasteredPhrases.filter { $0.verb == def.id }.count
+            if count > 0 {
+                items.append(
+                    FilterPillItem(
+                        value: .verb(def.id),
+                        label: def.label,
+                        count: count,
+                        dotColor: def.palette.domainPalette.dot
+                    )
+                )
+            }
+        }
+
+        return FilterPillStrip(selection: $selectedVerb, items: items)
+            .padding(.horizontal, 16)
+            .padding(.top, 10)
+            .padding(.bottom, 4)
+    }
+
+    private func masteredRow(phrase: PhraseItem) -> some View {
+        let palette = repository.palette(for: phrase.verb)
+        let utteranceId = "mastered-\(phrase.id)"
+        let speaking = tts.isSpeaking && tts.activeUtteranceId == utteranceId
+
+        return HStack(spacing: 10) {
+            Button {
+                onSelectPhrase(phrase.id)
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: SafeSFSymbol.resolvedName(phrase.icon))
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundStyle(palette.solid)
+                        .frame(width: 30, height: 30)
+                        .background(
+                            RoundedRectangle(cornerRadius: AppTheme.Radius.sm, style: .continuous)
+                                .fill(palette.softBg)
+                        )
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        HStack(spacing: 6) {
+                            VerbPillBadge(verb: phrase.verb, palette: palette, compact: true)
+                            Text(phrase.phrase)
+                                .font(AppTheme.FontStyle.sectionTitle)
+                                .foregroundStyle(AppTheme.textPrimary)
+                                .lineLimit(1)
+                        }
+
+                        Text("\(phrase.nuanceTag) · \(phrase.meaning)")
+                            .font(AppTheme.FontStyle.caption)
+                            .foregroundStyle(AppTheme.textMuted)
+                            .lineLimit(1)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+
+            IconActionButton(
+                systemName: speaking ? "stop.fill" : "speaker.wave.2.fill",
+                label: speaking ? "Stop audio" : "Listen",
+                isActive: speaking,
+                size: 30
+            ) {
+                tts.speak(
+                    text: phrase.example.fullSentenceEn,
+                    rateMultiplier: repository.settings.ttsRate,
+                    preferredVoiceId: repository.settings.preferredVoiceId,
+                    utteranceId: utteranceId
+                )
+            }
+
+            Button {
+                withAnimation(AppTheme.Motion.quick) {
+                    repository.toggleMastered(phrase.id)
+                }
+                toast.show(
+                    "Unmarked '\(phrase.phrase)'",
+                    undoLabel: "Undo",
+                    onUndo: {
+                        repository.toggleMastered(phrase.id)
+                    }
+                )
+            } label: {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundStyle(AppTheme.success)
+                    .frame(width: 30, height: 30)
+                    .background(
+                        RoundedRectangle(cornerRadius: AppTheme.Radius.sm, style: .continuous)
+                            .fill(DomainPalette.emerald.softBg)
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: AppTheme.Radius.sm, style: .continuous)
+                            .stroke(DomainPalette.emerald.border, lineWidth: 1)
+                    )
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Unmark \(phrase.phrase)")
+            .help("Unmark mastered")
+        }
+        .padding(12)
+        .background(
+            RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous)
+                .fill(AppTheme.cardBg)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous)
+                .stroke(AppTheme.border, lineWidth: 1)
+        )
     }
 }

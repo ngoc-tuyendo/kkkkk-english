@@ -5,13 +5,12 @@ import SwiftUI
 public struct NuanceAxesTabView: View {
     @Environment(AppRepository.self) private var repository
     @Environment(TTSService.self) private var tts
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @Bindable public var store: NuanceAxesStore
-    public let onOpenSettings: () -> Void
 
-    public init(store: NuanceAxesStore, onOpenSettings: @escaping () -> Void) {
+    public init(store: NuanceAxesStore) {
         self.store = store
-        self.onOpenSettings = onOpenSettings
     }
 
     private enum VerbSelection: Hashable {
@@ -48,9 +47,6 @@ public struct NuanceAxesTabView: View {
                             ttsRate: repository.settings.ttsRate,
                             preferredVoiceId: repository.settings.preferredVoiceId,
                             paletteResolver: repository.palette(for:),
-                            onSelectRate: { rate in
-                                repository.updateSettings { $0.ttsRate = rate }
-                            },
                             onSelectNeighbor: { neighborId in
                                 withAnimation(AppTheme.Motion.spring) {
                                     store.selectStop(axisId: resolved.axis.id, phraseId: neighborId, tts: tts)
@@ -86,9 +82,6 @@ public struct NuanceAxesTabView: View {
                             ttsRate: repository.settings.ttsRate,
                             preferredVoiceId: repository.settings.preferredVoiceId,
                             paletteResolver: repository.palette(for:),
-                            onSelectRate: { rate in
-                                repository.updateSettings { $0.ttsRate = rate }
-                            },
                             onSelectNeighbor: { neighborId in
                                 withAnimation(AppTheme.Motion.spring) {
                                     store.selectStop(axisId: resolved.axis.id, phraseId: neighborId, tts: tts)
@@ -140,12 +133,6 @@ public struct NuanceAxesTabView: View {
                             }
                         }
                     }
-
-                    IconActionButton(
-                        systemName: "gearshape",
-                        label: "Settings",
-                        action: onOpenSettings
-                    )
                 }
 
                 if store.isSearchVisible {
@@ -211,7 +198,7 @@ public struct NuanceAxesTabView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
-        .background(AppTheme.pageBg)
+        .background(Color.clear)
     }
 
     // MARK: - Axes List
@@ -245,89 +232,135 @@ public struct NuanceAxesTabView: View {
     // MARK: - Single Horizontal Journey Axis Card
 
     private func axisCard(axis: NuanceAxis, dataset: MergedDataset) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            // Title Row
-            HStack(spacing: 8) {
-                Text(axis.title)
-                    .font(AppTheme.FontStyle.cardTitle)
-                    .foregroundStyle(AppTheme.textPrimary)
-                    .lineLimit(2)
+        let isExpanded = store.isAxisExpanded(axis.id)
 
-                Spacer()
-
-                Text("\(axis.stops.count) stops")
-                    .font(.system(size: 10.5, weight: .bold).monospacedDigit())
-                    .foregroundStyle(AppTheme.textMuted)
-                    .padding(.horizontal, 7)
-                    .padding(.vertical, 3)
-                    .background(Capsule().fill(AppTheme.subtleBg))
-            }
-
-            // Left Anchor ━━━━━━━━➔ Right Anchor Bar
-            HStack(spacing: 8) {
-                Text(axis.leftAnchor)
-                    .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(AppTheme.textBody)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(
-                        RoundedRectangle(cornerRadius: AppTheme.Radius.xs, style: .continuous)
-                            .fill(AppTheme.subtleBg)
-                    )
-
-                HStack(spacing: 0) {
-                    Rectangle()
-                        .fill(
-                            LinearGradient(
-                                colors: [AppTheme.border, AppTheme.accent.opacity(0.6)],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
-                        .frame(height: 1.5)
-                    Image(systemName: "arrowtriangle.right.fill")
-                        .font(.system(size: 8))
-                        .foregroundStyle(AppTheme.accent)
+        return VStack(alignment: .leading, spacing: 0) {
+            Button {
+                if reduceMotion {
+                    store.toggleAxis(axis.id)
+                } else {
+                    withAnimation(AppTheme.Motion.spring) {
+                        store.toggleAxis(axis.id)
+                    }
                 }
-                .frame(maxWidth: .infinity)
+            } label: {
+                VStack(alignment: .leading, spacing: 10) {
+                    // Title Row
+                    HStack(spacing: 8) {
+                        Text(axis.title)
+                            .font(AppTheme.FontStyle.cardTitle)
+                            .foregroundStyle(AppTheme.textPrimary)
+                            .lineLimit(2)
+                            .multilineTextAlignment(.leading)
 
-                Text(axis.rightAnchor)
-                    .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(AppTheme.accent)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(
-                        RoundedRectangle(cornerRadius: AppTheme.Radius.xs, style: .continuous)
-                            .fill(AppTheme.selectedBg)
-                    )
+                        Spacer()
+
+                        Text("\(axis.stops.count) stops")
+                            .font(.system(size: 10.5, weight: .bold).monospacedDigit())
+                            .foregroundStyle(AppTheme.textMuted)
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 3)
+                            .background(Capsule().fill(AppTheme.subtleBg))
+
+                        Image(systemName: "chevron.down")
+                            .font(.system(size: 12, weight: .bold))
+                            .foregroundStyle(isExpanded ? AppTheme.textPrimary : AppTheme.textSubtle)
+                            .rotationEffect(.degrees(isExpanded ? 0 : -90))
+                            .frame(width: 28, height: 28)
+                            .background(
+                                RoundedRectangle(cornerRadius: AppTheme.Radius.sm, style: .continuous)
+                                    .fill(isExpanded ? AppTheme.subtleBg : Color.clear)
+                            )
+                    }
+
+                    // Left Anchor ━━━━━━━━➔ Right Anchor Bar
+                    HStack(spacing: 8) {
+                        Text(axis.leftAnchor)
+                            .font(.system(size: 11, weight: .bold))
+                            .foregroundStyle(AppTheme.textBody)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(
+                                RoundedRectangle(cornerRadius: AppTheme.Radius.xs, style: .continuous)
+                                    .fill(AppTheme.subtleBg)
+                            )
+
+                        HStack(spacing: 0) {
+                            Rectangle()
+                                .fill(
+                                    LinearGradient(
+                                        colors: [AppTheme.border, AppTheme.accent.opacity(0.6)],
+                                        startPoint: .leading,
+                                        endPoint: .trailing
+                                    )
+                                )
+                                .frame(height: 1.5)
+                            Image(systemName: "arrowtriangle.right.fill")
+                                .font(.system(size: 8))
+                                .foregroundStyle(AppTheme.accent)
+                        }
+                        .frame(maxWidth: .infinity)
+
+                        Text(axis.rightAnchor)
+                            .font(.system(size: 11, weight: .bold))
+                            .foregroundStyle(AppTheme.accent)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(
+                                RoundedRectangle(cornerRadius: AppTheme.Radius.xs, style: .continuous)
+                                    .fill(AppTheme.selectedBg)
+                            )
+                    }
+                }
+                .padding(14)
+                .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel("\(axis.title), \(axis.stops.count) stops")
+            .accessibilityHint(isExpanded ? "Collapse axis" : "Expand axis")
+            .accessibilityAddTraits(isExpanded ? [.isSelected] : [])
 
-            // Horizontal Journey of Minimalist Stop Cards connected by ➔
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(Array(axis.stops.enumerated()), id: \.element.id) { idx, stop in
-                        if let phrase = dataset.phraseMap[stop.phraseId] {
-                            stopCard(axis: axis, stop: stop, phrase: phrase, dataset: dataset)
+            if isExpanded {
+                Rectangle()
+                    .fill(AppTheme.divider)
+                    .frame(height: 1)
+                    .padding(.horizontal, 14)
 
-                            if idx < axis.stops.count - 1 {
-                                Image(systemName: "arrow.right")
-                                    .font(.system(size: 12, weight: .bold))
-                                    .foregroundStyle(AppTheme.textSubtle)
+                // Horizontal Journey of Minimalist Stop Cards connected by ➔
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(Array(axis.stops.enumerated()), id: \.element.id) { idx, stop in
+                            if let phrase = dataset.phraseMap[stop.phraseId] {
+                                stopCard(axis: axis, stop: stop, phrase: phrase, dataset: dataset)
+
+                                if idx < axis.stops.count - 1 {
+                                    Image(systemName: "arrow.right")
+                                        .font(.system(size: 12, weight: .bold))
+                                        .foregroundStyle(AppTheme.textSubtle)
+                                }
                             }
                         }
                     }
+                    .padding(.vertical, 2)
                 }
-                .padding(.vertical, 2)
+                .padding(.horizontal, 14)
+                .padding(.top, 12)
+                .padding(.bottom, 14)
+                .transition(.opacity)
             }
         }
-        .padding(14)
         .background(
             RoundedRectangle(cornerRadius: AppTheme.Radius.lg, style: .continuous)
                 .fill(AppTheme.cardBg)
         )
         .overlay(
             RoundedRectangle(cornerRadius: AppTheme.Radius.lg, style: .continuous)
-                .stroke(AppTheme.border, lineWidth: 1)
+                .stroke(isExpanded ? AppTheme.activeBorder : AppTheme.border, lineWidth: 1)
+        )
+        .shadow(
+            color: .black.opacity(isExpanded ? 0.06 : 0),
+            radius: 8,
+            y: 2
         )
     }
 

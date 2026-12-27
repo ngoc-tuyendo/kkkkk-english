@@ -111,12 +111,51 @@ struct SpeakingCoreTests {
         #expect(store.highlightState(for: targetId, in: dataset, matchedIds: allIds) == .linkedTarget)
         #expect(store.highlightState(for: "take-notes", in: dataset, matchedIds: allIds) == .dimmed)
 
-        // Jump to partner relaxes incompatible verb filter and scrolls to target
+        // Jump to partner relaxes incompatible verb filter, expands target lane, and scrolls to target
         store.jumpToPartner(in: dataset, masteredIds: [])
         #expect(store.selectedId == targetId)
         #expect(store.scrollToPhraseId == targetId)
         #expect(store.filter.verb == nil)
         #expect(store.isClause2Revealed == false)
+        let targetLanes = dataset.laneIdsByPhrase[targetId] ?? []
+        if let expanded = store.expandedLaneId {
+            #expect(targetLanes.contains(expanded))
+        }
+
+        // Single-focus accordion behavior: collapsed by default, pressing one collapses others
+        let freshStore = SpectrumStore()
+        #expect(freshStore.expandedLaneId == nil)
+        let firstLaneId = try #require(dataset.lanes.first?.id)
+        let secondLaneId = try #require(dataset.lanes.dropFirst().first?.id)
+        freshStore.toggleLane(firstLaneId)
+        #expect(freshStore.isLaneExpanded(firstLaneId))
+        #expect(!freshStore.isLaneExpanded(secondLaneId))
+        freshStore.toggleLane(secondLaneId)
+        #expect(!freshStore.isLaneExpanded(firstLaneId))
+        #expect(freshStore.isLaneExpanded(secondLaneId))
+        freshStore.toggleLane(secondLaneId)
+        #expect(freshStore.expandedLaneId == nil)
+
+        // Mastery filter: Mastered vs Unmastered are mutually exclusive and filter accurately
+        let masteredSet: Set<String> = ["get-ready", "take-notes"]
+        freshStore.filter.onlyMastered = true
+        #expect(freshStore.filter.mastery == .mastered)
+        #expect(!freshStore.filter.onlyUnmastered)
+        let masteredMatches = freshStore.matchingPhraseIds(in: dataset, masteredIds: masteredSet)
+        #expect(masteredMatches == masteredSet)
+
+        freshStore.filter.onlyUnmastered = true
+        #expect(freshStore.filter.mastery == .unmastered)
+        #expect(!freshStore.filter.onlyMastered)
+        let unmasteredMatches = freshStore.matchingPhraseIds(in: dataset, masteredIds: masteredSet)
+        #expect(!unmasteredMatches.contains("get-ready"))
+        #expect(unmasteredMatches.count == dataset.phrases.count - 2)
+
+        // focusPhrase relaxes incompatible mastery filter and expands lane
+        freshStore.focusPhrase("get-ready", in: dataset, masteredIds: masteredSet)
+        #expect(freshStore.selectedId == "get-ready")
+        #expect(freshStore.filter.mastery == nil)
+        #expect(freshStore.expandedLaneId != nil)
     }
 
     @MainActor
@@ -338,5 +377,244 @@ struct SpeakingCoreTests {
         let second = try #require(store.resolvedSelection(in: dataset))
         #expect(second.stopIndex == 1)
         #expect(second.phrase.id == "take-a-look")
+
+        // Single-focus accordion behavior: collapsed by default, pressing one collapses others
+        let accordionStore = NuanceAxesStore()
+        #expect(accordionStore.expandedAxisId == nil)
+        let firstAxisId = try #require(dataset.axes.first?.id)
+        let secondAxisId = try #require(dataset.axes.dropFirst().first?.id)
+        accordionStore.toggleAxis(firstAxisId)
+        #expect(accordionStore.isAxisExpanded(firstAxisId))
+        #expect(!accordionStore.isAxisExpanded(secondAxisId))
+        accordionStore.toggleAxis(secondAxisId)
+        #expect(!accordionStore.isAxisExpanded(firstAxisId))
+        #expect(accordionStore.isAxisExpanded(secondAxisId))
+        accordionStore.toggleAxis(secondAxisId)
+        #expect(accordionStore.expandedAxisId == nil)
+    }
+
+    @MainActor
+    @Test("UserProfile initials, avatar upload compression, remove with Undo, and persistence")
+    func testProfileAvatarUploadRemoveAndPersistence() throws {
+        #expect(UserProfile(displayName: "  Do Tuyen  ").initials == "DT")
+        #expect(UserProfile(displayName: "Tuyen").initials == "TU")
+        #expect(UserProfile(displayName: "   ").initials == "")
+
+        let iconURL = try #require(
+            Bundle.speakingResources.url(forResource: "app_icon", withExtension: "png")
+            ?? Bundle.speakingResources.url(forResource: "app_icon", withExtension: "png", subdirectory: "Resources")
+        )
+        let rawIconData = try Data(contentsOf: iconURL)
+
+        let tempDir = FileManager.default.temporaryDirectory.appendingPathComponent("speaking-profile-\(UUID().uuidString)", isDirectory: true)
+        let suiteName = "speaking-profile-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suiteName))
+        defer {
+            try? FileManager.default.removeItem(at: tempDir)
+            defaults.removePersistentDomain(forName: suiteName)
+        }
+
+        let persistence = PersistenceService(baseDirectory: tempDir, userDefaults: defaults)
+        let repo = AppRepository(persistence: persistence, bundle: .speakingResources)
+
+        repo.updateProfileName("Do Tuyen")
+        try repo.updateProfileAvatar(from: rawIconData)
+        #expect(repo.userProfile.displayName == "Do Tuyen")
+        #expect(repo.profileAvatarData != nil)
+
+        // Verify persistence across reload
+        let reloaded = AppRepository(persistence: persistence, bundle: .speakingResources)
+        #expect(reloaded.userProfile.displayName == "Do Tuyen")
+        #expect(reloaded.profileAvatarData == repo.profileAvatarData)
+
+        // Export backup with profile & avatar
+        let backupData = try repo.makeBackupData()
+
+        // Remove avatar and undo
+        let undoSnapshot = try #require(repo.removeProfileAvatar())
+        #expect(repo.profileAvatarData == nil)
+        #expect(persistence.loadProfileAvatarData() == nil)
+
+        repo.restoreUndoSnapshot(undoSnapshot)
+        #expect(repo.profileAvatarData != nil)
+
+        // Restore backup on a fresh repository
+        let freshDir = FileManager.default.temporaryDirectory.appendingPathComponent("speaking-profile-fresh-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: freshDir) }
+        let freshRepo = AppRepository(
+            persistence: PersistenceService(baseDirectory: freshDir, userDefaults: defaults),
+            bundle: .speakingResources
+        )
+        _ = try freshRepo.restoreBackup(from: backupData)
+        #expect(freshRepo.userProfile.displayName == "Do Tuyen")
+        #expect(freshRepo.profileAvatarData == repo.profileAvatarData)
+    }
+
+    @MainActor
+    @Test("Academic pack loads 68 chunks, 12 formulas, 12 Q&A prompts, 6 slide sprints, supports Playbook swap, Drill priority, Composer & Talk Sheet persistence")
+    func testAcademicModuleEndToEnd() throws {
+        let seed = try DataLoaderService.loadSeedPack(from: .speakingResources)
+        let academic = try #require(seed.academic)
+        #expect(academic.groups.count == 19)
+        #expect(academic.chunks.count == 68)
+        #expect(academic.formulas.count == 12)
+        #expect(academic.qaPrompts.count == 12)
+        #expect(academic.flowSprints.count == 6)
+        #expect(academic.domainPresets.count == 5)
+
+        let dataset = DataLoaderService.merge(seed: seed, importedPacks: [])
+        let store = AcademicStore()
+
+        // Context filtering (Presentation vs Q&A)
+        #expect(store.filteredFormulas(in: dataset).count == 12)
+        store.contextFilter = .presentation
+        #expect(store.filteredFormulas(in: dataset).count == 7)
+        store.contextFilter = .qa
+        #expect(store.filteredFormulas(in: dataset).count == 5)
+        store.contextFilter = nil
+
+        // Playbook Active Recall masking + Tap-to-Swap
+        let highlightFormula = try #require(dataset.academicFormulaMap["fm-highlight-finding"])
+        let ex = try #require(highlightFormula.examples.first)
+        let masked = AcademicStore.buildAttributedSentence(
+            fullSentence: ex.fullEn,
+            openerSpan: ex.openerSpan,
+            coreSpan: ex.coreSpan,
+            closerSpan: ex.closerSpan,
+            isHideMode: true,
+            revealedSlots: []
+        )
+        let maskedStr = String(masked.characters)
+        #expect(maskedStr.contains("[ ??? · OPENER ]"))
+        #expect(maskedStr.contains("[ ??? · CORE ]"))
+        #expect(maskedStr.contains("[ ??? · CLOSER ]"))
+
+        store.cycleSwap(slot: .opener, for: ex, in: dataset)
+        let swapped = store.resolvedExample(ex, in: dataset)
+        #expect(swapped.isSwapped)
+        #expect(swapped.openerSpan != ex.openerSpan)
+        #expect(swapped.fullEn.contains(swapped.openerSpan))
+
+        // Composer live assembly with Smart Auto per-chunk defaults (zero cross-slot [X] collision!)
+        store.ensureDefaultComposerSelection(in: dataset)
+        store.selectedOpenerId = "op-when-it-comes-to"
+        store.selectedCoreId = "co-stem-from"
+        store.selectedCloserId = "cl-under-conditions"
+        store.clearToSmartAuto()
+        let req = store.slotRequirements(in: dataset)
+        #expect(req.needsSubject)
+        #expect(req.needsOpenerTopic)
+        #expect(req.needsCoreX)
+        #expect(!req.needsCoreY)
+        #expect(req.needsCloserCondition)
+
+        let composed = try #require(store.composedSentence(in: dataset))
+        #expect(composed.openerSpan.contains("long-context inference"))
+        #expect(composed.coreSpan.contains("label noise"))
+        #expect(composed.closerSpan.contains("low-resource"))
+        #expect(composed.fullEn.contains(composed.openerSpan))
+        #expect(composed.fullEn.contains(composed.coreSpan))
+        #expect(composed.fullEn.contains(composed.closerSpan))
+
+        // Randomize topic slots fills fresh custom terms
+        store.randomizeTopicSlots()
+        #expect(!store.isUsingSmartAuto)
+        #expect(!store.openerTopicText.isEmpty)
+        #expect(!store.coreXText.isEmpty)
+        #expect(!store.closerConditionText.isEmpty)
+
+        // Smart pairing & shuffle
+        store.applyIntentFormulaToComposer(highlightFormula, in: dataset)
+        store.shuffleComposer(in: dataset)
+        let afterShuffle = try #require(store.composedSentence(in: dataset))
+        #expect(!afterShuffle.fullEn.isEmpty)
+
+        // Persistence & Backup round-trip for Academic mastery, Q&A needs-practice, and Pinned Talk Sheet
+        let tempDir = FileManager.default.temporaryDirectory.appendingPathComponent("speaking-ac-\(UUID().uuidString)", isDirectory: true)
+        let suiteName = "speaking-ac-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suiteName))
+        defer {
+            try? FileManager.default.removeItem(at: tempDir)
+            defaults.removePersistentDomain(forName: suiteName)
+        }
+
+        let persistence = PersistenceService(baseDirectory: tempDir, userDefaults: defaults)
+        let repo = AppRepository(persistence: persistence, bundle: .speakingResources)
+
+        repo.toggleAcademicMastered("fm-highlight-finding")
+        repo.markAcademicPrompt("qa-latency-overhead", needsPractice: true)
+        let pinned = repo.pinAcademicCombo(sentenceEn: composed.fullEn, note: "Main Result")
+        let savedPreset = repo.saveCustomAcademicPreset(
+            label: "My Paper",
+            subject: "our decoder",
+            topic: "speculative decoding",
+            slotX: "draft latency",
+            slotY: "target accuracy",
+            condition: "long-sequence"
+        )
+        #expect(repo.isAcademicMastered("fm-highlight-finding"))
+        #expect(repo.academicNeedsPracticeIds.contains("qa-latency-overhead"))
+        #expect(repo.pinnedAcademicCombos.count == 1)
+        #expect(repo.customAcademicPresets.count == 1)
+        #expect(repo.customAcademicPresets.first?.id == savedPreset.id)
+
+        // Priority ordering brings needsPractice prompt to index 0
+        let ordered = store.orderedQAPrompts(in: dataset, needsPracticeIds: repo.academicNeedsPracticeIds)
+        #expect(ordered.first?.id == "qa-latency-overhead")
+
+        // Disk reload verifies persistence
+        let reloaded = AppRepository(persistence: persistence, bundle: .speakingResources)
+        #expect(reloaded.isAcademicMastered("fm-highlight-finding"))
+        #expect(reloaded.academicNeedsPracticeIds.contains("qa-latency-overhead"))
+        #expect(reloaded.pinnedAcademicCombos.first?.id == pinned.id)
+        #expect(reloaded.customAcademicPresets.first?.label == "My Paper")
+
+        // Backup & restore round-trip
+        let backupData = try repo.makeBackupData()
+        let freshDir = FileManager.default.temporaryDirectory.appendingPathComponent("speaking-ac-fresh-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: freshDir) }
+        let freshRepo = AppRepository(
+            persistence: PersistenceService(baseDirectory: freshDir, userDefaults: defaults),
+            bundle: .speakingResources
+        )
+        _ = try freshRepo.restoreBackup(from: backupData)
+        #expect(freshRepo.isAcademicMastered("fm-highlight-finding"))
+        #expect(freshRepo.academicNeedsPracticeIds.contains("qa-latency-overhead"))
+        #expect(freshRepo.pinnedAcademicCombos.count == 1)
+        #expect(freshRepo.customAcademicPresets.count == 1)
+
+        // Remove pinned combo & custom preset with Undo
+        let undoSnap = try #require(freshRepo.removePinnedAcademicCombo(id: pinned.id))
+        #expect(freshRepo.pinnedAcademicCombos.isEmpty)
+        freshRepo.restoreUndoSnapshot(undoSnap)
+        #expect(freshRepo.pinnedAcademicCombos.count == 1)
+
+        let presetUndo = try #require(freshRepo.removeCustomAcademicPreset(id: savedPreset.id))
+        #expect(freshRepo.customAcademicPresets.isEmpty)
+        freshRepo.restoreUndoSnapshot(presetUndo)
+        #expect(freshRepo.customAcademicPresets.count == 1)
+    }
+
+    @Test("PersistenceService resolves custom macOS data directory via env or Info.plist")
+    func testPersistenceDirectoryResolution() {
+        #if os(macOS)
+        let envResolved = PersistenceService.resolveDefaultBaseDirectory(
+            environment: [PersistenceService.dataDirectoryEnvKey: "/tmp/custom-speaking-env"],
+            infoDictionary: [PersistenceService.dataDirectoryInfoKey: "/tmp/custom-speaking-plist"]
+        )
+        #expect(envResolved.path == "/tmp/custom-speaking-env")
+
+        let plistResolved = PersistenceService.resolveDefaultBaseDirectory(
+            environment: [:],
+            infoDictionary: [PersistenceService.dataDirectoryInfoKey: "/tmp/custom-speaking-plist"]
+        )
+        #expect(plistResolved.path == "/tmp/custom-speaking-plist")
+        #endif
+
+        let fallbackResolved = PersistenceService.resolveDefaultBaseDirectory(
+            environment: [:],
+            infoDictionary: [:]
+        )
+        #expect(fallbackResolved.lastPathComponent == "SpeakingData")
     }
 }

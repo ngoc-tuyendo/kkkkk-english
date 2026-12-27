@@ -7,6 +7,7 @@ public enum AppTab: String, CaseIterable, Hashable, Sendable {
     case axes
     case studio
     case quiz
+    case academic
 }
 
 public struct RootShellView: View {
@@ -18,6 +19,7 @@ public struct RootShellView: View {
     @State private var axesStore: NuanceAxesStore
     @State private var studioEngine: StudioEngine
     @State private var quizEngine: QuizEngine
+    @State private var academicStore: AcademicStore
 
     @State private var selectedTab: AppTab = .spectrum
     @State private var lastTabTapTime: Date = .distantPast
@@ -36,6 +38,7 @@ public struct RootShellView: View {
         self._axesStore = State(initialValue: NuanceAxesStore())
         self._studioEngine = State(initialValue: StudioEngine(defaultTierFilter: defaultTier))
         self._quizEngine = State(initialValue: QuizEngine(defaultTierFilter: defaultTier))
+        self._academicStore = State(initialValue: AcademicStore())
     }
 
     public var body: some View {
@@ -64,18 +67,12 @@ public struct RootShellView: View {
                 VStack(spacing: 0) {
                     // Preserved Tab State Container
                     ZStack {
-                        SpectrumTabView(
-                            store: spectrumStore,
-                            onOpenSettings: { showSettingsSheet = true }
-                        )
+                        SpectrumTabView(store: spectrumStore)
                         .opacity(selectedTab == .spectrum ? 1 : 0)
                         .allowsHitTesting(selectedTab == .spectrum)
                         .accessibilityHidden(selectedTab != .spectrum)
 
-                        NuanceAxesTabView(
-                            store: axesStore,
-                            onOpenSettings: { showSettingsSheet = true }
-                        )
+                        NuanceAxesTabView(store: axesStore)
                         .opacity(selectedTab == .axes ? 1 : 0)
                         .allowsHitTesting(selectedTab == .axes)
                         .accessibilityHidden(selectedTab != .axes)
@@ -89,6 +86,11 @@ public struct RootShellView: View {
                             .opacity(selectedTab == .quiz ? 1 : 0)
                             .allowsHitTesting(selectedTab == .quiz)
                             .accessibilityHidden(selectedTab != .quiz)
+
+                        AcademicTabView(store: academicStore)
+                            .opacity(selectedTab == .academic ? 1 : 0)
+                            .allowsHitTesting(selectedTab == .academic)
+                            .accessibilityHidden(selectedTab != .academic)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
 
@@ -118,6 +120,13 @@ public struct RootShellView: View {
                                 label: "Quiz",
                                 icon: "bolt.circle",
                                 activeIcon: "bolt.circle.fill"
+                            ),
+                            BottomBarTabItem(
+                                tab: .academic,
+                                label: "Academic",
+                                icon: "graduationcap",
+                                activeIcon: "graduationcap.fill",
+                                badgeCount: repository.academicNeedsPracticeIds.count
                             )
                         ],
                         onSelectTab: handleTabSelect,
@@ -177,6 +186,8 @@ public struct RootShellView: View {
                 masteredIds: repository.masteredIds,
                 quizStats: repository.quizStats
             )
+        case .academic:
+            academicStore.resetToRoot(tts: tts)
         }
     }
 }

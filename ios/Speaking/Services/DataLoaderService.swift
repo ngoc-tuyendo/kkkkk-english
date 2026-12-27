@@ -10,6 +10,10 @@ public struct MergedDataset: Sendable {
     public let lanes: [SpectrumLane]
     public let chains: [StoryChain]
     public let axes: [NuanceAxis]
+    public let academic: AcademicPack
+    public let academicGroupMap: [String: AcademicChunkGroup]
+    public let academicChunkMap: [String: AcademicChunk]
+    public let academicFormulaMap: [String: AcademicFormula]
     public let laneIdsByPhrase: [String: [String]]
 
     public init(
@@ -20,6 +24,7 @@ public struct MergedDataset: Sendable {
         lanes: [SpectrumLane],
         chains: [StoryChain],
         axes: [NuanceAxis] = [],
+        academic: AcademicPack = .empty,
         laneIdsByPhrase: [String: [String]]
     ) {
         self.verbs = verbs
@@ -29,6 +34,10 @@ public struct MergedDataset: Sendable {
         self.lanes = lanes
         self.chains = chains
         self.axes = axes
+        self.academic = academic
+        self.academicGroupMap = Dictionary(uniqueKeysWithValues: academic.groups.map { ($0.id, $0) })
+        self.academicChunkMap = Dictionary(uniqueKeysWithValues: academic.chunks.map { ($0.id, $0) })
+        self.academicFormulaMap = Dictionary(uniqueKeysWithValues: academic.formulas.map { ($0.id, $0) })
         self.laneIdsByPhrase = laneIdsByPhrase
     }
 }
@@ -135,6 +144,19 @@ public enum DataLoaderService {
         var axisOrder: [String] = []
         var axisMap: [String: NuanceAxis] = [:]
 
+        var acGroupOrder: [String] = []
+        var acGroupMap: [String: AcademicChunkGroup] = [:]
+        var acChunkOrder: [String] = []
+        var acChunkMap: [String: AcademicChunk] = [:]
+        var acFormulaOrder: [String] = []
+        var acFormulaMap: [String: AcademicFormula] = [:]
+        var acPromptOrder: [String] = []
+        var acPromptMap: [String: AcademicQAPrompt] = [:]
+        var acSprintOrder: [String] = []
+        var acSprintMap: [String: AcademicFlowSprint] = [:]
+        var acPresetOrder: [String] = []
+        var acPresetMap: [String: AcademicDomainPreset] = [:]
+
         for pack in allPacks {
             for v in pack.verbs ?? [] {
                 registerVerb(v)
@@ -167,6 +189,32 @@ public enum DataLoaderService {
                 }
                 axisMap[a.id] = a
             }
+            if let ac = pack.academic {
+                for g in ac.groups {
+                    if acGroupMap[g.id] == nil { acGroupOrder.append(g.id) }
+                    acGroupMap[g.id] = g
+                }
+                for ch in ac.chunks {
+                    if acChunkMap[ch.id] == nil { acChunkOrder.append(ch.id) }
+                    acChunkMap[ch.id] = ch
+                }
+                for fm in ac.formulas {
+                    if acFormulaMap[fm.id] == nil { acFormulaOrder.append(fm.id) }
+                    acFormulaMap[fm.id] = fm
+                }
+                for pr in ac.qaPrompts {
+                    if acPromptMap[pr.id] == nil { acPromptOrder.append(pr.id) }
+                    acPromptMap[pr.id] = pr
+                }
+                for sp in ac.flowSprints {
+                    if acSprintMap[sp.id] == nil { acSprintOrder.append(sp.id) }
+                    acSprintMap[sp.id] = sp
+                }
+                for pre in ac.domainPresets {
+                    if acPresetMap[pre.id] == nil { acPresetOrder.append(pre.id) }
+                    acPresetMap[pre.id] = pre
+                }
+            }
         }
 
         let verbs = verbOrder.compactMap { verbMap[$0] }
@@ -174,6 +222,14 @@ public enum DataLoaderService {
         let lanes = laneOrder.compactMap { laneMap[$0] }
         let chains = chainOrder.compactMap { chainMap[$0] }
         let axes = axisOrder.compactMap { axisMap[$0] }
+        let academic = AcademicPack(
+            groups: acGroupOrder.compactMap { acGroupMap[$0] },
+            chunks: acChunkOrder.compactMap { acChunkMap[$0] },
+            formulas: acFormulaOrder.compactMap { acFormulaMap[$0] }.sorted { $0.order < $1.order },
+            qaPrompts: acPromptOrder.compactMap { acPromptMap[$0] },
+            flowSprints: acSprintOrder.compactMap { acSprintMap[$0] },
+            domainPresets: acPresetOrder.compactMap { acPresetMap[$0] }
+        )
 
         var laneIdsByPhrase: [String: [String]] = [:]
         for lane in lanes {
@@ -190,6 +246,7 @@ public enum DataLoaderService {
             lanes: lanes,
             chains: chains,
             axes: axes,
+            academic: academic,
             laneIdsByPhrase: laneIdsByPhrase
         )
     }

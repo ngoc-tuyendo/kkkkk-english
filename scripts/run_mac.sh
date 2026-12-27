@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 SCRATCH_DIR="/tmp/speaking-mac-build"
 APP_BUNDLE="/tmp/Speaking.app"
+DATA_DIR="$ROOT_DIR/.speaking-data"
 
 # Prefer MacOSX26.5 SDK when building via CommandLineTools without Xcode (avoids missing SwiftUIMacros plugin in CLT 27.x)
 if [ -d "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk" ] && [ ! -d "/Applications/Xcode.app" ]; then
@@ -84,6 +85,10 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<'PLIST'
 </plist>
 PLIST
 
+mkdir -p "$DATA_DIR"
+plutil -insert SpeakingDataDirectory -string "$DATA_DIR" "$APP_BUNDLE/Contents/Info.plist"
+
+echo "Data directory: $DATA_DIR"
 echo "Signing $APP_BUNDLE..."
 codesign --force --deep --sign - "$APP_BUNDLE"
 

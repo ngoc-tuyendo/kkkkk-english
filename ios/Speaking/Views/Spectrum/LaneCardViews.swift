@@ -126,35 +126,66 @@ public struct SpectrumLaneSectionView: View {
     public let matchedIds: Set<String>
     public let masteredIds: Set<String>
     public let store: SpectrumStore
+    public let isExpanded: Bool
     public let paletteResolver: (VerbID) -> DomainPalette
+    public let onToggleExpand: () -> Void
     public let onSelectPhrase: (String) -> Void
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            laneHeader
+        VStack(alignment: .leading, spacing: 0) {
+            Button(action: onToggleExpand) {
+                laneHeader
+                    .padding(14)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("\(lane.title), \(lane.allReferencedPhraseIds.count) chunks")
+            .accessibilityHint(isExpanded ? "Collapse section" : "Expand section")
+            .accessibilityAddTraits(isExpanded ? [.isSelected] : [])
 
-            switch lane.shape {
-            case .scale:
-                scaleBody
-            case .contrast:
-                contrastBody
-            case .perspective:
-                perspectiveBody
+            if isExpanded {
+                Rectangle()
+                    .fill(AppTheme.divider)
+                    .frame(height: 1)
+                    .padding(.horizontal, 14)
+
+                Group {
+                    switch lane.shape {
+                    case .scale:
+                        scaleBody
+                    case .contrast:
+                        contrastBody
+                    case .perspective:
+                        perspectiveBody
+                    }
+                }
+                .padding(.horizontal, 14)
+                .padding(.top, 12)
+                .padding(.bottom, 14)
+                .transition(.opacity)
             }
         }
-        .padding(14)
         .background(
             RoundedRectangle(cornerRadius: AppTheme.Radius.lg, style: .continuous)
                 .fill(AppTheme.cardBg)
         )
         .overlay(
             RoundedRectangle(cornerRadius: AppTheme.Radius.lg, style: .continuous)
-                .stroke(AppTheme.border, lineWidth: 1)
+                .stroke(isExpanded ? AppTheme.activeBorder : AppTheme.border, lineWidth: 1)
+        )
+        .shadow(
+            color: .black.opacity(isExpanded ? 0.06 : 0),
+            radius: 8,
+            y: 2
         )
     }
 
     private var laneHeader: some View {
-        HStack(alignment: .top, spacing: 10) {
+        let totalCount = lane.allReferencedPhraseIds.count
+        let matchedCount = lane.allReferencedPhraseIds.reduce(0) { $0 + (matchedIds.contains($1) ? 1 : 0) }
+        let countLabel = store.filter.hasActivePhraseFilter ? "\(matchedCount)/\(totalCount)" : "\(totalCount)"
+
+        return HStack(alignment: .center, spacing: 10) {
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
                     Label(lane.shape.shortLabel, systemImage: lane.shape.symbolName)
@@ -167,7 +198,7 @@ public struct SpectrumLaneSectionView: View {
                                 .fill(shapePalette.softBg)
                         )
 
-                    Text("\(lane.allReferencedPhraseIds.count)")
+                    Text(countLabel)
                         .font(.system(size: 10.5, weight: .bold).monospacedDigit())
                         .foregroundStyle(AppTheme.textMuted)
                 }
@@ -176,13 +207,25 @@ public struct SpectrumLaneSectionView: View {
                     .font(AppTheme.FontStyle.cardTitle)
                     .foregroundStyle(AppTheme.textPrimary)
                     .lineLimit(2)
+                    .multilineTextAlignment(.leading)
 
                 Text(lane.subtitle)
                     .font(AppTheme.FontStyle.caption)
                     .foregroundStyle(AppTheme.textMuted)
                     .lineLimit(2)
+                    .multilineTextAlignment(.leading)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+
+            Image(systemName: "chevron.down")
+                .font(.system(size: 12, weight: .bold))
+                .foregroundStyle(isExpanded ? AppTheme.textPrimary : AppTheme.textSubtle)
+                .rotationEffect(.degrees(isExpanded ? 0 : -90))
+                .frame(width: 28, height: 28)
+                .background(
+                    RoundedRectangle(cornerRadius: AppTheme.Radius.sm, style: .continuous)
+                        .fill(isExpanded ? AppTheme.subtleBg : Color.clear)
+                )
         }
     }
 

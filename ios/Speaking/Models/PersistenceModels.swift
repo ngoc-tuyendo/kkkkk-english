@@ -11,6 +11,7 @@ public struct ContentPackDocument: Codable, Identifiable, Hashable, Sendable {
     public let lanes: [SpectrumLane]
     public let chains: [StoryChain]
     public let axes: [NuanceAxis]?
+    public let academic: AcademicPack?
 
     public var id: String { packId }
 
@@ -22,7 +23,8 @@ public struct ContentPackDocument: Codable, Identifiable, Hashable, Sendable {
         phrases: [PhraseItem],
         lanes: [SpectrumLane],
         chains: [StoryChain],
-        axes: [NuanceAxis]? = nil
+        axes: [NuanceAxis]? = nil,
+        academic: AcademicPack? = nil
     ) {
         self.schemaVersion = schemaVersion
         self.packId = packId
@@ -32,6 +34,7 @@ public struct ContentPackDocument: Codable, Identifiable, Hashable, Sendable {
         self.lanes = lanes
         self.chains = chains
         self.axes = axes
+        self.academic = academic
     }
 }
 
@@ -80,19 +83,54 @@ public struct AppSettings: Codable, Hashable, Sendable {
     }
 }
 
+public struct UserProfile: Codable, Hashable, Sendable {
+    public var displayName: String
+
+    public init(displayName: String = "") {
+        self.displayName = displayName
+    }
+
+    public var trimmedName: String {
+        displayName.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    public var initials: String {
+        let parts = trimmedName.split(whereSeparator: { $0.isWhitespace })
+        if parts.isEmpty { return "" }
+        if parts.count == 1 {
+            return String(parts[0].prefix(2)).uppercased()
+        }
+        let first = parts.first?.first.map(String.init) ?? ""
+        let last = parts.last?.first.map(String.init) ?? ""
+        return (first + last).uppercased()
+    }
+}
+
 public struct PersistedUserState: Codable, Hashable, Sendable {
     public var schemaVersion: Int
     public var masteredIds: [String]
     public var quizStats: QuizStats
+    public var academicMasteredIds: [String]?
+    public var academicNeedsPracticeIds: [String]?
+    public var pinnedAcademicCombos: [PinnedAcademicCombo]?
+    public var customAcademicPresets: [AcademicDomainPreset]?
 
     public init(
         schemaVersion: Int = 1,
         masteredIds: [String] = [],
-        quizStats: QuizStats = QuizStats()
+        quizStats: QuizStats = QuizStats(),
+        academicMasteredIds: [String]? = nil,
+        academicNeedsPracticeIds: [String]? = nil,
+        pinnedAcademicCombos: [PinnedAcademicCombo]? = nil,
+        customAcademicPresets: [AcademicDomainPreset]? = nil
     ) {
         self.schemaVersion = schemaVersion
         self.masteredIds = masteredIds
         self.quizStats = quizStats
+        self.academicMasteredIds = academicMasteredIds
+        self.academicNeedsPracticeIds = academicNeedsPracticeIds
+        self.pinnedAcademicCombos = pinnedAcademicCombos
+        self.customAcademicPresets = customAcademicPresets
     }
 }
 
@@ -103,6 +141,12 @@ public struct UserBackupDocument: Codable, Sendable {
     public let quizStats: QuizStats
     public let settings: AppSettings
     public let importedPacks: [ContentPackDocument]
+    public let profile: UserProfile?
+    public let profileAvatarBase64: String?
+    public let academicMasteredIds: [String]?
+    public let academicNeedsPracticeIds: [String]?
+    public let pinnedAcademicCombos: [PinnedAcademicCombo]?
+    public let customAcademicPresets: [AcademicDomainPreset]?
 
     public init(
         schemaVersion: Int = 1,
@@ -110,7 +154,13 @@ public struct UserBackupDocument: Codable, Sendable {
         masteredIds: [String],
         quizStats: QuizStats,
         settings: AppSettings,
-        importedPacks: [ContentPackDocument]
+        importedPacks: [ContentPackDocument],
+        profile: UserProfile? = nil,
+        profileAvatarBase64: String? = nil,
+        academicMasteredIds: [String]? = nil,
+        academicNeedsPracticeIds: [String]? = nil,
+        pinnedAcademicCombos: [PinnedAcademicCombo]? = nil,
+        customAcademicPresets: [AcademicDomainPreset]? = nil
     ) {
         self.schemaVersion = schemaVersion
         self.exportedAt = exportedAt
@@ -118,5 +168,11 @@ public struct UserBackupDocument: Codable, Sendable {
         self.quizStats = quizStats
         self.settings = settings
         self.importedPacks = importedPacks
+        self.profile = profile
+        self.profileAvatarBase64 = profileAvatarBase64
+        self.academicMasteredIds = academicMasteredIds
+        self.academicNeedsPracticeIds = academicNeedsPracticeIds
+        self.pinnedAcademicCombos = pinnedAcademicCombos
+        self.customAcademicPresets = customAcademicPresets
     }
 }

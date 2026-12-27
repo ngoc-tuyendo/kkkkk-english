@@ -12,7 +12,9 @@
 		2CC99E18C3B80AE33AC61DC1 /* QuizEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 784FD0359B407393EEA32972 /* QuizEngine.swift */; };
 		BBC7E14F47AA830DFE52A1AA /* SpectrumStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6838B4306D64C082B54A0EC /* SpectrumStore.swift */; };
 		47B5B296E6BCC265DA9241BE /* StudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F036CF8A796EFB8785FD78E0 /* StudioEngine.swift */; };
+		AA110001BB220001CC330001 /* AcademicStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA220001BB220001CC330001 /* AcademicStore.swift */; };
 		CD5483957E853D1CA6E5A1A9 /* CoreModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD377012EE3FB4F5E397CBB6 /* CoreModels.swift */; };
+		AA110002BB220002CC330002 /* AcademicModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA220002BB220002CC330002 /* AcademicModels.swift */; };
 		B458AF20E81ABC4B35C676F8 /* PersistenceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 666C5F98D2D8798D578508AB /* PersistenceModels.swift */; };
 		D5E2216DADD6DCEAEEBE5A00 /* QuizModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7719531F512246FF4097BA1E /* QuizModels.swift */; };
 		BB8F5D249F3FD0235BE8333A /* DataLoaderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D43C757F8662F7342BCBF0A /* DataLoaderService.swift */; };
@@ -31,7 +33,13 @@
 		AD015583A331EB2E481DE279 /* PhraseInspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA874469174A1B945103F88F /* PhraseInspectorView.swift */; };
 		AB2C37A17410C5E8D568E746 /* SpectrumTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2CE2CF4FAB762C034C75929 /* SpectrumTabView.swift */; };
 		F7749DE551DD3F4E5AFFC8E5 /* StudioTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F239DB83EC8453657843BF58 /* StudioTabView.swift */; };
+		AA110003BB220003CC330003 /* AcademicTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA220003BB220003CC330003 /* AcademicTabView.swift */; };
+		AA110004BB220004CC330004 /* AcademicPlaybookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA220004BB220004CC330004 /* AcademicPlaybookView.swift */; };
+		AA110005BB220005CC330005 /* AcademicDrillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA220005BB220005CC330005 /* AcademicDrillView.swift */; };
+		AA110006BB220006CC330006 /* AcademicComposerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA220006BB220006CC330006 /* AcademicComposerView.swift */; };
 		2FBF49E5568D7F4F6EBB8A43 /* seed_data.json in Resources */ = {isa = PBXBuildFile; fileRef = 63067D987CBDE7E0C235848E /* seed_data.json */; };
+		19B0B05A8D3639A1AC545191 /* background.jpg in Resources */ = {isa = PBXBuildFile; fileRef = C2A4778524B72EB46D70F938 /* background.jpg */; };
+		3F8A2C91B4E56D709A1B2C3D /* app_icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 4E9B3D02C5F67E810B2C3D4E /* app_icon.png */; };
 		A74D3F0F546C24E1AD1BFE96 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8D7172619DB15AD08404D409 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 /* Begin PBXFileReference section */
@@ -43,7 +51,9 @@
 		784FD0359B407393EEA32972 /* QuizEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "QuizEngine.swift"; sourceTree = "<group>"; };
 		E6838B4306D64C082B54A0EC /* SpectrumStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpectrumStore.swift"; sourceTree = "<group>"; };
 		F036CF8A796EFB8785FD78E0 /* StudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StudioEngine.swift"; sourceTree = "<group>"; };
+		AA220001BB220001CC330001 /* AcademicStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AcademicStore.swift"; sourceTree = "<group>"; };
 		AD377012EE3FB4F5E397CBB6 /* CoreModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CoreModels.swift"; sourceTree = "<group>"; };
+		AA220002BB220002CC330002 /* AcademicModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AcademicModels.swift"; sourceTree = "<group>"; };
 		666C5F98D2D8798D578508AB /* PersistenceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PersistenceModels.swift"; sourceTree = "<group>"; };
 		7719531F512246FF4097BA1E /* QuizModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "QuizModels.swift"; sourceTree = "<group>"; };
 		0D43C757F8662F7342BCBF0A /* DataLoaderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DataLoaderService.swift"; sourceTree = "<group>"; };
@@ -62,7 +72,13 @@
 		CA874469174A1B945103F88F /* PhraseInspectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhraseInspectorView.swift"; sourceTree = "<group>"; };
 		E2CE2CF4FAB762C034C75929 /* SpectrumTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpectrumTabView.swift"; sourceTree = "<group>"; };
 		F239DB83EC8453657843BF58 /* StudioTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StudioTabView.swift"; sourceTree = "<group>"; };
+		AA220003BB220003CC330003 /* AcademicTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AcademicTabView.swift"; sourceTree = "<group>"; };
+		AA220004BB220004CC330004 /* AcademicPlaybookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AcademicPlaybookView.swift"; sourceTree = "<group>"; };
+		AA220005BB220005CC330005 /* AcademicDrillView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AcademicDrillView.swift"; sourceTree = "<group>"; };
+		AA220006BB220006CC330006 /* AcademicComposerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AcademicComposerView.swift"; sourceTree = "<group>"; };
 		63067D987CBDE7E0C235848E /* seed_data.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "seed_data.json"; sourceTree = "<group>"; };
+		C2A4778524B72EB46D70F938 /* background.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "background.jpg"; sourceTree = "<group>"; };
+		4E9B3D02C5F67E810B2C3D4E /* app_icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "app_icon.png"; sourceTree = "<group>"; };
 		8D7172619DB15AD08404D409 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 /* Begin PBXFrameworksBuildPhase section */
@@ -117,6 +133,7 @@
 		CDD5DD52CBA7FC21D7B327AD /* Engines */ = {
 			isa = PBXGroup;
 			children = (
+				AA220001BB220001CC330001 /* AcademicStore.swift */,
 				19AF58A24365DD5323D00D92 /* AppRepository.swift */,
 				802B497CE9FFF674970DA776 /* NuanceAxesStore.swift */,
 				784FD0359B407393EEA32972 /* QuizEngine.swift */,
@@ -129,6 +146,7 @@
 		34FF20919DCCC2B2CAC70F11 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				AA220002BB220002CC330002 /* AcademicModels.swift */,
 				AD377012EE3FB4F5E397CBB6 /* CoreModels.swift */,
 				666C5F98D2D8798D578508AB /* PersistenceModels.swift */,
 				7719531F512246FF4097BA1E /* QuizModels.swift */,
@@ -140,6 +158,8 @@
 			isa = PBXGroup;
 			children = (
 				63067D987CBDE7E0C235848E /* seed_data.json */,
+				C2A4778524B72EB46D70F938 /* background.jpg */,
+				4E9B3D02C5F67E810B2C3D4E /* app_icon.png */,
 				8D7172619DB15AD08404D409 /* Assets.xcassets */,
 			);
 			path = "Resources";
@@ -168,6 +188,7 @@
 		08BBF1A1A1D81F617BE01CB9 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				AA330001BB330001CC330001 /* Academic */,
 				0E9F65AC3F5FF186C490FFDA /* Axes */,
 				1F1D00D16A1A6655A8E24522 /* Quiz */,
 				B7F719BE7842D00A4CA8D45F /* Root */,
@@ -176,6 +197,17 @@
 				6623522A2408AC0FF871E6FC /* Studio */,
 			);
 			path = "Views";
+			sourceTree = "<group>";
+		};
+		AA330001BB330001CC330001 /* Academic */ = {
+			isa = PBXGroup;
+			children = (
+				AA220003BB220003CC330003 /* AcademicTabView.swift */,
+				AA220004BB220004CC330004 /* AcademicPlaybookView.swift */,
+				AA220005BB220005CC330005 /* AcademicDrillView.swift */,
+				AA220006BB220006CC330006 /* AcademicComposerView.swift */,
+			);
+			path = "Academic";
 			sourceTree = "<group>";
 		};
 		0E9F65AC3F5FF186C490FFDA /* Axes */ = {
@@ -281,6 +313,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				2FBF49E5568D7F4F6EBB8A43 /* seed_data.json in Resources */,
+				19B0B05A8D3639A1AC545191 /* background.jpg in Resources */,
+				3F8A2C91B4E56D709A1B2C3D /* app_icon.png in Resources */,
 				A74D3F0F546C24E1AD1BFE96 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -316,6 +350,12 @@
 				AD015583A331EB2E481DE279 /* PhraseInspectorView.swift in Sources */,
 				AB2C37A17410C5E8D568E746 /* SpectrumTabView.swift in Sources */,
 				F7749DE551DD3F4E5AFFC8E5 /* StudioTabView.swift in Sources */,
+				AA110001BB220001CC330001 /* AcademicStore.swift in Sources */,
+				AA110002BB220002CC330002 /* AcademicModels.swift in Sources */,
+				AA110003BB220003CC330003 /* AcademicTabView.swift in Sources */,
+				AA110004BB220004CC330004 /* AcademicPlaybookView.swift in Sources */,
+				AA110005BB220005CC330005 /* AcademicDrillView.swift in Sources */,
+				AA110006BB220006CC330006 /* AcademicComposerView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

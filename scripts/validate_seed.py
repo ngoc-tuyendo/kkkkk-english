@@ -39,6 +39,8 @@ VALID_LOGIC_TYPES = {
     "contrast-shift",
     "condition-outcome",
 }
+VALID_ACADEMIC_SLOTS = {"opener", "core", "closer"}
+VALID_ACADEMIC_CONTEXTS = {"presentation", "qa"}
 
 
 def find_exact_occurrences(haystack: str, needle: str) -> list[tuple[int, int]]:
@@ -458,6 +460,198 @@ def validate_content_pack(
                             errors.append(f"[Rule 7] Axis '{aid}' stop '{spid}' missing '{key}'")
                     axis_stop_total += 1
 
+    # Academic Pack validation (optional extension field)
+    academic = data.get("academic")
+    academic_stats: dict[str, int] = {}
+    if academic is not None:
+        if not isinstance(academic, dict):
+            errors.append("[Rule 7] academic must be an object when provided")
+        else:
+            ac_groups = academic.get("groups", [])
+            ac_chunks = academic.get("chunks", [])
+            ac_formulas = academic.get("formulas", [])
+            ac_prompts = academic.get("qaPrompts", [])
+            ac_sprints = academic.get("flowSprints", [])
+            ac_presets = academic.get("domainPresets", [])
+
+            group_map: dict[str, dict[str, Any]] = {}
+            for idx, grp in enumerate(ac_groups):
+                gid = grp.get("id", "")
+                if not isinstance(gid, str) or not KEBAB_RE.match(gid):
+                    errors.append(f"[Rule 2] academic.groups[{idx}] invalid kebab-case id: {gid!r}")
+                    continue
+                if gid in group_map:
+                    errors.append(f"[Rule 2] Duplicate academic group id: {gid}")
+                    continue
+                if grp.get("slot") not in VALID_ACADEMIC_SLOTS:
+                    errors.append(f"[Rule 7] Academic group '{gid}' invalid slot: {grp.get('slot')!r}")
+                if not isinstance(grp.get("icon"), str) or not SF_SYMBOL_RE.match(grp["icon"]):
+                    errors.append(f"[Rule 7] Academic group '{gid}' invalid SF Symbol icon: {grp.get('icon')!r}")
+                for key in ("title", "subtitleVi"):
+                    if not isinstance(grp.get(key), str) or not grp[key].strip():
+                        errors.append(f"[Rule 7] Academic group '{gid}' missing '{key}'")
+                group_map[gid] = grp
+
+            chunk_map: dict[str, dict[str, Any]] = {}
+            for idx, ch in enumerate(ac_chunks):
+                cid = ch.get("id", "")
+                if not isinstance(cid, str) or not KEBAB_RE.match(cid):
+                    errors.append(f"[Rule 2] academic.chunks[{idx}] invalid kebab-case id: {cid!r}")
+                    continue
+                if cid in chunk_map:
+                    errors.append(f"[Rule 2] Duplicate academic chunk id: {cid}")
+                    continue
+                slot = ch.get("slot")
+                if slot not in VALID_ACADEMIC_SLOTS:
+                    errors.append(f"[Rule 7] Academic chunk '{cid}' invalid slot: {slot!r}")
+                gid = ch.get("groupId", "")
+                if gid not in group_map:
+                    errors.append(f"[Rule 5] Academic chunk '{cid}' references missing groupId '{gid}'")
+                elif group_map[gid].get("slot") != slot:
+                    errors.append(f"[Rule 5] Academic chunk '{cid}' slot '{slot}' mismatches group '{gid}' slot '{group_map[gid].get('slot')}'")
+                for key in ("template", "spokenForm", "grammarTag", "meaningVi", "nuanceNote"):
+                    if not isinstance(ch.get(key), str) or not ch[key].strip():
+                        errors.append(f"[Rule 7] Academic chunk '{cid}' missing '{key}'")
+                chunk_map[cid] = ch
+
+            def check_three_spans(label: str, text: str, s1: str, s2: str, s3: str) -> None:
+                spans = [("openerSpan", s1), ("coreSpan", s2), ("closerSpan", s3)]
+                found_ranges: list[tuple[str, tuple[int, int]]] = []
+                for name, sp in spans:
+                    matches = find_exact_occurrences(text, sp)
+                    if len(matches) != 1:
+                        errors.append(f"[Rule 4] {label} {name} {sp!r} matched {len(matches)} times in {text!r}")
+                    else:
+                        found_ranges.append((name, matches[0]))
+                if len(found_ranges) == 3:
+                    for i in range(3):
+                        for j in range(i + 1, 3):
+                            if ranges_overlap(found_ranges[i][1], found_ranges[j][1]):
+                                errors.append(f"[Rule 4] {label} {found_ranges[i][0]} and {found_ranges[j][0]} overlap")
+
+            formula_map: dict[str, dict[str, Any]] = {}
+            example_ids: set[str] = set()
+            for idx, fm in enumerate(ac_formulas):
+                fid = fm.get("id", "")
+                if not isinstance(fid, str) or not KEBAB_RE.match(fid):
+                    errors.append(f"[Rule 2] academic.formulas[{idx}] invalid kebab-case id: {fid!r}")
+                    continue
+                if fid in formula_map:
+                    errors.append(f"[Rule 2] Duplicate academic formula id: {fid}")
+                    continue
+                if fm.get("context") not in VALID_ACADEMIC_CONTEXTS:
+                    errors.append(f"[Rule 7] Academic formula '{fid}' invalid context: {fm.get('context')!r}")
+                if not isinstance(fm.get("icon"), str) or not SF_SYMBOL_RE.match(fm["icon"]):
+                    errors.append(f"[Rule 7] Academic formula '{fid}' invalid SF Symbol icon: {fm.get('icon')!r}")
+                for key in ("title", "subtitleVi", "triggerVi"):
+                    if not isinstance(fm.get(key), str) or not fm[key].strip():
+                        errors.append(f"[Rule 7] Academic formula '{fid}' missing '{key}'")
+                for field, expected_slot in (
+                    ("openerGroupIds", "opener"),
+                    ("coreGroupIds", "core"),
+                    ("closerGroupIds", "closer"),
+                ):
+                    gids = fm.get(field, [])
+                    if not isinstance(gids, list) or len(gids) == 0:
+                        errors.append(f"[Rule 5] Academic formula '{fid}' {field} must be non-empty")
+                    else:
+                        for gid in gids:
+                            if gid not in group_map:
+                                errors.append(f"[Rule 5] Academic formula '{fid}' references missing group '{gid}'")
+                            elif group_map[gid].get("slot") != expected_slot:
+                                errors.append(f"[Rule 5] Academic formula '{fid}' group '{gid}' is not slot '{expected_slot}'")
+                examples = fm.get("examples", [])
+                if not isinstance(examples, list) or len(examples) == 0:
+                    errors.append(f"[Rule 7] Academic formula '{fid}' must have >= 1 example")
+                for ex in examples:
+                    eid = ex.get("id", "")
+                    if not isinstance(eid, str) or not KEBAB_RE.match(eid):
+                        errors.append(f"[Rule 2] Academic formula '{fid}' invalid example id: {eid!r}")
+                        continue
+                    if eid in example_ids:
+                        errors.append(f"[Rule 2] Duplicate academic example id: {eid}")
+                    example_ids.add(eid)
+                    for id_key, expected_slot in (
+                        ("openerId", "opener"),
+                        ("coreId", "core"),
+                        ("closerId", "closer"),
+                    ):
+                        cid = ex.get(id_key, "")
+                        if cid not in chunk_map:
+                            errors.append(f"[Rule 5] Academic example '{eid}' references missing {id_key} '{cid}'")
+                        elif chunk_map[cid].get("slot") != expected_slot:
+                            errors.append(f"[Rule 5] Academic example '{eid}' {id_key} '{cid}' has wrong slot")
+                    check_three_spans(
+                        f"Academic example '{eid}'",
+                        ex.get("fullEn", ""),
+                        ex.get("openerSpan", ""),
+                        ex.get("coreSpan", ""),
+                        ex.get("closerSpan", ""),
+                    )
+                formula_map[fid] = fm
+
+            prompt_ids: set[str] = set()
+            for idx, pr in enumerate(ac_prompts):
+                pid = pr.get("id", "")
+                if not isinstance(pid, str) or not KEBAB_RE.match(pid):
+                    errors.append(f"[Rule 2] academic.qaPrompts[{idx}] invalid kebab-case id: {pid!r}")
+                    continue
+                if pid in prompt_ids:
+                    errors.append(f"[Rule 2] Duplicate academic qaPrompt id: {pid}")
+                prompt_ids.add(pid)
+                if pr.get("formulaId") not in formula_map:
+                    errors.append(f"[Rule 5] Academic qaPrompt '{pid}' references missing formula '{pr.get('formulaId')}'")
+                check_three_spans(
+                    f"Academic qaPrompt '{pid}'",
+                    pr.get("modelAnswerEn", ""),
+                    pr.get("openerSpan", ""),
+                    pr.get("coreSpan", ""),
+                    pr.get("closerSpan", ""),
+                )
+
+            sprint_ids: set[str] = set()
+            for idx, sp in enumerate(ac_sprints):
+                sid = sp.get("id", "")
+                if not isinstance(sid, str) or not KEBAB_RE.match(sid):
+                    errors.append(f"[Rule 2] academic.flowSprints[{idx}] invalid kebab-case id: {sid!r}")
+                    continue
+                if sid in sprint_ids:
+                    errors.append(f"[Rule 2] Duplicate academic flowSprint id: {sid}")
+                sprint_ids.add(sid)
+                steps = sp.get("steps", [])
+                if len(steps) != 3:
+                    errors.append(f"[Rule 6] Academic flowSprint '{sid}' must have exactly 3 steps")
+                for st_idx, st in enumerate(steps):
+                    if st.get("formulaId") not in formula_map:
+                        errors.append(f"[Rule 5] Academic flowSprint '{sid}' step[{st_idx}] references missing formula '{st.get('formulaId')}'")
+                    check_three_spans(
+                        f"Academic flowSprint '{sid}' step[{st_idx}]",
+                        st.get("lineEn", ""),
+                        st.get("openerSpan", ""),
+                        st.get("coreSpan", ""),
+                        st.get("closerSpan", ""),
+                    )
+
+            preset_ids: set[str] = set()
+            for idx, pre in enumerate(ac_presets):
+                pre_id = pre.get("id", "")
+                if not isinstance(pre_id, str) or not KEBAB_RE.match(pre_id):
+                    errors.append(f"[Rule 2] academic.domainPresets[{idx}] invalid kebab-case id: {pre_id!r}")
+                    continue
+                if pre_id in preset_ids:
+                    errors.append(f"[Rule 2] Duplicate academic domainPreset id: {pre_id}")
+                preset_ids.add(pre_id)
+
+            academic_stats = {
+                "academicGroups": len(group_map),
+                "academicChunks": len(chunk_map),
+                "academicFormulas": len(formula_map),
+                "academicExamples": len(example_ids),
+                "academicQAPrompts": len(prompt_ids),
+                "academicFlowSprints": len(sprint_ids),
+                "academicPresets": len(preset_ids),
+            }
+
     stats = {
         "phrases": len(phrase_map),
         "verbs": dict(sorted(verb_counts.items())),
@@ -474,6 +668,7 @@ def validate_content_pack(
         "exampleLogics": dict(sorted(logic_counts_examples.items())),
         "axes": len(axis_ids),
         "axisStops": axis_stop_total,
+        **academic_stats,
     }
     return errors, warnings, stats
 

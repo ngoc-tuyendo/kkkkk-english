@@ -1,5 +1,8 @@
 import SwiftUI
 import UniformTypeIdentifiers
+#if os(iOS)
+import PhotosUI
+#endif
 
 // MARK: - Settings & Data Modal (In-Modal Sub-View + Inline Confirmations) (spec.md §6.2)
 
@@ -30,6 +33,12 @@ public struct SettingsModalView: View {
     @State private var showFileExporter: Bool = false
     @State private var exportDocument = BackupJSONDocument()
 
+    #if os(iOS)
+    @State private var selectedPhotoItem: PhotosPickerItem? = nil
+    #else
+    @State private var showAvatarFileImporter: Bool = false
+    #endif
+
     public init() {}
 
     public var body: some View {
@@ -56,8 +65,31 @@ public struct SettingsModalView: View {
                 )
                 dataBackupBody
                     .transition(.opacity)
+                    .fileImporter(
+                        isPresented: $showFileImporter,
+                        allowedContentTypes: [.json],
+                        allowsMultipleSelection: false
+                    ) { result in
+                        handleFileImport(result)
+                    }
+                    .fileExporter(
+                        isPresented: $showFileExporter,
+                        document: exportDocument,
+                        contentType: .json,
+                        defaultFilename: "speaking-backup.json"
+                    ) { result in
+                        switch result {
+                        case .success:
+                            toast.show("Backup exported")
+                        case .failure(let error):
+                            toast.show("Export failed: \(error.localizedDescription)", isError: true)
+                        }
+                    }
             }
         }
+        #if os(macOS)
+        .frame(minWidth: 420, idealWidth: 460, minHeight: 560, idealHeight: 640)
+        #endif
         .background(AppTheme.pageBg)
         .onAppear {
             voices = tts.availableEnglishVoices()
@@ -65,37 +97,28 @@ public struct SettingsModalView: View {
         .onDisappear {
             tts.stop()
         }
-        .fileImporter(
-            isPresented: $showFileImporter,
-            allowedContentTypes: [.json],
-            allowsMultipleSelection: false
-        ) { result in
-            handleFileImport(result)
-        }
-        .fileExporter(
-            isPresented: $showFileExporter,
-            document: exportDocument,
-            contentType: .json,
-            defaultFilename: "speaking-backup.json"
-        ) { result in
-            switch result {
-            case .success:
-                toast.show("Backup exported")
-            case .failure(let error):
-                toast.show("Export failed: \(error.localizedDescription)", isError: true)
-            }
-        }
     }
 
     // MARK: - Main Settings Page
 
     private var mainHeader: some View {
         FrostedHeaderBar {
-            HStack {
-                Text("Settings")
-                    .font(AppTheme.FontStyle.pageTitle)
-                    .foregroundStyle(AppTheme.textPrimary)
-                Spacer()
+            HStack(spacing: 11) {
+                AppIconBadgeView(size: 40)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Speaking")
+                        .font(AppTheme.FontStyle.pageTitle)
+                        .foregroundStyle(AppTheme.textPrimary)
+                        .lineLimit(1)
+
+                    Text("luyện cho kkkkk bon mồm")
+                        .font(AppTheme.FontStyle.micro)
+                        .foregroundStyle(AppTheme.textMuted)
+                        .lineLimit(1)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+
                 Button {
                     dismiss()
                 } label: {
@@ -117,6 +140,9 @@ public struct SettingsModalView: View {
     private var mainBody: some View {
         ScrollView {
             VStack(spacing: 16) {
+                // Profile Identity Block (ui_ux.md §5.5)
+                profileSection
+
                 // Appearance
                 sectionCard(title: "APPEARANCE") {
                     SegmentedPillControl(
@@ -247,7 +273,194 @@ public struct SettingsModalView: View {
             }
             .padding(16)
         }
+        #if os(iOS)
+        .onChange(of: selectedPhotoItem) { _, newItem in
+            guard let newItem else { return }
+            Task {
+                defer { selectedPhotoItem = nil }
+                do {
+                    guard let rawData = try await newItem.loadTransferable(type: Data.self) else {
+                        toast.show("Could not load selected photo", isError: true)
+                        return
+                    }
+                    try repository.updateProfileAvatar(from: rawData)
+                    toast.show("Profile photo updated")
+                } catch {
+                    toast.show(error.localizedDescription, isError: true)
+                }
+            }
+        }
+        #else
+        .fileImporter(
+            isPresented: $showAvatarFileImporter,
+            allowedContentTypes: [.image],
+            allowsMultipleSelection: false
+        ) { result in
+            handleAvatarFileImport(result)
+        }
+        #endif
     }
+
+    private var profileSection: some View {
+        let hasAvatar = repository.profileAvatarData != nil
+
+        return sectionCard(title: "PROFILE") {
+            HStack(spacing: 14) {
+                profileAvatarPickerTrigger
+
+                VStack(alignment: .leading, spacing: 8) {
+                    TextField(
+                        "Your name",
+                        text: Binding(
+                            get: { repository.userProfile.displayName },
+                            set: { repository.updateProfileName($0) }
+                        )
+                    )
+                    .font(AppTheme.FontStyle.bodyMedium)
+                    .foregroundStyle(AppTheme.textPrimary)
+                    .textFieldStyle(.plain)
+                    .padding(.horizontal, 10)
+                    .frame(height: 34)
+                    .background(
+                        RoundedRectangle(cornerRadius: AppTheme.Radius.sm, style: .continuous)
+                            .fill(AppTheme.inputBg)
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: AppTheme.Radius.sm, style: .continuous)
+                            .stroke(AppTheme.inputBorder, lineWidth: 1)
+                    )
+
+                    HStack(spacing: 8) {
+                        uploadPhotoButton(hasAvatar: hasAvatar)
+
+                        if hasAvatar {
+                            Button {
+                                removeAvatar()
+                            } label: {
+                                HStack(spacing: 4) {
+                                    Image(systemName: "trash")
+                                        .font(.system(size: 11, weight: .semibold))
+                                    Text("Remove")
+                                        .font(AppTheme.FontStyle.control)
+                                        .lineLimit(1)
+                                }
+                            }
+                            .buttonStyle(SubtlePressPillButtonStyle(tone: .danger))
+                            .accessibilityLabel("Remove profile photo")
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var profileAvatarPickerTrigger: some View {
+        let avatar = ZStack(alignment: .bottomTrailing) {
+            ProfileAvatarView(
+                imageData: repository.profileAvatarData,
+                initials: repository.userProfile.initials,
+                size: 64
+            )
+
+            Image(systemName: "camera.fill")
+                .font(.system(size: 9.5, weight: .bold))
+                .foregroundStyle(.white)
+                .frame(width: 22, height: 22)
+                .background(Circle().fill(AppTheme.accent))
+                .overlay(Circle().stroke(AppTheme.cardBg, lineWidth: 2))
+                .offset(x: 2, y: 2)
+        }
+
+        #if os(iOS)
+        PhotosPicker(selection: $selectedPhotoItem, matching: .images, photoLibrary: .shared()) {
+            avatar
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(repository.profileAvatarData != nil ? "Change profile photo" : "Upload profile photo")
+        #else
+        Button {
+            showAvatarFileImporter = true
+        } label: {
+            avatar
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(repository.profileAvatarData != nil ? "Change profile photo" : "Upload profile photo")
+        .help(repository.profileAvatarData != nil ? "Change profile photo" : "Upload profile photo")
+        #endif
+    }
+
+    @ViewBuilder
+    private func uploadPhotoButton(hasAvatar: Bool) -> some View {
+        let labelView = HStack(spacing: 5) {
+            Image(systemName: hasAvatar ? "photo" : "arrow.up.circle")
+                .font(.system(size: 11.5, weight: .semibold))
+            Text(hasAvatar ? "Change Photo" : "Upload Photo")
+                .font(AppTheme.FontStyle.control)
+                .lineLimit(1)
+        }
+        .foregroundStyle(AppTheme.textBody)
+        .padding(.horizontal, 10)
+        .frame(height: 28)
+        .background(
+            RoundedRectangle(cornerRadius: AppTheme.Radius.sm, style: .continuous)
+                .fill(AppTheme.cardBg)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: AppTheme.Radius.sm, style: .continuous)
+                .stroke(AppTheme.inputBorder, lineWidth: 1)
+        )
+
+        #if os(iOS)
+        PhotosPicker(selection: $selectedPhotoItem, matching: .images, photoLibrary: .shared()) {
+            labelView
+        }
+        .buttonStyle(.plain)
+        #else
+        Button {
+            showAvatarFileImporter = true
+        } label: {
+            labelView
+        }
+        .buttonStyle(.plain)
+        #endif
+    }
+
+    private func removeAvatar() {
+        let snapshot = repository.removeProfileAvatar()
+        toast.show(
+            "Profile photo removed",
+            undoLabel: snapshot != nil ? "Undo" : nil,
+            onUndo: {
+                if let snapshot {
+                    repository.restoreUndoSnapshot(snapshot)
+                }
+            }
+        )
+    }
+
+    #if !os(iOS)
+    private func handleAvatarFileImport(_ result: Result<[URL], Error>) {
+        switch result {
+        case .failure(let error):
+            toast.show("Upload failed: \(error.localizedDescription)", isError: true)
+        case .success(let urls):
+            guard let url = urls.first else { return }
+            let access = url.startAccessingSecurityScopedResource()
+            defer {
+                if access { url.stopAccessingSecurityScopedResource() }
+            }
+            do {
+                let data = try Data(contentsOf: url)
+                try repository.updateProfileAvatar(from: data)
+                toast.show("Profile photo updated")
+            } catch {
+                toast.show(error.localizedDescription, isError: true)
+            }
+        }
+    }
+    #endif
 
     // MARK: - In-Modal Sub-View: Data & Backup
 
@@ -272,7 +485,7 @@ public struct SettingsModalView: View {
                                         .font(AppTheme.FontStyle.bodyMedium)
                                         .foregroundStyle(AppTheme.textPrimary)
                                         .lineLimit(1)
-                                    Text("\(seed.phrases.count) chunks · \(seed.lanes.count) lanes · \(seed.axes?.count ?? 0) axes")
+                                    Text("\(seed.phrases.count) chunks · \(seed.lanes.count) lanes · \(seed.axes?.count ?? 0) axes · \(seed.academic?.chunks.count ?? 0) academic")
                                         .font(AppTheme.FontStyle.micro)
                                         .foregroundStyle(AppTheme.textMuted)
                                 }
