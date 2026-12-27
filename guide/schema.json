@@ -1,0 +1,506 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://speaking.local/schemas/content-pack.v1.schema.json",
+  "title": "Speaking Content Pack & Seed Dataset (v1)",
+  "description": "JSON Schema chuẩn hóa cho seed_data.json và các file Content Pack import mở rộng trong ứng dụng Speaking iOS.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "packId",
+    "title",
+    "phrases",
+    "lanes",
+    "chains"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "packId": {
+      "$ref": "#/$defs/KebabId"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "verbs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/VerbDefinition"
+      }
+    },
+    "phrases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/PhraseItem"
+      }
+    },
+    "lanes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/SpectrumLane"
+      }
+    },
+    "chains": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/StoryChain"
+      }
+    },
+    "axes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/NuanceAxis"
+      }
+    }
+  },
+  "$defs": {
+    "KebabId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 2,
+      "maxLength": 64
+    },
+    "VerbID": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,15}$"
+    },
+    "PaletteColorKey": {
+      "type": "string",
+      "enum": [
+        "blue",
+        "violet",
+        "orange",
+        "teal",
+        "emerald",
+        "rose",
+        "indigo",
+        "amber"
+      ]
+    },
+    "VerbDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "palette"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/VerbID"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "palette": {
+          "$ref": "#/$defs/PaletteColorKey"
+        }
+      }
+    },
+    "ChunkClass": {
+      "type": "string",
+      "enum": ["core", "semi-fixed", "fixed"]
+    },
+    "LaneShape": {
+      "type": "string",
+      "enum": ["scale", "contrast", "perspective"]
+    },
+    "LogicType": {
+      "type": "string",
+      "enum": [
+        "cause-effect",
+        "problem-solution",
+        "cause-result",
+        "contrast-shift",
+        "condition-outcome"
+      ]
+    },
+    "CrossExample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logicType",
+        "targetId",
+        "clause1En",
+        "clause2En",
+        "fullSentenceEn",
+        "fullSentenceVi"
+      ],
+      "properties": {
+        "logicType": {
+          "$ref": "#/$defs/LogicType"
+        },
+        "targetId": {
+          "$ref": "#/$defs/KebabId"
+        },
+        "clause1En": {
+          "type": "string",
+          "minLength": 2
+        },
+        "clause2En": {
+          "type": "string",
+          "minLength": 2
+        },
+        "fullSentenceEn": {
+          "type": "string",
+          "minLength": 8
+        },
+        "fullSentenceVi": {
+          "type": "string",
+          "minLength": 6
+        }
+      }
+    },
+    "PhraseItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "verb",
+        "phrase",
+        "chunkClass",
+        "tier",
+        "icon",
+        "nuanceTag",
+        "meaning",
+        "trapNote",
+        "vIngTrap",
+        "example"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/KebabId"
+        },
+        "verb": {
+          "$ref": "#/$defs/VerbID"
+        },
+        "phrase": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "chunkClass": {
+          "$ref": "#/$defs/ChunkClass"
+        },
+        "tier": {
+          "type": "integer",
+          "enum": [1, 2]
+        },
+        "icon": {
+          "type": "string",
+          "description": "Tên SF Symbol chuẩn Apple (vd: calendar.badge.clock)",
+          "pattern": "^[a-z0-9]+(?:\\.[a-z0-9]+)*$",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "nuanceTag": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 48
+        },
+        "meaning": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "trapNote": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "vIngTrap": {
+          "type": "boolean"
+        },
+        "example": {
+          "$ref": "#/$defs/CrossExample"
+        }
+      }
+    },
+    "PerspectivePair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["a", "b", "label"],
+      "properties": {
+        "a": {
+          "$ref": "#/$defs/KebabId"
+        },
+        "b": {
+          "$ref": "#/$defs/KebabId"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        }
+      }
+    },
+    "SpectrumLane": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "shape", "title", "subtitle"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/KebabId"
+        },
+        "shape": {
+          "$ref": "#/$defs/LaneShape"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 90
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/KebabId"
+          }
+        },
+        "uturnId": {
+          "type": ["string", "null"],
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "leftTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50
+        },
+        "rightTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50
+        },
+        "leftIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/KebabId"
+          }
+        },
+        "rightIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/KebabId"
+          }
+        },
+        "pairs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/PerspectivePair"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "shape": { "const": "scale" } }
+          },
+          "then": {
+            "required": ["items"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "shape": { "const": "contrast" } }
+          },
+          "then": {
+            "required": ["leftTitle", "rightTitle", "leftIds", "rightIds"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "shape": { "const": "perspective" } }
+          },
+          "then": {
+            "required": ["pairs"]
+          }
+        }
+      ]
+    },
+    "StoryChain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "nodeIds", "links", "spans", "fullEn", "fullVi"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/KebabId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 90
+        },
+        "nodeIds": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/KebabId"
+          }
+        },
+        "links": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/LogicType"
+          }
+        },
+        "spans": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "fullEn": {
+          "type": "string",
+          "minLength": 15
+        },
+        "fullVi": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    },
+    "NuanceAxisStop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phraseId", "shortTag", "shortMeaning", "boundaryNote"],
+      "properties": {
+        "phraseId": {
+          "$ref": "#/$defs/KebabId"
+        },
+        "shortTag": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 36
+        },
+        "shortMeaning": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "boundaryNote": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 320
+        }
+      }
+    },
+    "NuanceAxis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "leftAnchor", "rightAnchor", "stops"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/KebabId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 90
+        },
+        "leftAnchor": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "rightAnchor": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "stops": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/NuanceAxisStop"
+          }
+        }
+      }
+    },
+    "UserBackupDocument": {
+      "title": "Speaking User Backup (v1)",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "exportedAt",
+        "masteredIds",
+        "quizStats",
+        "settings",
+        "importedPacks"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "integer",
+          "const": 1
+        },
+        "exportedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "masteredIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/KebabId"
+          }
+        },
+        "quizStats": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["totalSessions", "bestScore", "bestStreak", "missedCounts"],
+          "properties": {
+            "totalSessions": { "type": "integer", "minimum": 0 },
+            "bestScore": { "type": "integer", "minimum": 0 },
+            "bestStreak": { "type": "integer", "minimum": 0 },
+            "missedCounts": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ttsRate", "preferredVoiceId", "themeMode"],
+          "properties": {
+            "ttsRate": { "type": "number", "enum": [0.8, 1.0, 1.15] },
+            "preferredVoiceId": { "type": ["string", "null"] },
+            "themeMode": { "type": "string", "enum": ["system", "light", "dark"] },
+            "defaultTierFilter": { "type": ["integer", "null"], "enum": [1, 2, null] }
+          }
+        },
+        "importedPacks": {
+          "type": "array",
+          "items": {
+            "$ref": "#"
+          }
+        }
+      }
+    }
+  }
+}

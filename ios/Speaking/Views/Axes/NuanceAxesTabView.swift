@@ -1,0 +1,415 @@
+import SwiftUI
+
+// MARK: - Tab: Nuance Axes (Horizontal Journey Tracks — extension.md)
+
+public struct NuanceAxesTabView: View {
+    @Environment(AppRepository.self) private var repository
+    @Environment(TTSService.self) private var tts
+
+    @Bindable public var store: NuanceAxesStore
+    public let onOpenSettings: () -> Void
+
+    public init(store: NuanceAxesStore, onOpenSettings: @escaping () -> Void) {
+        self.store = store
+        self.onOpenSettings = onOpenSettings
+    }
+
+    private enum VerbSelection: Hashable {
+        case all
+        case verb(VerbID)
+    }
+
+    public var body: some View {
+        let dataset = repository.dataset
+        let axes = store.filteredAxes(in: dataset)
+
+        VStack(spacing: 0) {
+            headerBar(totalCount: axes.count)
+            verbFilterBar(dataset: dataset)
+
+            GeometryReader { geo in
+                let isWide = geo.size.width >= 820
+
+                HStack(spacing: 0) {
+                    axesScrollList(axes: axes, dataset: dataset)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                    if isWide, let resolved = store.resolvedSelection(in: dataset) {
+                        Rectangle()
+                            .fill(AppTheme.border)
+                            .frame(width: 1)
+
+                        NuanceStopInspectorView(
+                            axis: resolved.axis,
+                            stopIndex: resolved.stopIndex,
+                            stop: resolved.stop,
+                            phrase: resolved.phrase,
+                            dataset: dataset,
+                            ttsRate: repository.settings.ttsRate,
+                            preferredVoiceId: repository.settings.preferredVoiceId,
+                            paletteResolver: repository.palette(for:),
+                            onSelectRate: { rate in
+                                repository.updateSettings { $0.ttsRate = rate }
+                            },
+                            onSelectNeighbor: { neighborId in
+                                withAnimation(AppTheme.Motion.spring) {
+                                    store.selectStop(axisId: resolved.axis.id, phraseId: neighborId, tts: tts)
+                                }
+                            },
+                            onClose: {
+                                withAnimation(AppTheme.Motion.spring) {
+                                    store.closeInspector(tts: tts)
+                                }
+                            }
+                        )
+                        .frame(width: 456)
+                        .transition(.move(edge: .trailing).combined(with: .opacity))
+                    }
+                }
+                .sheet(
+                    item: Binding<SelectedAxisStop?>(
+                        get: { geo.size.width < 820 ? store.selected : nil },
+                        set: { newValue in
+                            if newValue == nil {
+                                store.closeInspector(tts: tts)
+                            }
+                        }
+                    )
+                ) { _ in
+                    if let resolved = store.resolvedSelection(in: dataset) {
+                        NuanceStopInspectorView(
+                            axis: resolved.axis,
+                            stopIndex: resolved.stopIndex,
+                            stop: resolved.stop,
+                            phrase: resolved.phrase,
+                            dataset: dataset,
+                            ttsRate: repository.settings.ttsRate,
+                            preferredVoiceId: repository.settings.preferredVoiceId,
+                            paletteResolver: repository.palette(for:),
+                            onSelectRate: { rate in
+                                repository.updateSettings { $0.ttsRate = rate }
+                            },
+                            onSelectNeighbor: { neighborId in
+                                withAnimation(AppTheme.Motion.spring) {
+                                    store.selectStop(axisId: resolved.axis.id, phraseId: neighborId, tts: tts)
+                                }
+                            },
+                            onClose: {
+                                store.closeInspector(tts: tts)
+                            }
+                        )
+                        .presentationDetents([.medium, .large])
+                        .presentationDragIndicator(.visible)
+                    }
+                }
+            }
+        }
+        .onDisappear {
+            tts.stop()
+        }
+    }
+
+    // MARK: - Header & Filter Strip
+
+    private func headerBar(totalCount: Int) -> some View {
+        FrostedHeaderBar {
+            VStack(spacing: 10) {
+                HStack(spacing: 10) {
+                    Text("Nuance Axes")
+                        .font(AppTheme.FontStyle.pageTitle)
+                        .foregroundStyle(AppTheme.textPrimary)
+
+                    Text("\(totalCount) axes")
+                        .font(.system(size: 11.5, weight: .bold).monospacedDigit())
+                        .foregroundStyle(AppTheme.textMuted)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(Capsule().fill(AppTheme.subtleBg))
+
+                    Spacer()
+
+                    IconActionButton(
+                        systemName: "magnifyingglass",
+                        label: "Search",
+                        isActive: store.isSearchVisible || !store.query.isEmpty
+                    ) {
+                        withAnimation(AppTheme.Motion.spring) {
+                            store.isSearchVisible.toggle()
+                            if !store.isSearchVisible {
+                                store.query = ""
+                            }
+                        }
+                    }
+
+                    IconActionButton(
+                        systemName: "gearshape",
+                        label: "Settings",
+                        action: onOpenSettings
+                    )
+                }
+
+                if store.isSearchVisible {
+                    ExpandableSearchBar(
+                        text: $store.query,
+                        placeholder: "Search axis, phrase, nuance..."
+                    )
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+                }
+            }
+        }
+    }
+
+    private func verbFilterBar(dataset: MergedDataset) -> some View {
+        var items: [FilterPillItem<VerbSelection>] = [
+            FilterPillItem(value: .all, label: "All", count: dataset.axes.count)
+        ]
+        for def in dataset.verbs {
+            let count = store.axisCount(for: def.id, in: dataset)
+            if count > 0 {
+                items.append(
+                    FilterPillItem(
+                        value: .verb(def.id),
+                        label: def.label,
+                        count: count,
+                        dotColor: def.palette.domainPalette.dot
+                    )
+                )
+            }
+        }
+
+        let binding = Binding<VerbSelection>(
+            get: { store.verbFilter.map { .verb($0) } ?? .all },
+            set: { newValue in
+                switch newValue {
+                case .all: store.verbFilter = nil
+                case .verb(let v): store.verbFilter = v
+                }
+            }
+        )
+
+        return HStack(spacing: 8) {
+            FilterPillStrip(selection: binding, items: items)
+
+            if store.hasActiveFilter {
+                Button {
+                    withAnimation(AppTheme.Motion.quick) {
+                        store.clearFilters()
+                    }
+                } label: {
+                    Text("Reset")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(AppTheme.danger)
+                        .padding(.horizontal, 9)
+                        .frame(height: 30)
+                        .background(
+                            RoundedRectangle(cornerRadius: AppTheme.Radius.sm, style: .continuous)
+                                .fill(DomainPalette.rose.softBg)
+                        )
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .background(AppTheme.pageBg)
+    }
+
+    // MARK: - Axes List
+
+    private func axesScrollList(axes: [NuanceAxis], dataset: MergedDataset) -> some View {
+        ResettableScrollView(trigger: "\(store.verbFilter?.rawValue ?? "all")-\(store.query)") {
+            VStack(spacing: 14) {
+                if axes.isEmpty {
+                    EmptyDashedState(
+                        icon: "arrow.left.and.right.circle",
+                        title: "No matching axes",
+                        subtitle: "Try clearing the verb filter or search term.",
+                        ctaTitle: "Reset",
+                        onCTA: { store.clearFilters() }
+                    )
+                    .padding(.top, 24)
+                } else {
+                    ForEach(axes) { axis in
+                        axisCard(axis: axis, dataset: dataset)
+                    }
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 4)
+            .padding(.bottom, 28)
+            .frame(maxWidth: 960)
+            .frame(maxWidth: .infinity)
+        }
+    }
+
+    // MARK: - Single Horizontal Journey Axis Card
+
+    private func axisCard(axis: NuanceAxis, dataset: MergedDataset) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            // Title Row
+            HStack(spacing: 8) {
+                Text(axis.title)
+                    .font(AppTheme.FontStyle.cardTitle)
+                    .foregroundStyle(AppTheme.textPrimary)
+                    .lineLimit(2)
+
+                Spacer()
+
+                Text("\(axis.stops.count) stops")
+                    .font(.system(size: 10.5, weight: .bold).monospacedDigit())
+                    .foregroundStyle(AppTheme.textMuted)
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 3)
+                    .background(Capsule().fill(AppTheme.subtleBg))
+            }
+
+            // Left Anchor ━━━━━━━━➔ Right Anchor Bar
+            HStack(spacing: 8) {
+                Text(axis.leftAnchor)
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(AppTheme.textBody)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(
+                        RoundedRectangle(cornerRadius: AppTheme.Radius.xs, style: .continuous)
+                            .fill(AppTheme.subtleBg)
+                    )
+
+                HStack(spacing: 0) {
+                    Rectangle()
+                        .fill(
+                            LinearGradient(
+                                colors: [AppTheme.border, AppTheme.accent.opacity(0.6)],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                        )
+                        .frame(height: 1.5)
+                    Image(systemName: "arrowtriangle.right.fill")
+                        .font(.system(size: 8))
+                        .foregroundStyle(AppTheme.accent)
+                }
+                .frame(maxWidth: .infinity)
+
+                Text(axis.rightAnchor)
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(AppTheme.accent)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(
+                        RoundedRectangle(cornerRadius: AppTheme.Radius.xs, style: .continuous)
+                            .fill(AppTheme.selectedBg)
+                    )
+            }
+
+            // Horizontal Journey of Minimalist Stop Cards connected by ➔
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(Array(axis.stops.enumerated()), id: \.element.id) { idx, stop in
+                        if let phrase = dataset.phraseMap[stop.phraseId] {
+                            stopCard(axis: axis, stop: stop, phrase: phrase, dataset: dataset)
+
+                            if idx < axis.stops.count - 1 {
+                                Image(systemName: "arrow.right")
+                                    .font(.system(size: 12, weight: .bold))
+                                    .foregroundStyle(AppTheme.textSubtle)
+                            }
+                        }
+                    }
+                }
+                .padding(.vertical, 2)
+            }
+        }
+        .padding(14)
+        .background(
+            RoundedRectangle(cornerRadius: AppTheme.Radius.lg, style: .continuous)
+                .fill(AppTheme.cardBg)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: AppTheme.Radius.lg, style: .continuous)
+                .stroke(AppTheme.border, lineWidth: 1)
+        )
+    }
+
+    // Minimalist Stop Card: Icon + Verb Color + English Chunk + Short Vi + 2–3 Word Nuance Tag
+    private func stopCard(
+        axis: NuanceAxis,
+        stop: NuanceAxisStop,
+        phrase: PhraseItem,
+        dataset: MergedDataset
+    ) -> some View {
+        let palette = repository.palette(for: phrase.verb)
+        let isSelected = store.selected == SelectedAxisStop(axisId: axis.id, phraseId: stop.phraseId)
+        let matchesFilter = store.isStopHighlighted(stop, in: dataset)
+
+        return Button {
+            withAnimation(AppTheme.Motion.spring) {
+                store.select(axisId: axis.id, phraseId: stop.phraseId, tts: tts)
+            }
+        } label: {
+            VStack(alignment: .leading, spacing: 0) {
+                // Fixed Verb Color Top Accent Bar
+                Rectangle()
+                    .fill(palette.solid)
+                    .frame(height: 3)
+
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 6) {
+                        Image(systemName: SafeSFSymbol.resolvedName(phrase.icon))
+                            .font(.system(size: 12, weight: .bold))
+                            .foregroundStyle(palette.solid)
+                            .frame(width: 24, height: 24)
+                            .background(
+                                RoundedRectangle(cornerRadius: AppTheme.Radius.xs, style: .continuous)
+                                    .fill(palette.softBg)
+                            )
+
+                        VerbPillBadge(verb: phrase.verb, palette: palette, compact: true)
+                        Spacer(minLength: 2)
+                    }
+
+                    Text(phrase.phrase)
+                        .font(.system(size: 13.5, weight: .bold))
+                        .foregroundStyle(AppTheme.textPrimary)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+
+                    Text(stop.shortMeaning)
+                        .font(AppTheme.FontStyle.caption)
+                        .foregroundStyle(AppTheme.textMuted)
+                        .lineLimit(1)
+
+                    Spacer(minLength: 2)
+
+                    Text(stop.shortTag)
+                        .font(.system(size: 10.5, weight: .bold))
+                        .foregroundStyle(palette.text)
+                        .lineLimit(1)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 3)
+                        .background(
+                            Capsule()
+                                .fill(palette.softBg)
+                        )
+                }
+                .padding(11)
+            }
+            .frame(width: 178, height: 126, alignment: .topLeading)
+            .background(
+                RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous)
+                    .fill(isSelected ? palette.softBg.opacity(0.65) : AppTheme.nestedBg)
+            )
+            .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous)
+                    .stroke(isSelected ? palette.solid : palette.border.opacity(0.75), lineWidth: isSelected ? 2 : 1)
+            )
+            .shadow(color: isSelected ? palette.solid.opacity(0.18) : .clear, radius: 7, y: 2)
+            .opacity(matchesFilter ? 1.0 : 0.42)
+            .contentShape(RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(phrase.verb.rawValue) \(phrase.phrase), \(stop.shortMeaning), \(stop.shortTag)")
+    }
+}

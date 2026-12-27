@@ -1,0 +1,24 @@
+- get ready / dressed
+- get stuck in traffic / lost
+- get to [work / the airport] / home
+- get on / off [the bus / train / plane]
+- get in / out of [the car / taxi]
+- get tired / sick / better / worse
+- get going
+- get used to [N / V-ing]
+- get the hang of [sth]
+- get into [a hobby / show / habit]
+- get rid of [sth]
+- get better at [N / V-ing]
+- get [sth] done
+- get started (on [sth])
+- get back to [sb]
+- get right on it
+- get around to [sth / V-ing]
+- get through [a tough week / a task]
+- get along (well) with [sb]
+- get together (with [sb])
+- get in touch with [sb]
+- get over [sth / sb]
+- get it / Don't get me wrong
+- get annoyed / frustrated / excited

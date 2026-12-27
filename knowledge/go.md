@@ -1,0 +1,25 @@
+- go out (for dinner / coffee / drinks)
+- go + V-ing (shopping / running / swimming)
+- go home / abroad / away (for the weekend)
+- go back (to [a place / work / sleep])
+- go ahead (and [V])
+- go for [sth / it]
+- Anyway, I should get going.
+- How's it going? / How did [sth] go?
+- go well / smoothly / as planned
+- go on (about [sth] / + V-ing)
+- go through [a rough patch / a tough time]
+- go with the flow
+- go out of one's way (to [V])
+- go over [the details / a report / the plan]
+- go through [emails / documents / a list]
+- go ahead with [a plan / project]
+- go with [an option / choice]
+- go back on [one's word / a promise]
+- go up / down
+- go wrong
+- go crazy / mad / viral
+- go bad / stale / moldy
+- go blank / quiet / silent
+- go off
+- go without [sth]

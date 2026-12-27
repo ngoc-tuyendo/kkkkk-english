@@ -1,0 +1,24 @@
+- have no idea / Do you have any idea...?
+- have a feeling (that)...
+- have a point
+- have second thoughts (about [sth])
+- have [sth] in mind
+- have mixed feelings (about [sth])
+- have a good / great time
+- have breakfast / lunch / coffee / a drink
+- have a (quick) chat / talk (with [sb])
+- have a look (at [sth])
+- have [sb] over (for dinner / coffee)
+- have [sth] in common
+- have a lot on one's plate
+- have a hard time / trouble + V-ing
+- have a rough / long day (or week)
+- have a chance (to [V])
+- have no choice (but to [V])
+- have time (to [V] / for [sth])
+- have a big / profound impact (or effect) on [sth]
+- have nothing / something to do with [sth]
+- have [sth] done (fixed / cut / checked)
+- have a go / a try (at [sth])
+- have had enough of [sth / sb]
+- have [sb]'s back

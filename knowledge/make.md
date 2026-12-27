@@ -1,0 +1,26 @@
+- make up one's mind
+- make a decision / a choice
+- make sure (that)...
+- make plans / a reservation / an appointment
+- make it (on time / to [sth])
+- make time for [sth / sb]
+- make sense (to [sb])
+- make a point (of + V-ing)
+- make it clear (that)...
+- make an excuse
+- make [sth] up
+- make a comment / a suggestion
+- make a big deal out of [sth]
+- make progress
+- make an effort (to V)
+- make a mistake
+- make a (big) difference
+- make the most of [sth]
+- make a living / make money
+- make [sb] feel [adj] / laugh / mad
+- make friends (with [sb])
+- make up (with [sb])
+- make up for [sth] / make it up to [sb]
+- make yourself at home
+- make a mess / the bed / dinner
+- make a toast (to [sb / sth])

@@ -1,0 +1,31 @@
+- Take care.
+- I'll take it!
+- Do you take [credit cards / cash / Apple Pay]?
+- take a look at [sth]
+- take [sth] back
+- take off [your jacket / shoes]
+- take [sb] out (for dinner / coffee)
+- take out [the trash]
+- take [the bus / a taxi / a photo]
+- Take your time.
+- take a break
+- take a day off
+- take it easy
+- It takes [time] to [V]
+- take a lot of time and energy
+- take up [time / space / a hobby]
+- take care of [sth / sb]
+- take responsibility for [sth]
+- take on [a project / extra work]
+- take over [a task / the driving]
+- take notes
+- take action
+- If I had to take a guess, I'd say...
+- I'll take that into consideration.
+- take [sth] into account
+- take advantage of [sth]
+- take [sth / sb] for granted
+- take offense (at [sth])
+- Don't take it personally.
+- take a chance / a risk
+- I'll take your word for it.

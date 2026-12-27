@@ -1,0 +1,24 @@
+- come over (to my place / for dinner)
+- come in / Come on in!
+- come along (with [sb])
+- come back (home / to [sth])
+- come by / come around
+- come from [a place / background]
+- come up with [an idea / a plan / an excuse]
+- come up (something came up)
+- come across [sth / sb]
+- come out
+- come through
+- come to mind
+- when it comes to [N / V-ing]
+- come down to [sth]
+- come across as [adj / N]
+- I see where you're coming from
+- come to a decision / agreement
+- come in handy
+- Come on!
+- come down with [a cold / the flu]
+- come true
+- come close (to [V-ing / N])
+- come first
+- Come to think of it,
