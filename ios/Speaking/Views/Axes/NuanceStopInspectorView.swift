@@ -1,5 +1,21 @@
 import SwiftUI
 
+private struct NuanceInspectorHeaderHeightKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        let next = nextValue()
+        if next > 0 { value = next }
+    }
+}
+
+private struct NuanceInspectorContentHeightKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        let next = nextValue()
+        if next > 0 { value = next }
+    }
+}
+
 // MARK: - Nuance Axis Stop Detail Inspector (extension.md §3)
 
 public struct NuanceStopInspectorView: View {
@@ -13,8 +29,37 @@ public struct NuanceStopInspectorView: View {
     public let paletteResolver: (VerbID) -> DomainPalette
     public let onSelectNeighbor: (String) -> Void
     public let onClose: () -> Void
+    public let onIdealHeightChange: ((CGFloat) -> Void)?
 
     @Environment(TTSService.self) private var tts
+    @State private var headerHeight: CGFloat = 64
+    @State private var contentHeight: CGFloat = 440
+
+    public init(
+        axis: NuanceAxis,
+        stopIndex: Int,
+        stop: NuanceAxisStop,
+        phrase: PhraseItem,
+        dataset: MergedDataset,
+        ttsRate: Double,
+        preferredVoiceId: String?,
+        paletteResolver: @escaping (VerbID) -> DomainPalette,
+        onSelectNeighbor: @escaping (String) -> Void,
+        onClose: @escaping () -> Void,
+        onIdealHeightChange: ((CGFloat) -> Void)? = nil
+    ) {
+        self.axis = axis
+        self.stopIndex = stopIndex
+        self.stop = stop
+        self.phrase = phrase
+        self.dataset = dataset
+        self.ttsRate = ttsRate
+        self.preferredVoiceId = preferredVoiceId
+        self.paletteResolver = paletteResolver
+        self.onSelectNeighbor = onSelectNeighbor
+        self.onClose = onClose
+        self.onIdealHeightChange = onIdealHeightChange
+    }
 
     private var sourcePalette: DomainPalette { paletteResolver(phrase.verb) }
     private var targetPhrase: PhraseItem? { dataset.phraseMap[phrase.example.targetId] }
@@ -92,58 +137,70 @@ public struct NuanceStopInspectorView: View {
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
-            .background(AppTheme.cardBg)
+            .background(
+                AppTheme.cardBg
+                    .background(
+                        GeometryReader { geo in
+                            Color.clear.preference(key: NuanceInspectorHeaderHeightKey.self, value: geo.size.height)
+                        }
+                    )
+            )
 
             Rectangle()
                 .fill(AppTheme.border)
                 .frame(height: 1)
 
-            ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    // Hero Identity Card
-                    HStack(alignment: .top, spacing: 12) {
-                        Image(systemName: SafeSFSymbol.resolvedName(phrase.icon))
-                            .font(.system(size: 18, weight: .bold))
-                            .foregroundStyle(sourcePalette.solid)
-                            .frame(width: 40, height: 40)
-                            .background(
-                                RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous)
-                                    .fill(sourcePalette.softBg)
-                            )
+            ScrollViewReader { scrollProxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 14) {
+                        // Hero Identity Card
+                        HStack(alignment: .top, spacing: 12) {
+                            Image(systemName: SafeSFSymbol.resolvedName(phrase.icon))
+                                .font(.system(size: 18, weight: .bold))
+                                .foregroundStyle(sourcePalette.solid)
+                                .frame(width: 40, height: 40)
+                                .background(
+                                    RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous)
+                                        .fill(sourcePalette.softBg)
+                                )
 
-                        VStack(alignment: .leading, spacing: 4) {
-                            HStack(spacing: 6) {
-                                VerbPillBadge(verb: phrase.verb, palette: sourcePalette, compact: true)
-                                Text(stop.shortTag)
-                                    .font(.system(size: 11, weight: .bold))
-                                    .foregroundStyle(sourcePalette.text)
-                                    .padding(.horizontal, 7)
-                                    .padding(.vertical, 2)
-                                    .background(Capsule().fill(sourcePalette.softBg))
-                                if phrase.vIngTrap {
-                                    VIngTrapBadge()
+                            VStack(alignment: .leading, spacing: 4) {
+                                HStack(spacing: 6) {
+                                    VerbPillBadge(verb: phrase.verb, palette: sourcePalette, compact: true)
+                                    Text(stop.shortTag)
+                                        .font(.system(size: 11, weight: .bold))
+                                        .foregroundStyle(sourcePalette.text)
+                                        .lineLimit(1)
+                                        .padding(.horizontal, 7)
+                                        .padding(.vertical, 2)
+                                        .background(Capsule().fill(sourcePalette.softBg))
+                                    if phrase.vIngTrap {
+                                        VIngTrapBadge()
+                                    }
                                 }
+
+                                Text(phrase.phrase)
+                                    .font(AppTheme.FontStyle.cardTitle)
+                                    .foregroundStyle(AppTheme.textPrimary)
+                                    .fixedSize(horizontal: false, vertical: true)
+
+                                Text(stop.shortMeaning)
+                                    .font(AppTheme.FontStyle.body)
+                                    .foregroundStyle(AppTheme.textMuted)
+                                    .fixedSize(horizontal: false, vertical: true)
                             }
-
-                            Text(phrase.phrase)
-                                .font(AppTheme.FontStyle.cardTitle)
-                                .foregroundStyle(AppTheme.textPrimary)
-
-                            Text(stop.shortMeaning)
-                                .font(AppTheme.FontStyle.body)
-                                .foregroundStyle(AppTheme.textMuted)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    .padding(14)
-                    .background(
-                        RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous)
-                            .fill(AppTheme.cardBg)
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous)
-                            .stroke(sourcePalette.border, lineWidth: 1)
-                    )
+                        .padding(14)
+                        .background(
+                            RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous)
+                                .fill(AppTheme.cardBg)
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous)
+                                .stroke(sourcePalette.border, lineWidth: 1)
+                        )
+                        .id("nuance-inspector-top")
 
                     // Part 1: Ranh giới & Bẫy hay nhầm
                     VStack(alignment: .leading, spacing: 8) {
@@ -267,10 +324,32 @@ public struct NuanceStopInspectorView: View {
                             }
                         }
                     }
+                    }
+                    .padding(16)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(
+                        GeometryReader { geo in
+                            Color.clear.preference(key: NuanceInspectorContentHeightKey.self, value: geo.size.height)
+                        }
+                    )
                 }
-                .padding(16)
+                .background(AppTheme.pageBg)
+                .onChange(of: phrase.id) { _, _ in
+                    withAnimation(AppTheme.Motion.quick) {
+                        scrollProxy.scrollTo("nuance-inspector-top", anchor: .top)
+                    }
+                }
             }
-            .background(AppTheme.pageBg)
+        }
+        .onPreferenceChange(NuanceInspectorHeaderHeightKey.self) { newHeight in
+            guard newHeight > 0 else { return }
+            headerHeight = newHeight
+            onIdealHeightChange?(headerHeight + contentHeight + 1)
+        }
+        .onPreferenceChange(NuanceInspectorContentHeightKey.self) { newHeight in
+            guard newHeight > 0 else { return }
+            contentHeight = newHeight
+            onIdealHeightChange?(headerHeight + contentHeight + 1)
         }
         .onDisappear {
             tts.stop()

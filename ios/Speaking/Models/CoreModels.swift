@@ -342,3 +342,48 @@ public struct NuanceAxis: Codable, Identifiable, Hashable, Sendable {
         self.stops = stops
     }
 }
+
+// MARK: - 4. Spectrum Spotlight & Studio Models
+
+public enum CardHighlightState: Equatable, Sendable {
+    case normal
+    case selected
+    case linkedTarget
+    case dimmed
+}
+
+public enum StudioMode: String, CaseIterable, Identifiable, Sendable {
+    case twoStop = "2-Stop"
+    case threeStop = "3-Stop"
+
+    public var id: String { rawValue }
+    public var title: String { rawValue }
+}
+
+public struct StudioCardItem: Identifiable, Hashable, Sendable {
+    public let id: String
+    public let title: String
+    public let nodes: [PhraseItem]
+    public let links: [LogicType]
+    public let spans: [String]
+    public let fullEn: String
+    public let fullVi: String
+
+    public init(
+        id: String,
+        title: String,
+        nodes: [PhraseItem],
+        links: [LogicType],
+        spans: [String],
+        fullEn: String,
+        fullVi: String
+    ) {
+        self.id = id
+        self.title = title
+        self.nodes = nodes
+        self.links = links
+        self.spans = spans
+        self.fullEn = fullEn
+        self.fullVi = fullVi
+    }
+}

@@ -25,6 +25,7 @@ public final class TTSService: NSObject {
     public private(set) var activeUtteranceId: String?
 
     private let synthesizer: AVSpeechSynthesizer
+    private var activeUtteranceObjectId: ObjectIdentifier?
 
     public override init() {
         self.synthesizer = AVSpeechSynthesizer()
@@ -49,7 +50,9 @@ public final class TTSService: NSObject {
         }
 
         configureAudioSessionIfNeeded()
-        synthesizer.stopSpeaking(at: .immediate)
+        if synthesizer.isSpeaking || synthesizer.isPaused {
+            synthesizer.stopSpeaking(at: .immediate)
+        }
 
         let utterance = AVSpeechUtterance(string: trimmed)
         utterance.voice = resolveVoice(preferredVoiceId: preferredVoiceId)
@@ -57,15 +60,24 @@ public final class TTSService: NSObject {
         utterance.pitchMultiplier = 1.0
         utterance.preUtteranceDelay = 0.02
 
+        activeUtteranceObjectId = ObjectIdentifier(utterance)
         activeUtteranceId = utteranceId ?? trimmed
         isSpeaking = true
         synthesizer.speak(utterance)
     }
 
     public func stop() {
+        activeUtteranceObjectId = nil
         if synthesizer.isSpeaking || synthesizer.isPaused {
             synthesizer.stopSpeaking(at: .immediate)
         }
+        isSpeaking = false
+        activeUtteranceId = nil
+    }
+
+    internal func handleUtteranceEnded(objectId: ObjectIdentifier) {
+        guard activeUtteranceObjectId == objectId else { return }
+        activeUtteranceObjectId = nil
         isSpeaking = false
         activeUtteranceId = nil
     }
@@ -137,22 +149,16 @@ public final class TTSService: NSObject {
 
 extension TTSService: AVSpeechSynthesizerDelegate {
     nonisolated public func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        let finishedId = ObjectIdentifier(utterance)
         Task { @MainActor [weak self] in
-            guard let self else { return }
-            if !self.synthesizer.isSpeaking {
-                self.isSpeaking = false
-                self.activeUtteranceId = nil
-            }
+            self?.handleUtteranceEnded(objectId: finishedId)
         }
     }
 
     nonisolated public func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        let cancelledId = ObjectIdentifier(utterance)
         Task { @MainActor [weak self] in
-            guard let self else { return }
-            if !self.synthesizer.isSpeaking {
-                self.isSpeaking = false
-                self.activeUtteranceId = nil
-            }
+            self?.handleUtteranceEnded(objectId: cancelledId)
         }
     }
 }

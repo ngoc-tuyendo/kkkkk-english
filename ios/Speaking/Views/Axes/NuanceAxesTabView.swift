@@ -8,6 +8,7 @@ public struct NuanceAxesTabView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @Bindable public var store: NuanceAxesStore
+    @State private var inspectorIdealHeight: CGFloat = 520
 
     public init(store: NuanceAxesStore) {
         self.store = store
@@ -63,16 +64,19 @@ public struct NuanceAxesTabView: View {
                     }
                 }
                 .sheet(
-                    item: Binding<SelectedAxisStop?>(
-                        get: { geo.size.width < 820 ? store.selected : nil },
-                        set: { newValue in
-                            if newValue == nil {
+                    isPresented: Binding<Bool>(
+                        get: { geo.size.width < 820 && store.selected != nil },
+                        set: { isPresented in
+                            if !isPresented {
                                 store.closeInspector(tts: tts)
                             }
                         }
                     )
-                ) { _ in
+                ) {
                     if let resolved = store.resolvedSelection(in: dataset) {
+                        let maxSheetHeight = max(440, geo.size.height - 48)
+                        let fittedHeight = min(max(inspectorIdealHeight, 360), maxSheetHeight)
+
                         NuanceStopInspectorView(
                             axis: resolved.axis,
                             stopIndex: resolved.stopIndex,
@@ -83,16 +87,32 @@ public struct NuanceAxesTabView: View {
                             preferredVoiceId: repository.settings.preferredVoiceId,
                             paletteResolver: repository.palette(for:),
                             onSelectNeighbor: { neighborId in
-                                withAnimation(AppTheme.Motion.spring) {
+                                withAnimation(AppTheme.Motion.quick) {
                                     store.selectStop(axisId: resolved.axis.id, phraseId: neighborId, tts: tts)
                                 }
                             },
                             onClose: {
                                 store.closeInspector(tts: tts)
+                            },
+                            onIdealHeightChange: { measured in
+                                if abs(inspectorIdealHeight - measured) > 2 {
+                                    withAnimation(AppTheme.Motion.quick) {
+                                        inspectorIdealHeight = measured
+                                    }
+                                }
                             }
                         )
-                        .presentationDetents([.medium, .large])
-                        .presentationDragIndicator(.visible)
+                        #if os(macOS)
+                        .responsiveInspectorSheet(
+                            width: min(max(geo.size.width - 32, 340), 480),
+                            height: fittedHeight
+                        )
+                        #else
+                        .responsiveInspectorSheet(
+                            width: geo.size.width,
+                            height: fittedHeight
+                        )
+                        #endif
                     }
                 }
             }

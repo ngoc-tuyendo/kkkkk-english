@@ -1,47 +1,60 @@
 import SwiftUI
 
+// MARK: - Height Preference Key for Dynamic Sheet Sizing
+
+private struct InspectorHeaderHeightKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        let next = nextValue()
+        if next > 0 { value = next }
+    }
+}
+
+private struct InspectorContentHeightKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        let next = nextValue()
+        if next > 0 { value = next }
+    }
+}
+
 // MARK: - Spotlight Phrase Inspector (Bottom Sheet on Mobile, Side Drawer on Tablet/Desktop)
 
 public struct PhraseInspectorView: View {
     public let phrase: PhraseItem
     public let targetPhrase: PhraseItem?
     public let isMastered: Bool
-    public let isClause2Revealed: Bool
     public let ttsRate: Double
     public let preferredVoiceId: String?
     public let paletteResolver: (VerbID) -> DomainPalette
-    public let onRevealClause2: () -> Void
     public let onToggleMastered: () -> Void
-    public let onJumpToPartner: () -> Void
     public let onClose: () -> Void
+    public let onIdealHeightChange: ((CGFloat) -> Void)?
 
     @Environment(TTSService.self) private var tts
-    @State private var showVietnamese: Bool = false
+    @State private var headerHeight: CGFloat = 64
+    @State private var contentHeight: CGFloat = 340
 
     public init(
         phrase: PhraseItem,
         targetPhrase: PhraseItem?,
         isMastered: Bool,
-        isClause2Revealed: Bool,
         ttsRate: Double,
         preferredVoiceId: String?,
         paletteResolver: @escaping (VerbID) -> DomainPalette,
-        onRevealClause2: @escaping () -> Void,
         onToggleMastered: @escaping () -> Void,
-        onJumpToPartner: @escaping () -> Void,
-        onClose: @escaping () -> Void
+        onClose: @escaping () -> Void,
+        onIdealHeightChange: ((CGFloat) -> Void)? = nil
     ) {
         self.phrase = phrase
         self.targetPhrase = targetPhrase
         self.isMastered = isMastered
-        self.isClause2Revealed = isClause2Revealed
         self.ttsRate = ttsRate
         self.preferredVoiceId = preferredVoiceId
         self.paletteResolver = paletteResolver
-        self.onRevealClause2 = onRevealClause2
         self.onToggleMastered = onToggleMastered
-        self.onJumpToPartner = onJumpToPartner
         self.onClose = onClose
+        self.onIdealHeightChange = onIdealHeightChange
     }
 
     private var sourcePalette: DomainPalette { paletteResolver(phrase.verb) }
@@ -89,32 +102,41 @@ public struct PhraseInspectorView: View {
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
-            .background(AppTheme.cardBg)
+            .background(
+                AppTheme.cardBg
+                    .background(
+                        GeometryReader { geo in
+                            Color.clear.preference(key: InspectorHeaderHeightKey.self, value: geo.size.height)
+                        }
+                    )
+            )
 
             Rectangle()
                 .fill(AppTheme.border)
                 .frame(height: 1)
 
             // Scrollable Content
-            ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    // Nuance & Meaning
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(phrase.nuanceTag)
-                            .font(AppTheme.FontStyle.sectionTitle)
-                            .foregroundStyle(sourcePalette.text)
+            ScrollViewReader { scrollProxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 14) {
+                        // Nuance & Meaning
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(phrase.nuanceTag)
+                                .font(AppTheme.FontStyle.sectionTitle)
+                                .foregroundStyle(sourcePalette.text)
 
-                        Text(phrase.meaning)
-                            .font(AppTheme.FontStyle.body)
-                            .foregroundStyle(AppTheme.textBody)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(12)
-                    .background(
-                        RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous)
-                            .fill(AppTheme.nestedBg)
-                    )
+                            Text(phrase.meaning)
+                                .font(AppTheme.FontStyle.body)
+                                .foregroundStyle(AppTheme.textBody)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(12)
+                        .background(
+                            RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous)
+                                .fill(AppTheme.nestedBg)
+                        )
+                        .id("inspector-top")
 
                     // Trap Note (Amber Alert)
                     if !phrase.trapNote.isEmpty || phrase.vIngTrap {
@@ -177,52 +199,16 @@ public struct PhraseInspectorView: View {
                             }
                         }
 
-                        // Active Recall Sentence
+                        // Full Cross-Verb Example Sentence (Always Revealed)
                         Text(attributedExample)
                             .font(.system(size: 15, weight: .regular))
                             .lineSpacing(5)
                             .fixedSize(horizontal: false, vertical: true)
-                            .environment(\.openURL, OpenURLAction { url in
-                                if url.scheme == "speaking", url.host == "reveal" {
-                                    withAnimation(AppTheme.Motion.flip) {
-                                        onRevealClause2()
-                                    }
-                                    return .handled
-                                }
-                                return .systemAction
-                            })
 
-                        if isClause2Revealed || showVietnamese {
-                            Text(phrase.example.fullSentenceVi)
-                                .font(AppTheme.FontStyle.caption)
-                                .foregroundStyle(AppTheme.textMuted)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .transition(.opacity)
-                        }
-
-                        HStack(spacing: 8) {
-                            if !isClause2Revealed {
-                                Button {
-                                    withAnimation(AppTheme.Motion.flip) {
-                                        onRevealClause2()
-                                    }
-                                } label: {
-                                    Label("Reveal", systemImage: "eye")
-                                        .font(AppTheme.FontStyle.control)
-                                }
-                                .buttonStyle(SubtlePressPillButtonStyle())
-                            }
-
-                            Button {
-                                withAnimation(AppTheme.Motion.quick) {
-                                    showVietnamese.toggle()
-                                }
-                            } label: {
-                                Label(showVietnamese ? "Hide Vi" : "Meaning", systemImage: "character.book.closed")
-                                    .font(AppTheme.FontStyle.control)
-                            }
-                            .buttonStyle(SubtlePressPillButtonStyle())
-                        }
+                        Text(phrase.example.fullSentenceVi)
+                            .font(AppTheme.FontStyle.caption)
+                            .foregroundStyle(AppTheme.textMuted)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(14)
                     .background(
@@ -233,47 +219,31 @@ public struct PhraseInspectorView: View {
                         RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous)
                             .stroke(AppTheme.border, lineWidth: 1)
                     )
-
-                    // Jump to Cross-Verb Partner Chip
-                    if let target = targetPhrase {
-                        let targetPalette = paletteResolver(target.verb)
-                        Button(action: onJumpToPartner) {
-                            HStack(spacing: 10) {
-                                VerbPillBadge(verb: target.verb, palette: targetPalette, compact: true)
-                                VStack(alignment: .leading, spacing: 1) {
-                                    Text("Jump to partner")
-                                        .font(.system(size: 10, weight: .semibold))
-                                        .foregroundStyle(targetPalette.text.opacity(0.8))
-                                    Text(target.phrase)
-                                        .font(AppTheme.FontStyle.sectionTitle)
-                                        .foregroundStyle(targetPalette.text)
-                                        .lineLimit(1)
-                                }
-                                Spacer()
-                                Image(systemName: "arrow.right")
-                                    .font(.system(size: 13, weight: .bold))
-                                    .foregroundStyle(targetPalette.solid)
-                            }
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 10)
-                            .background(
-                                RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous)
-                                    .fill(targetPalette.softBg)
-                            )
-                            .overlay(
-                                RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous)
-                                    .stroke(targetPalette.border, lineWidth: 1)
-                            )
+                    }
+                    .padding(16)
+                    .background(
+                        GeometryReader { geo in
+                            Color.clear.preference(key: InspectorContentHeightKey.self, value: geo.size.height)
                         }
-                        .buttonStyle(.plain)
+                    )
+                }
+                .background(AppTheme.pageBg)
+                .onChange(of: phrase.id) { _, _ in
+                    withAnimation(AppTheme.Motion.quick) {
+                        scrollProxy.scrollTo("inspector-top", anchor: .top)
                     }
                 }
-                .padding(16)
             }
-            .background(AppTheme.pageBg)
         }
-        .onChange(of: phrase.id) { _, _ in
-            showVietnamese = false
+        .onPreferenceChange(InspectorHeaderHeightKey.self) { newHeight in
+            guard newHeight > 0 else { return }
+            headerHeight = newHeight
+            onIdealHeightChange?(headerHeight + contentHeight + 1)
+        }
+        .onPreferenceChange(InspectorContentHeightKey.self) { newHeight in
+            guard newHeight > 0 else { return }
+            contentHeight = newHeight
+            onIdealHeightChange?(headerHeight + contentHeight + 1)
         }
         .onDisappear {
             tts.stop()
@@ -290,8 +260,8 @@ public struct PhraseInspectorView: View {
             fullSentence: phrase.example.fullSentenceEn,
             spans: [phrase.example.clause1En, phrase.example.clause2En],
             verbs: [phrase.verb, targetVerb],
-            isHideMode: true,
-            revealedIndices: isClause2Revealed ? [1] : [],
+            isHideMode: false,
+            revealedIndices: [0, 1],
             paletteResolver: paletteResolver
         )
     }

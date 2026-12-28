@@ -196,14 +196,15 @@ public struct SettingsModalView: View {
                             }
                         }
 
+                        let isTestingVoice = tts.isSpeaking && tts.activeUtteranceId == "settings-test"
                         OutlineButton(
-                            title: tts.isSpeaking ? "Stop" : "Test Voice",
-                            icon: tts.isSpeaking ? "stop.fill" : "speaker.wave.2.fill",
+                            title: isTestingVoice ? "Stop" : "Test Voice",
+                            icon: isTestingVoice ? "stop.fill" : "speaker.wave.2.fill",
                             compact: true,
                             fullWidth: true
                         ) {
                             tts.speak(
-                                text: "Something urgent came up, so let's make time tomorrow.",
+                                text: "Something came up last minute, so let's catch up over coffee tomorrow.",
                                 rateMultiplier: repository.settings.ttsRate,
                                 preferredVoiceId: repository.settings.preferredVoiceId,
                                 utteranceId: "settings-test"
@@ -471,8 +472,6 @@ public struct SettingsModalView: View {
                 HStack(spacing: 8) {
                     miniStat(label: "Chunks", value: "\(repository.dataset.phrases.count)")
                     miniStat(label: "Mastered", value: "\(repository.masteredCountInDataset)")
-                    miniStat(label: "Quizzes", value: "\(repository.quizStats.totalSessions)")
-                    miniStat(label: "Best", value: "\(repository.quizStats.bestScore)")
                 }
 
                 // Content Packs Section
@@ -604,7 +603,7 @@ public struct SettingsModalView: View {
 
                         if showResetConfirm {
                             InlineConfirmationCard(
-                                message: "Reset all mastered chunks and quiz stats?",
+                                message: "Reset all mastered chunks and learning progress?",
                                 confirmTitle: "Reset",
                                 onCancel: {
                                     withAnimation(AppTheme.Motion.quick) {

@@ -1,4 +1,5 @@
 import Foundation
+import AVFoundation
 import Testing
 @testable import SpeakingCore
 
@@ -213,44 +214,6 @@ struct SpeakingCoreTests {
         engine.shuffle(in: dataset, reduceMotion: true)
         #expect(engine.currentIndex != oldIndex)
         #expect(engine.revealedIndices.isEmpty)
-    }
-
-    @MainActor
-    @Test("QuizEngine generates 12 dynamic questions with base-form options and scores accurately")
-    func testQuizEngineBehavior() throws {
-        let seed = try DataLoaderService.loadSeedPack(from: .speakingResources)
-        let dataset = DataLoaderService.merge(seed: seed, importedPacks: [])
-        let engine = QuizEngine()
-
-        engine.startNewSession(dataset: dataset, masteredIds: [], quizStats: QuizStats())
-        #expect(engine.questions.count == 12)
-
-        let crossCount = engine.questions.filter { $0.kind == .crossVerbCompletion }.count
-        let trapCount = engine.questions.filter { $0.kind == .nuanceTrap }.count
-        #expect(crossCount == 6)
-        #expect(trapCount == 6)
-
-        for q in engine.questions {
-            #expect(q.promptSentence.contains("________"))
-            #expect(q.options.count == 4)
-            #expect(q.options.contains { $0.id == q.correctPhrase.id && $0.phrase == q.correctPhrase.phrase })
-            #expect(Set(q.options.map { $0.phrase.lowercased() }).count == 4)
-        }
-
-        // Answer all 12 correctly
-        var finalResult: QuizSessionResult? = nil
-        for _ in 0..<12 {
-            let q = try #require(engine.currentQuestion)
-            let isCorrect = engine.submitAnswer(phraseId: q.correctPhrase.id)
-            #expect(isCorrect)
-            finalResult = engine.advance()
-        }
-
-        let result = try #require(finalResult)
-        #expect(result.correctCount == 12)
-        #expect(result.bestStreak == 12)
-        #expect(result.percent == 100.0)
-        #expect(result.missedRecords.isEmpty)
     }
 
     @MainActor
@@ -616,5 +579,28 @@ struct SpeakingCoreTests {
             infoDictionary: [:]
         )
         #expect(fallbackResolved.lastPathComponent == "SpeakingData")
+    }
+
+    @MainActor
+    @Test("TTSService resets speaking state when active utterance finishes and ignores stale callbacks")
+    func testTTSServiceUtteranceCompletionState() {
+        let tts = TTSService()
+        #expect(!tts.isSpeaking)
+        #expect(tts.activeUtteranceId == nil)
+
+        tts.speak(text: "Hello world.", utteranceId: "btn-1")
+        #expect(tts.isSpeaking)
+        #expect(tts.activeUtteranceId == "btn-1")
+
+        // Stale utterance callback should NOT clear the currently active utterance
+        let staleUtterance = AVSpeechUtterance(string: "Old")
+        tts.handleUtteranceEnded(objectId: ObjectIdentifier(staleUtterance))
+        #expect(tts.isSpeaking)
+        #expect(tts.activeUtteranceId == "btn-1")
+
+        // Stopping clears speaking state
+        tts.stop()
+        #expect(!tts.isSpeaking)
+        #expect(tts.activeUtteranceId == nil)
     }
 }

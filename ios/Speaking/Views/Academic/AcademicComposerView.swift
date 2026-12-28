@@ -85,6 +85,7 @@ public struct AcademicComposerView: View {
             .environment(tts)
             .presentationDetents([.medium])
             .presentationDragIndicator(.visible)
+            .dismissOnOutsideClick()
         }
     }
 

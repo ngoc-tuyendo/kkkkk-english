@@ -6,7 +6,6 @@ public enum AppTab: String, CaseIterable, Hashable, Sendable {
     case spectrum
     case axes
     case studio
-    case quiz
     case academic
 }
 
@@ -18,7 +17,6 @@ public struct RootShellView: View {
     @State private var spectrumStore: SpectrumStore
     @State private var axesStore: NuanceAxesStore
     @State private var studioEngine: StudioEngine
-    @State private var quizEngine: QuizEngine
     @State private var academicStore: AcademicStore
 
     @State private var selectedTab: AppTab = .spectrum
@@ -37,7 +35,6 @@ public struct RootShellView: View {
         self._spectrumStore = State(initialValue: SpectrumStore(defaultTierFilter: defaultTier))
         self._axesStore = State(initialValue: NuanceAxesStore())
         self._studioEngine = State(initialValue: StudioEngine(defaultTierFilter: defaultTier))
-        self._quizEngine = State(initialValue: QuizEngine(defaultTierFilter: defaultTier))
         self._academicStore = State(initialValue: AcademicStore())
     }
 
@@ -82,11 +79,6 @@ public struct RootShellView: View {
                             .allowsHitTesting(selectedTab == .studio)
                             .accessibilityHidden(selectedTab != .studio)
 
-                        QuizTabView(engine: quizEngine)
-                            .opacity(selectedTab == .quiz ? 1 : 0)
-                            .allowsHitTesting(selectedTab == .quiz)
-                            .accessibilityHidden(selectedTab != .quiz)
-
                         AcademicTabView(store: academicStore)
                             .opacity(selectedTab == .academic ? 1 : 0)
                             .allowsHitTesting(selectedTab == .academic)
@@ -114,12 +106,6 @@ public struct RootShellView: View {
                                 label: "Studio",
                                 icon: "shuffle.circle",
                                 activeIcon: "shuffle.circle.fill"
-                            ),
-                            BottomBarTabItem(
-                                tab: .quiz,
-                                label: "Quiz",
-                                icon: "bolt.circle",
-                                activeIcon: "bolt.circle.fill"
                             ),
                             BottomBarTabItem(
                                 tab: .academic,
@@ -151,6 +137,7 @@ public struct RootShellView: View {
                 .environment(toast)
                 .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
+                .dismissOnOutsideClick()
         }
     }
 
@@ -180,12 +167,6 @@ public struct RootShellView: View {
             axesStore.resetToRoot(tts: tts)
         case .studio:
             studioEngine.clearFilters()
-        case .quiz:
-            quizEngine.startNewSession(
-                dataset: repository.dataset,
-                masteredIds: repository.masteredIds,
-                quizStats: repository.quizStats
-            )
         case .academic:
             academicStore.resetToRoot(tts: tts)
         }

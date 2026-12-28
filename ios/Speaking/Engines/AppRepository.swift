@@ -5,7 +5,6 @@ import Observation
 
 public struct RepositoryUndoSnapshot: Sendable {
     public let masteredIds: Set<String>
-    public let quizStats: QuizStats
     public let settings: AppSettings
     public let importedPacks: [ContentPackDocument]
     public let userProfile: UserProfile
@@ -37,7 +36,6 @@ public final class AppRepository {
     )
 
     public private(set) var masteredIds: Set<String> = []
-    public private(set) var quizStats: QuizStats = QuizStats()
     public private(set) var academicMasteredIds: Set<String> = []
     public private(set) var academicNeedsPracticeIds: Set<String> = []
     public private(set) var pinnedAcademicCombos: [PinnedAcademicCombo] = []
@@ -74,7 +72,6 @@ public final class AppRepository {
             self.importedPacks = packs
             self.dataset = DataLoaderService.merge(seed: seed, importedPacks: packs)
             self.masteredIds = Set(userState.masteredIds)
-            self.quizStats = userState.quizStats
             self.academicMasteredIds = Set(userState.academicMasteredIds ?? [])
             self.academicNeedsPracticeIds = Set(userState.academicNeedsPracticeIds ?? [])
             self.pinnedAcademicCombos = userState.pinnedAcademicCombos ?? []
@@ -212,17 +209,6 @@ public final class AppRepository {
         return snapshot
     }
 
-    public func recordQuizResult(_ result: QuizSessionResult) {
-        quizStats.totalSessions += 1
-        quizStats.bestScore = max(quizStats.bestScore, result.correctCount)
-        quizStats.bestStreak = max(quizStats.bestStreak, result.bestStreak)
-        for missed in result.missedRecords {
-            let pid = missed.question.correctPhrase.id
-            quizStats.missedCounts[pid, default: 0] += 1
-        }
-        persistUserState()
-    }
-
     public func updateSettings(_ mutate: (inout AppSettings) -> Void) {
         var copy = settings
         mutate(&copy)
@@ -301,7 +287,6 @@ public final class AppRepository {
             schemaVersion: 1,
             exportedAt: Date(),
             masteredIds: masteredIds.sorted(),
-            quizStats: quizStats,
             settings: settings,
             importedPacks: importedPacks,
             profile: userProfile,
@@ -340,7 +325,6 @@ public final class AppRepository {
         importedPacks = backup.importedPacks
         dataset = DataLoaderService.merge(seed: seedPack, importedPacks: importedPacks)
         masteredIds = Set(backup.masteredIds)
-        quizStats = backup.quizStats
         academicMasteredIds = Set(backup.academicMasteredIds ?? [])
         academicNeedsPracticeIds = Set(backup.academicNeedsPracticeIds ?? [])
         pinnedAcademicCombos = backup.pinnedAcademicCombos ?? []
@@ -369,7 +353,6 @@ public final class AppRepository {
     public func resetProgress() -> RepositoryUndoSnapshot {
         let snapshot = makeUndoSnapshot()
         masteredIds = []
-        quizStats = QuizStats()
         academicMasteredIds = []
         academicNeedsPracticeIds = []
         persistUserState()
@@ -382,7 +365,6 @@ public final class AppRepository {
         importedPacks = snapshot.importedPacks
         dataset = DataLoaderService.merge(seed: seedPack, importedPacks: importedPacks)
         masteredIds = snapshot.masteredIds
-        quizStats = snapshot.quizStats
         academicMasteredIds = snapshot.academicMasteredIds
         academicNeedsPracticeIds = snapshot.academicNeedsPracticeIds
         pinnedAcademicCombos = snapshot.pinnedAcademicCombos
@@ -403,7 +385,6 @@ public final class AppRepository {
     private func makeUndoSnapshot() -> RepositoryUndoSnapshot {
         RepositoryUndoSnapshot(
             masteredIds: masteredIds,
-            quizStats: quizStats,
             settings: settings,
             importedPacks: importedPacks,
             userProfile: userProfile,
@@ -419,7 +400,6 @@ public final class AppRepository {
         let state = PersistedUserState(
             schemaVersion: 1,
             masteredIds: masteredIds.sorted(),
-            quizStats: quizStats,
             academicMasteredIds: academicMasteredIds.sorted(),
             academicNeedsPracticeIds: academicNeedsPracticeIds.sorted(),
             pinnedAcademicCombos: pinnedAcademicCombos,

@@ -38,25 +38,6 @@ public struct ContentPackDocument: Codable, Identifiable, Hashable, Sendable {
     }
 }
 
-public struct QuizStats: Codable, Hashable, Sendable {
-    public var totalSessions: Int
-    public var bestScore: Int
-    public var bestStreak: Int
-    public var missedCounts: [String: Int]
-
-    public init(
-        totalSessions: Int = 0,
-        bestScore: Int = 0,
-        bestStreak: Int = 0,
-        missedCounts: [String: Int] = [:]
-    ) {
-        self.totalSessions = totalSessions
-        self.bestScore = bestScore
-        self.bestStreak = bestStreak
-        self.missedCounts = missedCounts
-    }
-}
-
 public struct AppSettings: Codable, Hashable, Sendable {
     public var ttsRate: Double
     public var preferredVoiceId: String?
@@ -109,7 +90,6 @@ public struct UserProfile: Codable, Hashable, Sendable {
 public struct PersistedUserState: Codable, Hashable, Sendable {
     public var schemaVersion: Int
     public var masteredIds: [String]
-    public var quizStats: QuizStats
     public var academicMasteredIds: [String]?
     public var academicNeedsPracticeIds: [String]?
     public var pinnedAcademicCombos: [PinnedAcademicCombo]?
@@ -118,7 +98,6 @@ public struct PersistedUserState: Codable, Hashable, Sendable {
     public init(
         schemaVersion: Int = 1,
         masteredIds: [String] = [],
-        quizStats: QuizStats = QuizStats(),
         academicMasteredIds: [String]? = nil,
         academicNeedsPracticeIds: [String]? = nil,
         pinnedAcademicCombos: [PinnedAcademicCombo]? = nil,
@@ -126,7 +105,6 @@ public struct PersistedUserState: Codable, Hashable, Sendable {
     ) {
         self.schemaVersion = schemaVersion
         self.masteredIds = masteredIds
-        self.quizStats = quizStats
         self.academicMasteredIds = academicMasteredIds
         self.academicNeedsPracticeIds = academicNeedsPracticeIds
         self.pinnedAcademicCombos = pinnedAcademicCombos
@@ -138,7 +116,6 @@ public struct UserBackupDocument: Codable, Sendable {
     public let schemaVersion: Int
     public let exportedAt: Date
     public let masteredIds: [String]
-    public let quizStats: QuizStats
     public let settings: AppSettings
     public let importedPacks: [ContentPackDocument]
     public let profile: UserProfile?
@@ -152,7 +129,6 @@ public struct UserBackupDocument: Codable, Sendable {
         schemaVersion: Int = 1,
         exportedAt: Date = Date(),
         masteredIds: [String],
-        quizStats: QuizStats,
         settings: AppSettings,
         importedPacks: [ContentPackDocument],
         profile: UserProfile? = nil,
@@ -165,7 +141,6 @@ public struct UserBackupDocument: Codable, Sendable {
         self.schemaVersion = schemaVersion
         self.exportedAt = exportedAt
         self.masteredIds = masteredIds
-        self.quizStats = quizStats
         self.settings = settings
         self.importedPacks = importedPacks
         self.profile = profile

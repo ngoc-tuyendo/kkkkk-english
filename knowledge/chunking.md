@@ -20,6 +20,42 @@ Thay vì nhớ hàng trăm từ vựng rời, bạn gom toàn bộ câu nói v�
 
 ---
 
+## Bộ 20% Fixed & Semi-fixed Chunks Hay Dùng Hằng Ngày (Mở Rộng)
+
+Chỉ cần thuộc thêm nhóm khung mở lời và phản hồi tần suất cao dưới đây, bạn sẽ nối mọi ý đời thường trôi chảy như người bản xứ:
+
+### A. Fixed Chunks (Giữ nguyên khối, bật miệng tức thì)
+
+| Cụm Fixed Chunk | Nghĩa / Vai trò khi nói |
+| --- | --- |
+| **By the way,** | À nhân tiện / À mà... *(chuyển chủ đề tự nhiên)* |
+| **Speaking of which,** | Nhắc mới nhớ / Nói đến chuyện đó... *(nối tiếp ý vừa nhắc)* |
+| **Long story short,** | Nói ngắn gọn lại là... *(tóm tắt nhanh câu chuyện)* |
+| **Believe it or not,** | Tin hay không thì tùy... *(kể điều bất ngờ)* |
+| **You know what?** | Biết gì không? *(gây chú ý trước khi chốt ý/đề xuất)* |
+| **To be fair,** | Công bằng mà nói... *(nhìn nhận khách quan 2 chiều)* |
+| **Fair enough.** | Cũng hợp lý / Nghe được đấy. *(đồng ý nhẹ nhàng)* |
+| **Sounds good!** | Nghe ổn đấy! / Chốt nha! *(đồng ý kèo nhanh)* |
+| **No wonder!** | Thảo nào! / Hèn gì! *(nhận ra nguyên nhân)* |
+| **At the end of the day,** | Suy cho cùng thì... *(chốt lại điều quan trọng nhất)* |
+
+### B. Semi-fixed Chunks (Khung có sẵn, chỉ cần lắp Core Chunk vào sau)
+
+| Khung Semi-fixed Chunk | Nghĩa / Cách lắp nhanh |
+| --- | --- |
+| **The thing is, ...** | Vấn đề là... *(giải thích lý do/tình huống thực tế)* |
+| **It turns out (that) ...** | Hóa ra là... *(kể kết quả bất ngờ mới phát hiện)* |
+| **Why don't we ...?** | Hay là tụi mình... nhé? *(rủ rê/đề xuất thân mật)* |
+| **Do you mind if I ...?** | Bạn có phiền nếu mình...? *(xin phép lịch sự)* |
+| **I was wondering if ...** | Mình đang không biết liệu... *(hỏi/nhờ vả mềm mại)* |
+| **As far as I know, ...** | Theo mình biết thì... *(nêu thông tin không khẳng định 100%)* |
+| **No matter how [adj] ..., ...** | Dù ... đến đâu đi nữa... *(nhấn mạnh thói quen/quyết tâm)* |
+| **It's worth + V-ing ...** | Đáng để làm gì... *(khuyên nên thử)* |
+| **I can't help + V-ing ...** | Mình không nhịn được việc... *(phản ứng/thói quen tự nhiên)* |
+| **Feel free to ...** | Cứ thoải mái... *(mời gọi thân thiện)* |
+
+---
+
 ## Khác Biệt Giữa Dịch Từng Chữ Và Dùng Chunk B1
 
 | Ý tiếng Việt | Dịch từng chữ (dễ khựng) | Dùng Chunk B1 (ngắn & trơn mồm) |

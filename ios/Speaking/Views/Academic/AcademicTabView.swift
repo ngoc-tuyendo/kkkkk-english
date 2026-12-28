@@ -60,6 +60,7 @@ public struct AcademicTabView: View {
                 .environment(toast)
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
+                .dismissOnOutsideClick()
         }
     }
 

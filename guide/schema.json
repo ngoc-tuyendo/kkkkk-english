@@ -675,7 +675,6 @@
         "schemaVersion",
         "exportedAt",
         "masteredIds",
-        "quizStats",
         "settings",
         "importedPacks"
       ],
@@ -693,23 +692,6 @@
           "uniqueItems": true,
           "items": {
             "$ref": "#/$defs/KebabId"
-          }
-        },
-        "quizStats": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["totalSessions", "bestScore", "bestStreak", "missedCounts"],
-          "properties": {
-            "totalSessions": { "type": "integer", "minimum": 0 },
-            "bestScore": { "type": "integer", "minimum": 0 },
-            "bestStreak": { "type": "integer", "minimum": 0 },
-            "missedCounts": {
-              "type": "object",
-              "additionalProperties": {
-                "type": "integer",
-                "minimum": 0
-              }
-            }
           }
         },
         "settings": {

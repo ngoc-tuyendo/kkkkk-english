@@ -864,7 +864,7 @@ public struct UnifiedBottomBar<Tab: Hashable>: View {
                 } label: {
                     ZStack(alignment: .topTrailing) {
                         Image(systemName: isActive ? item.activeIcon : item.icon)
-                            .font(.system(size: 19, weight: isActive ? .semibold : .regular))
+                            .font(.system(size: 22, weight: isActive ? .semibold : .regular))
                             .scaleEffect(isActive ? 1.06 : 1.0)
                             .foregroundStyle(isActive ? AppTheme.accent : AppTheme.textMuted)
                             .frame(maxWidth: .infinity, minHeight: 46)
@@ -889,7 +889,7 @@ public struct UnifiedBottomBar<Tab: Hashable>: View {
             if let onOpenSettings {
                 Button(action: onOpenSettings) {
                     Image(systemName: "gearshape")
-                        .font(.system(size: 19, weight: .regular))
+                        .font(.system(size: 22, weight: .regular))
                         .foregroundStyle(AppTheme.textMuted)
                         .frame(maxWidth: .infinity, minHeight: 46)
                         .contentShape(Rectangle())
@@ -911,7 +911,7 @@ public struct UnifiedBottomBar<Tab: Hashable>: View {
                 } label: {
                     HStack(spacing: 6) {
                         Image(systemName: isActive ? item.activeIcon : item.icon)
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.system(size: 15.5, weight: .semibold))
                         Text(item.label)
                             .font(.system(size: 13, weight: .semibold))
                         if item.badgeCount > 0 {
@@ -940,7 +940,7 @@ public struct UnifiedBottomBar<Tab: Hashable>: View {
                 Button(action: onOpenSettings) {
                     HStack(spacing: 6) {
                         Image(systemName: "gearshape")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.system(size: 15.5, weight: .semibold))
                         Text("Settings")
                             .font(.system(size: 13, weight: .semibold))
                     }
@@ -1230,5 +1230,184 @@ public struct ToastOverlay: View {
                 toast.dismiss()
             }
         }
+    }
+}
+
+// MARK: - Responsive Inspector Sheet Sizing (Auto-Resize on macOS & iOS)
+
+#if os(macOS)
+import AppKit
+
+private struct MacSheetSizeSynchronizer: NSViewRepresentable {
+    let width: CGFloat
+    let height: CGFloat
+
+    func makeNSView(context: Context) -> NSView {
+        let view = NSView()
+        DispatchQueue.main.async {
+            resizeWindow(for: view, animated: false)
+        }
+        return view
+    }
+
+    func updateNSView(_ nsView: NSView, context: Context) {
+        DispatchQueue.main.async {
+            resizeWindow(for: nsView, animated: true)
+        }
+    }
+
+    private func resizeWindow(for view: NSView, animated: Bool) {
+        guard let window = view.window else { return }
+        let targetContentSize = NSSize(width: round(width), height: round(height))
+        let currentContentSize = window.contentRect(forFrameRect: window.frame).size
+        guard abs(currentContentSize.width - targetContentSize.width) > 1 ||
+              abs(currentContentSize.height - targetContentSize.height) > 1 else {
+            return
+        }
+
+        let newFrameSize = window.frameRect(forContentRect: NSRect(origin: .zero, size: targetContentSize)).size
+        var newFrame = window.frame
+        let deltaY = newFrameSize.height - newFrame.size.height
+        let deltaX = newFrameSize.width - newFrame.size.width
+        newFrame.origin.y -= deltaY
+        newFrame.origin.x -= deltaX / 2
+        newFrame.size = newFrameSize
+        window.setFrame(newFrame, display: true, animate: animated)
+    }
+}
+
+private struct MacSheetOutsideClickMonitor: NSViewRepresentable {
+    let onDismiss: @MainActor () -> Void
+
+    @MainActor
+    final class Coordinator {
+        var monitor: Any?
+        weak var hostView: NSView?
+        var onDismiss: @MainActor () -> Void
+
+        init(onDismiss: @escaping @MainActor () -> Void) {
+            self.onDismiss = onDismiss
+        }
+
+        func installIfNeeded(on view: NSView) {
+            hostView = view
+            guard monitor == nil else { return }
+            monitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] event in
+                let clickedWindowNumber = event.windowNumber
+                let shouldConsume: Bool = MainActor.assumeIsolated {
+                    guard let self,
+                          let sheetWindow = self.hostView?.window,
+                          let parentWindow = sheetWindow.sheetParent,
+                          sheetWindow.attachedSheet == nil,
+                          clickedWindowNumber == parentWindow.windowNumber else {
+                        return false
+                    }
+                    let dismissAction = self.onDismiss
+                    DispatchQueue.main.async {
+                        dismissAction()
+                    }
+                    return true
+                }
+                return shouldConsume ? nil : event
+            }
+        }
+
+        func teardown() {
+            if let monitor {
+                NSEvent.removeMonitor(monitor)
+                self.monitor = nil
+            }
+        }
+    }
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(onDismiss: onDismiss)
+    }
+
+    func makeNSView(context: Context) -> NSView {
+        let view = NSView()
+        context.coordinator.installIfNeeded(on: view)
+        return view
+    }
+
+    func updateNSView(_ nsView: NSView, context: Context) {
+        context.coordinator.onDismiss = onDismiss
+        context.coordinator.installIfNeeded(on: nsView)
+    }
+
+    static func dismantleNSView(_ nsView: NSView, coordinator: Coordinator) {
+        coordinator.teardown()
+    }
+}
+#endif
+
+public struct DismissOnOutsideClickModifier: ViewModifier {
+    @Environment(\.dismiss) private var dismiss
+    public let onDismiss: (() -> Void)?
+
+    public init(onDismiss: (() -> Void)? = nil) {
+        self.onDismiss = onDismiss
+    }
+
+    public func body(content: Content) -> some View {
+        #if os(macOS)
+        content
+            .background(
+                MacSheetOutsideClickMonitor {
+                    if let onDismiss {
+                        onDismiss()
+                    } else {
+                        dismiss()
+                    }
+                }
+            )
+        #else
+        content
+        #endif
+    }
+}
+
+public struct ResponsiveInspectorSheetModifier: ViewModifier {
+    public let width: CGFloat
+    public let height: CGFloat
+
+    #if !os(macOS)
+    @State private var selectedDetent: PresentationDetent
+    #endif
+
+    public init(width: CGFloat, height: CGFloat) {
+        self.width = width
+        self.height = height
+        #if !os(macOS)
+        self._selectedDetent = State(initialValue: .height(height))
+        #endif
+    }
+
+    public func body(content: Content) -> some View {
+        #if os(macOS)
+        content
+            .frame(width: width, height: height)
+            .background(MacSheetSizeSynchronizer(width: width, height: height))
+            .dismissOnOutsideClick()
+        #else
+        content
+            .presentationDetents([.height(height), .large], selection: $selectedDetent)
+            .presentationDragIndicator(.visible)
+            .onChange(of: height) { _, newHeight in
+                if selectedDetent != .large {
+                    selectedDetent = .height(newHeight)
+                }
+            }
+        #endif
+    }
+}
+
+public extension View {
+    func responsiveInspectorSheet(width: CGFloat, height: CGFloat) -> some View {
+        modifier(ResponsiveInspectorSheetModifier(width: width, height: height))
+    }
+
+    func dismissOnOutsideClick(onDismiss: (() -> Void)? = nil) -> some View {
+        modifier(DismissOnOutsideClickModifier(onDismiss: onDismiss))
     }
 }

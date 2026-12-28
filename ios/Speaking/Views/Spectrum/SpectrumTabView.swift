@@ -10,6 +10,7 @@ public struct SpectrumTabView: View {
 
     @Bindable public var store: SpectrumStore
     @State private var showMasteredSheet: Bool = false
+    @State private var inspectorIdealHeight: CGFloat = 480
 
     public init(store: SpectrumStore) {
         self.store = store
@@ -51,17 +52,10 @@ public struct SpectrumTabView: View {
                             phrase: selected,
                             targetPhrase: store.linkedTargetPhrase(in: dataset),
                             isMastered: repository.isMastered(selected.id),
-                            isClause2Revealed: store.isClause2Revealed,
                             ttsRate: repository.settings.ttsRate,
                             preferredVoiceId: repository.settings.preferredVoiceId,
                             paletteResolver: repository.palette(for:),
-                            onRevealClause2: { store.revealClause2() },
                             onToggleMastered: { repository.toggleMastered(selected.id) },
-                            onJumpToPartner: {
-                                withAnimation(AppTheme.Motion.spring) {
-                                    store.jumpToPartner(in: dataset, masteredIds: masteredIds, tts: tts)
-                                }
-                            },
                             onClose: { store.closeInspector(tts: tts) }
                         )
                         .frame(width: 456)
@@ -69,34 +63,50 @@ public struct SpectrumTabView: View {
                     }
                 }
                 .sheet(
-                    item: Binding<PhraseItem?>(
+                    isPresented: Binding<Bool>(
                         get: {
-                            geo.size.width < 820 ? store.selectedPhrase(in: dataset) : nil
+                            geo.size.width < 820 && store.selectedPhrase(in: dataset) != nil
                         },
-                        set: { newValue in
-                            if newValue == nil {
+                        set: { isPresented in
+                            if !isPresented {
                                 store.closeInspector(tts: tts)
                             }
                         }
                     )
-                ) { selected in
-                    PhraseInspectorView(
-                        phrase: selected,
-                        targetPhrase: store.linkedTargetPhrase(in: dataset),
-                        isMastered: repository.isMastered(selected.id),
-                        isClause2Revealed: store.isClause2Revealed,
-                        ttsRate: repository.settings.ttsRate,
-                        preferredVoiceId: repository.settings.preferredVoiceId,
-                        paletteResolver: repository.palette(for:),
-                        onRevealClause2: { store.revealClause2() },
-                        onToggleMastered: { repository.toggleMastered(selected.id) },
-                        onJumpToPartner: {
-                            store.jumpToPartner(in: dataset, masteredIds: masteredIds, tts: tts)
-                        },
-                        onClose: { store.closeInspector(tts: tts) }
-                    )
-                    .presentationDetents([.medium, .large])
-                    .presentationDragIndicator(.visible)
+                ) {
+                    if let selected = store.selectedPhrase(in: dataset) {
+                        let maxSheetHeight = max(440, geo.size.height - 48)
+                        let fittedHeight = min(max(inspectorIdealHeight, 340), maxSheetHeight)
+
+                        PhraseInspectorView(
+                            phrase: selected,
+                            targetPhrase: store.linkedTargetPhrase(in: dataset),
+                            isMastered: repository.isMastered(selected.id),
+                            ttsRate: repository.settings.ttsRate,
+                            preferredVoiceId: repository.settings.preferredVoiceId,
+                            paletteResolver: repository.palette(for:),
+                            onToggleMastered: { repository.toggleMastered(selected.id) },
+                            onClose: { store.closeInspector(tts: tts) },
+                            onIdealHeightChange: { measured in
+                                if abs(inspectorIdealHeight - measured) > 2 {
+                                    withAnimation(AppTheme.Motion.quick) {
+                                        inspectorIdealHeight = measured
+                                    }
+                                }
+                            }
+                        )
+                        #if os(macOS)
+                        .responsiveInspectorSheet(
+                            width: min(max(geo.size.width - 32, 340), 480),
+                            height: fittedHeight
+                        )
+                        #else
+                        .responsiveInspectorSheet(
+                            width: geo.size.width,
+                            height: fittedHeight
+                        )
+                        #endif
+                    }
                 }
             }
         }
@@ -125,6 +135,7 @@ public struct SpectrumTabView: View {
             .environment(toast)
             .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
+            .dismissOnOutsideClick()
         }
     }
 

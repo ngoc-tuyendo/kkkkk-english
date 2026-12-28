@@ -185,7 +185,7 @@ public final class PersistenceService: @unchecked Sendable {
         try? fileManager.createDirectory(at: importedPacksDirectory, withIntermediateDirectories: true)
     }
 
-    // MARK: - User State (masteredIds + quizStats)
+    // MARK: - User State (masteredIds & Academic Progress)
 
     public func loadUserState() -> PersistedUserState {
         guard let data = try? Data(contentsOf: userStateURL) else {

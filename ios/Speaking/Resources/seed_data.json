@@ -51,8 +51,8 @@
         "targetId": "go-out",
         "clause1En": "get ready",
         "clause2En": "go out for breakfast",
-        "fullSentenceEn": "Give me ten minutes to get ready, and then we can go out for breakfast.",
-        "fullSentenceVi": "Cho mình mười phút chuẩn bị, rồi tụi mình ra ngoài ăn sáng nhé."
+        "fullSentenceEn": "Hang on a sec—let me get ready real quick, and then we can go out for breakfast.",
+        "fullSentenceVi": "Chờ mình xíu — để mình chuẩn bị nhanh rồi tụi mình ra ngoài ăn sáng nhé."
       }
     },
     {
@@ -71,8 +71,8 @@
         "targetId": "make-it",
         "clause1En": "got stuck in traffic",
         "clause2En": "made it on time",
-        "fullSentenceEn": "We got stuck in traffic on the way here, so we barely made it on time.",
-        "fullSentenceVi": "Tụi mình bị kẹt xe trên đường tới đây nên suýt nữa không kịp giờ."
+        "fullSentenceEn": "Long story short, we got stuck in traffic on the way downtown and barely made it on time.",
+        "fullSentenceVi": "Nói ngắn gọn là tụi mình bị kẹt xe trên đường vào trung tâm nên suýt nữa không kịp giờ."
       }
     },
     {
@@ -91,8 +91,8 @@
         "targetId": "take-transport-photo",
         "clause1En": "got lost",
         "clause2En": "took a taxi",
-        "fullSentenceEn": "We got lost downtown, so we just took a taxi back to the hotel.",
-        "fullSentenceVi": "Tụi mình bị lạc ở trung tâm nên đành bắt taxi về khách sạn luôn."
+        "fullSentenceEn": "Long story short, we got lost looking for the shop, so we just took a taxi back downtown.",
+        "fullSentenceVi": "Nói ngắn gọn là tụi mình bị lạc lúc tìm cửa hàng nên đành bắt taxi quay lại trung tâm."
       }
     },
     {
@@ -111,8 +111,8 @@
         "targetId": "it-takes-time",
         "clause1En": "get to the airport",
         "clause2En": "It takes about thirty minutes",
-        "fullSentenceEn": "It takes about thirty minutes to get to the airport from my place.",
-        "fullSentenceVi": "Từ nhà mình ra sân bay mất khoảng ba mươi phút."
+        "fullSentenceEn": "It takes about thirty minutes by taxi to get to the airport from my place.",
+        "fullSentenceVi": "Đi taxi từ nhà mình ra sân bay mất khoảng ba mươi phút."
       }
     },
     {
@@ -131,8 +131,8 @@
         "targetId": "have-a-rough-day",
         "clause1En": "get home",
         "clause2En": "had a rough day",
-        "fullSentenceEn": "I had a rough day today, so I just want to get home and sleep.",
-        "fullSentenceVi": "Hôm nay mình có một ngày mệt mỏi quá, chỉ muốn về nhà đi ngủ luôn thôi."
+        "fullSentenceEn": "To be honest, I had a rough day traveling, so I'm so glad to finally get home and rest.",
+        "fullSentenceVi": "Nói thật hôm nay đi lại mệt nhoài luôn, mừng quá vì cuối cùng cũng về tới nhà nghỉ ngơi."
       }
     },
     {
@@ -149,10 +149,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "make-sure",
-        "clause1En": "get on the right bus",
+        "clause1En": "get on the right airport bus",
         "clause2En": "make sure",
-        "fullSentenceEn": "Double-check the number to make sure we get on the right bus.",
-        "fullSentenceVi": "Xem kỹ lại số xe cho chắc là tụi mình lên đúng chuyến xe buýt nhé."
+        "fullSentenceEn": "Hang on a sec, let's check the sign to make sure we get on the right airport bus.",
+        "fullSentenceVi": "Chờ chút đã, mình xem biển báo cho chắc là lên đúng chuyến xe buýt sân bay nhé."
       }
     },
     {
@@ -169,10 +169,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "take-a-look",
-        "clause1En": "get off the bus",
-        "clause2En": "take a look at the map",
-        "fullSentenceEn": "Once we get off the bus, let's take a look at the map.",
-        "fullSentenceVi": "Xuống xe buýt xong tụi mình xem qua bản đồ một chút nhé."
+        "clause1En": "get off the airport bus",
+        "clause2En": "take a look at the terminal map",
+        "fullSentenceEn": "Hang on a sec—once we get off the airport bus, let's take a look at the terminal map.",
+        "fullSentenceVi": "Chờ xíu nha — xuống xe buýt sân bay xong tụi mình xem qua bản đồ nhà ga một chút."
       }
     },
     {
@@ -189,10 +189,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "come-on",
-        "clause1En": "get in the car",
+        "clause1En": "get in the taxi",
         "clause2En": "Come on",
-        "fullSentenceEn": "Come on, get in the car before it starts pouring!",
-        "fullSentenceVi": "Nhanh lên nào, lên xe đi trước khi trời đổ mưa to!"
+        "fullSentenceEn": "Come on, get in the taxi—we're going to miss our flight if we wait for the bus!",
+        "fullSentenceVi": "Nhanh lên nào, lên taxi đi — đợi xe buýt nữa là tụi mình trễ chuyến bay đấy!"
       }
     },
     {
@@ -209,10 +209,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "do-you-take",
-        "clause1En": "got out of the taxi",
+        "clause1En": "got out of the airport taxi",
         "clause2En": "Do you take Apple Pay",
-        "fullSentenceEn": "Before I got out of the taxi, I asked the driver, 'Do you take Apple Pay?'",
-        "fullSentenceVi": "Trước khi xuống taxi, mình hỏi bác tài: 'Chú có nhận Apple Pay không ạ?'"
+        "fullSentenceEn": "Before I got out of the airport taxi, I asked the driver, 'Do you take Apple Pay?'",
+        "fullSentenceVi": "Trước khi xuống taxi sân bay, mình hỏi bác tài: 'Chú có nhận Apple Pay không ạ?'"
       }
     },
     {
@@ -229,10 +229,10 @@
       "example": {
         "logicType": "cause-effect",
         "targetId": "take-a-break",
-        "clause1En": "getting tired",
+        "clause1En": "get tired",
         "clause2En": "take a quick break",
-        "fullSentenceEn": "My eyes are getting tired, so I'll take a quick break and grab some water.",
-        "fullSentenceVi": "Mắt mình bắt đầu mỏi rồi, để mình nghỉ một lát rồi đi lấy chút nước."
+        "fullSentenceEn": "I'm starting to feel worse and get tired, so I'll take a quick break and drink warm tea.",
+        "fullSentenceVi": "Mình bắt đầu thấy mệt và đuối hơn rồi, để mình nghỉ một lát uống ly trà ấm."
       }
     },
     {
@@ -249,10 +249,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "take-it-easy",
-        "clause1En": "get better soon",
+        "clause1En": "get better",
         "clause2En": "take it easy",
-        "fullSentenceEn": "You'll get better soon if you just take it easy and get some rest.",
-        "fullSentenceVi": "Bạn sẽ mau khỏe lại thôi nếu cứ nghỉ ngơi nhẹ nhàng và ngủ đủ giấc."
+        "fullSentenceEn": "You'll get better by Monday if you just take it easy and rest all weekend.",
+        "fullSentenceVi": "Bạn sẽ khỏe lại vào thứ Hai thôi nếu cuối tuần này cứ nghỉ ngơi nhẹ nhàng."
       }
     },
     {
@@ -271,8 +271,8 @@
         "targetId": "have-a-good-time",
         "clause1En": "I should get going",
         "clause2En": "had a great time",
-        "fullSentenceEn": "I had a great time tonight, but it's getting late so I should get going.",
-        "fullSentenceVi": "Tối nay vui lắm luôn, nhưng muộn rồi nên chắc mình phải về đây."
+        "fullSentenceEn": "I had a great time at breakfast—anyway, I should get going before traffic gets bad.",
+        "fullSentenceVi": "Ăn sáng vui lắm luôn — thôi chắc mình phải đi đây kẻo lát nữa kẹt xe."
       }
     },
     {
@@ -289,10 +289,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "it-takes-time",
-        "clause1En": "get used to waking up early",
+        "clause1En": "get used to speaking English aloud",
         "clause2En": "It took me a few weeks",
-        "fullSentenceEn": "It took me a few weeks to get used to waking up early.",
-        "fullSentenceVi": "Mình phải mất mấy tuần mới quen được với việc dậy sớm."
+        "fullSentenceEn": "It took me a few weeks to get used to speaking English aloud every morning.",
+        "fullSentenceVi": "Mình phải mất mấy tuần mới quen được với việc nói tiếng Anh thành tiếng mỗi sáng."
       }
     },
     {
@@ -310,9 +310,9 @@
         "logicType": "contrast-shift",
         "targetId": "have-a-hard-time",
         "clause1En": "got the hang of it",
-        "clause2En": "had a hard time cooking",
-        "fullSentenceEn": "At first I had a hard time cooking for myself, but now I've got the hang of it.",
-        "fullSentenceVi": "Lúc đầu mình tự nấu ăn chật vật lắm, nhưng giờ quen tay rồi."
+        "clause2En": "had a hard time thinking",
+        "fullSentenceEn": "Actually, I had a hard time thinking in English at first, but now I've got the hang of it.",
+        "fullSentenceVi": "Thật ra lúc đầu mình chật vật lắm khi tập nghĩ bằng tiếng Anh, nhưng giờ quen rồi."
       }
     },
     {
@@ -329,10 +329,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "go-v-ing",
-        "clause1En": "gotten into fitness",
+        "clause1En": "gotten into daily English podcasts",
         "clause2En": "go running",
-        "fullSentenceEn": "I've really gotten into fitness lately, so I go running in the park every morning.",
-        "fullSentenceVi": "Dạo này mình mê tập thể dục lắm, sáng nào cũng ra công viên chạy bộ."
+        "fullSentenceEn": "Believe it or not, I've really gotten into daily English podcasts, so I listen whenever I go running.",
+        "fullSentenceVi": "Tin hay không thì tùy, dạo này mình mê nghe podcast tiếng Anh mỗi ngày lắm, cứ đi chạy bộ là mở nghe."
       }
     },
     {
@@ -351,8 +351,8 @@
         "targetId": "make-a-mess",
         "clause1En": "get rid of",
         "clause2En": "making a mess",
-        "fullSentenceEn": "All these old clothes are making a mess, so let's get rid of what we don't wear.",
-        "fullSentenceVi": "Đống quần áo cũ này làm phòng bừa bộn quá, mình bỏ bớt mấy bộ không mặc nữa đi."
+        "fullSentenceEn": "Could you help me out with these old clothes? They're making a mess, so let's get rid of what we don't wear.",
+        "fullSentenceVi": "Bạn phụ mình dọn đống quần áo cũ này với nhé? Bừa quá rồi, mình bỏ bớt mấy bộ không mặc nữa đi."
       }
     },
     {
@@ -371,8 +371,8 @@
         "targetId": "make-progress",
         "clause1En": "getting better at speaking",
         "clause2En": "made great progress",
-        "fullSentenceEn": "You've made great progress—you're really getting better at speaking English.",
-        "fullSentenceVi": "Bạn tiến bộ rõ rệt luôn đấy — bạn nói tiếng Anh càng ngày càng tự nhiên hơn rồi."
+        "fullSentenceEn": "You've made great progress—you're really getting better at speaking English every day.",
+        "fullSentenceVi": "Bạn tiến bộ rõ rệt luôn đấy — mỗi ngày bạn nói tiếng Anh càng lúc càng tốt hơn."
       }
     },
     {
@@ -389,10 +389,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "take-a-break",
-        "clause1En": "get the chores done",
+        "clause1En": "get all the unpacking done",
         "clause2En": "take a break",
-        "fullSentenceEn": "Let's get the chores done this morning so we can take a break all afternoon.",
-        "fullSentenceVi": "Sáng nay mình làm cho xong việc nhà đi để cả buổi chiều tha hồ nghỉ ngơi."
+        "fullSentenceEn": "Could you help me out with these boxes? If we get all the unpacking done now, we can take a break.",
+        "fullSentenceVi": "Bạn phụ mình dỡ mấy thùng đồ này nhé? Dỡ xong hết bây giờ là tụi mình được nghỉ thoải mái luôn."
       }
     },
     {
@@ -409,10 +409,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "go-over",
-        "clause1En": "get started on dinner",
-        "clause2En": "go over the recipe",
-        "fullSentenceEn": "Let's go over the recipe once more before we get started on dinner.",
-        "fullSentenceVi": "Mình xem lại công thức một lượt nữa trước khi bắt tay vào nấu bữa tối nhé."
+        "clause1En": "get started on packing",
+        "clause2En": "go over the trip checklist",
+        "fullSentenceEn": "Why don't we go over the trip checklist once more before we get started on packing?",
+        "fullSentenceVi": "Hay là tụi mình xem lại danh sách đồ đi chơi một lượt nữa trước khi bắt tay xếp hành lý nhé?"
       }
     },
     {
@@ -431,8 +431,8 @@
         "targetId": "have-no-idea",
         "clause1En": "get back to you",
         "clause2En": "have no idea",
-        "fullSentenceEn": "I have no idea if I'm free Saturday, so let me check and get back to you.",
-        "fullSentenceVi": "Mình chưa biết thứ Bảy có rảnh không, để mình xem lại lịch rồi nhắn lại cho bạn nhé."
+        "fullSentenceEn": "No worries—I have no idea if I'm free for the weekend trip yet, so let me check and get back to you.",
+        "fullSentenceVi": "Không sao đâu — mình chưa biết có rảnh cho chuyến đi cuối tuần không, để mình xem lại lịch rồi nhắn bạn nhé."
       }
     },
     {
@@ -450,9 +450,9 @@
         "logicType": "problem-solution",
         "targetId": "take-care-of",
         "clause1En": "get right on it",
-        "clause2En": "take care of the tickets",
-        "fullSentenceEn": "Thanks for reminding me—I'll get right on it and take care of the tickets tonight.",
-        "fullSentenceVi": "Cảm ơn bạn đã nhắc nhé — mình sẽ làm ngay và lo vụ vé tối nay luôn."
+        "clause2En": "take care of the train tickets",
+        "fullSentenceEn": "Thanks for reminding me—I'll get right on it and take care of the train tickets tonight.",
+        "fullSentenceVi": "Cảm ơn bạn đã nhắc nhé — mình sẽ làm ngay và lo vụ vé tàu tối nay luôn."
       }
     },
     {
@@ -469,10 +469,10 @@
       "example": {
         "logicType": "cause-effect",
         "targetId": "have-a-lot-on-ones-plate",
-        "clause1En": "gotten around to cleaning",
+        "clause1En": "gotten around to practicing",
         "clause2En": "had a lot on my plate",
-        "fullSentenceEn": "I've had a lot on my plate this week, so I haven't gotten around to cleaning my room yet.",
-        "fullSentenceVi": "Tuần này mình bận ngập đầu nên vẫn chưa có lúc nào dọn phòng nữa."
+        "fullSentenceEn": "To be honest, I've had a lot on my plate this week, so I haven't gotten around to practicing English yet.",
+        "fullSentenceVi": "Nói thật tuần này mình bận ngập đầu nên vẫn chưa có lúc nào ngồi luyện tiếng Anh nữa."
       }
     },
     {
@@ -491,8 +491,8 @@
         "targetId": "go-through-tough-time",
         "clause1En": "get through this week",
         "clause2En": "going through a tough time",
-        "fullSentenceEn": "Even though I'm going through a tough time, I know I'll get through this week.",
-        "fullSentenceVi": "Dù đang trải qua giai đoạn hơi khó khăn nhưng mình biết mình sẽ vượt qua được tuần này thôi."
+        "fullSentenceEn": "At the end of the day, even when I'm going through a tough time, I know I'll get through this week.",
+        "fullSentenceVi": "Suy cho cùng, kể cả lúc đang trải qua giai đoạn khó khăn, mình biết mình sẽ vượt qua được tuần này thôi."
       }
     },
     {
@@ -529,10 +529,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "make-plans",
-        "clause1En": "get together this weekend",
+        "clause1En": "getting together this weekend",
         "clause2En": "make plans",
-        "fullSentenceEn": "Let's make plans soon so we can all get together this weekend.",
-        "fullSentenceVi": "Mình lên kế hoạch sớm đi để cuối tuần này cả nhóm gặp nhau được nhé."
+        "fullSentenceEn": "How do you feel about getting together this weekend? Let's make plans early!",
+        "fullSentenceVi": "Bạn thấy sao nếu cuối tuần này cả nhóm gặp nhau? Mình lên kế hoạch sớm đi!"
       }
     },
     {
@@ -551,8 +551,8 @@
         "targetId": "come-up",
         "clause1En": "get in touch with me",
         "clause2En": "comes up",
-        "fullSentenceEn": "Just get in touch with me if anything comes up before our trip.",
-        "fullSentenceVi": "Có chuyện gì phát sinh trước chuyến đi thì cứ liên hệ với mình nhé."
+        "fullSentenceEn": "By the way, just get in touch with me if anything comes up before our weekend trip.",
+        "fullSentenceVi": "À nhân tiện, có chuyện gì phát sinh trước chuyến đi cuối tuần thì cứ liên hệ với mình nhé."
       }
     },
     {
@@ -570,9 +570,9 @@
         "logicType": "cause-result",
         "targetId": "come-down-with",
         "clause1En": "get over it",
-        "clause2En": "came down with a nasty cold",
-        "fullSentenceEn": "He came down with a nasty cold last week and still needs a few days to get over it.",
-        "fullSentenceVi": "Tuần trước anh ấy bị cảm nặng, chắc phải thêm vài ngày nữa mới khỏi hẳn."
+        "clause2En": "came down with the same cold",
+        "fullSentenceEn": "As far as I know, he came down with the same cold last week and still needs a few days to get over it.",
+        "fullSentenceVi": "Theo mình biết thì tuần trước anh ấy cũng bị cảm y chang vậy, chắc phải thêm vài ngày nữa mới khỏi hẳn."
       }
     },
     {
@@ -591,8 +591,8 @@
         "targetId": "make-sense",
         "clause1En": "totally get it",
         "clause2En": "makes sense",
-        "fullSentenceEn": "Oh, now that makes sense—I totally get it! Thanks for explaining.",
-        "fullSentenceVi": "À, giờ thì thấy hợp lý rồi — mình hiểu hoàn toàn luôn! Cảm ơn bạn đã giải thích nhé."
+        "fullSentenceEn": "Oh, now your trip plan makes sense—I totally get it! Thanks for explaining.",
+        "fullSentenceVi": "À, giờ thì kế hoạch chuyến đi của bạn hợp lý rồi — mình hiểu hoàn toàn luôn! Cảm ơn bạn đã giải thích."
       }
     },
     {
@@ -611,8 +611,8 @@
         "targetId": "take-offense",
         "clause1En": "Don't get me wrong",
         "clause2En": "take offense",
-        "fullSentenceEn": "Don't get me wrong—I'm just trying to help, so please don't take offense.",
-        "fullSentenceVi": "Đừng hiểu nhầm ý mình nhé — mình chỉ muốn giúp thôi nên đừng phật lòng nha."
+        "fullSentenceEn": "Don't get me wrong—I love your road trip plan, so please don't take offense if I suggest a shorter drive.",
+        "fullSentenceVi": "Đừng hiểu nhầm ý mình nhé — mình rất thích kế hoạch đi chơi của bạn, nên đừng phật lòng nếu mình gợi ý đi cung đường ngắn hơn."
       }
     },
     {
@@ -631,8 +631,8 @@
         "targetId": "have-had-enough",
         "clause1En": "getting annoyed",
         "clause2En": "had enough of waiting",
-        "fullSentenceEn": "I'm getting annoyed because I've had enough of waiting in this long line.",
-        "fullSentenceVi": "Mình bắt đầu bực rồi đấy, xếp cái hàng dài này mệt mỏi quá sức rồi."
+        "fullSentenceEn": "I can't help getting annoyed after a morning like this—I've had enough of waiting in this long line.",
+        "fullSentenceVi": "Sau một buổi sáng thế này mình không nhịn nổi bực mình nữa — xếp cái hàng dài này mệt quá rồi."
       }
     },
     {
@@ -649,10 +649,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "get-home",
-        "clause1En": "Take care",
+        "clause1En": "take care",
         "clause2En": "get home",
-        "fullSentenceEn": "Take care driving tonight, and text me when you get home!",
-        "fullSentenceVi": "Tối nay lái xe cẩn thận nhé, về tới nhà là nhắn mình ngay đấy!"
+        "fullSentenceEn": "Anyway, thanks for coming over—take care driving tonight, and text me when you get home!",
+        "fullSentenceVi": "Thôi nhé, cảm ơn bạn đã sang chơi — tối nay lái xe cẩn thận, về tới nhà nhớ nhắn mình ngay đấy!"
       }
     },
     {
@@ -671,8 +671,8 @@
         "targetId": "come-in-handy",
         "clause1En": "I'll take it",
         "clause2En": "come in handy",
-        "fullSentenceEn": "This little umbrella will really come in handy in the rain—I'll take it!",
-        "fullSentenceVi": "Cái ô nhỏ này lúc trời mưa sẽ tiện lắm đây — tôi lấy cái này nhé!"
+        "fullSentenceEn": "This little umbrella will really come in handy on the walk back—I'll take it!",
+        "fullSentenceVi": "Cái ô nhỏ này lúc đi bộ về sẽ tiện lắm đây — tôi lấy cái này nhé!"
       }
     },
     {
@@ -691,8 +691,8 @@
         "targetId": "have-a-meal-drink",
         "clause1En": "do you take credit cards",
         "clause2En": "have lunch here",
-        "fullSentenceEn": "We'd love to have lunch here—quick question, do you take credit cards?",
-        "fullSentenceVi": "Tụi mình muốn ăn trưa ở đây — cho hỏi nhanh chút, quán có nhận thẻ không ạ?"
+        "fullSentenceEn": "We'd love to have lunch here—I was wondering, do you take credit cards?",
+        "fullSentenceVi": "Tụi mình muốn ăn trưa ở đây — cho hỏi không biết quán có nhận thẻ không ạ?"
       }
     },
     {
@@ -711,8 +711,8 @@
         "targetId": "come-up",
         "clause1En": "take a look at it",
         "clause2En": "came up",
-        "fullSentenceEn": "A weird message just came up on my phone—can you take a look at it?",
-        "fullSentenceVi": "Điện thoại mình tự dưng hiện lên thông báo lạ lắm — bạn xem giúp mình một chút được không?"
+        "fullSentenceEn": "Could you help me out with this weird fee that came up on the hotel page and take a look at it?",
+        "fullSentenceVi": "Bạn giúp mình xem khoản phí lạ vừa hiện trên trang đặt khách sạn này một chút được không?"
       }
     },
     {
@@ -751,8 +751,8 @@
         "targetId": "come-in",
         "clause1En": "take off your shoes",
         "clause2En": "Come in",
-        "fullSentenceEn": "Come in out of the rain and take off your shoes by the door.",
-        "fullSentenceVi": "Vào nhà tránh mưa đi bạn rồi cởi giày để ngay chỗ cửa nhé."
+        "fullSentenceEn": "Come in out of the rain and take off your shoes by the door—dinner's almost ready!",
+        "fullSentenceVi": "Vào nhà tránh mưa đi bạn rồi cởi giày ngay cửa nhé — bữa tối sắp xong rồi!"
       }
     },
     {
@@ -771,8 +771,8 @@
         "targetId": "make-it-up-to",
         "clause1En": "take you out for coffee",
         "clause2En": "make it up to you",
-        "fullSentenceEn": "Let me make it up to you for being late—I'll take you out for coffee tomorrow.",
-        "fullSentenceVi": "Để mình đền bù vụ tới muộn hôm nay — mai mình mời bạn đi uống cà phê nhé."
+        "fullSentenceEn": "Sorry I couldn't stay longer on Friday—let me make it up to you and take you out for coffee tomorrow.",
+        "fullSentenceVi": "Xin lỗi hôm thứ Sáu mình không ở lại lâu hơn được — để mai mình mời bạn đi cà phê bù nhé."
       }
     },
     {
@@ -809,10 +809,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "get-to-place",
-        "clause1En": "take the train",
+        "clause1En": "take the airport bus",
         "clause2En": "get to the airport",
-        "fullSentenceEn": "Let's take the train—it's the fastest way to get to the airport.",
-        "fullSentenceVi": "Mình đi tàu đi — đó là cách nhanh nhất để ra sân bay đấy."
+        "fullSentenceEn": "Why don't we take the airport bus? It's the easiest way to get to the airport.",
+        "fullSentenceVi": "Hay là tụi mình đi xe buýt sân bay đi? Đó là cách tiện nhất để ra sân bay đấy."
       }
     },
     {
@@ -829,10 +829,10 @@
       "example": {
         "logicType": "contrast-shift",
         "targetId": "make-a-mistake",
-        "clause1En": "Take your time",
+        "clause1En": "take your time",
         "clause2En": "make a mistake",
-        "fullSentenceEn": "Take your time—there's no rush, and you don't want to make a mistake.",
-        "fullSentenceVi": "Cứ từ từ thôi — không việc gì phải vội, kẻo lại làm nhầm đấy."
+        "fullSentenceEn": "No worries, take your time with the recipe—you don't want to make a mistake.",
+        "fullSentenceVi": "Không sao đâu, cứ từ từ làm theo công thức thôi — kẻo lại làm nhầm đấy."
       }
     },
     {
@@ -851,8 +851,8 @@
         "targetId": "get-tired-sick-worse",
         "clause1En": "take a quick break",
         "clause2En": "getting tired",
-        "fullSentenceEn": "When I start getting tired in the afternoon, I always take a quick break.",
-        "fullSentenceVi": "Cứ tầm chiều bắt đầu thấy mệt là mình lại nghỉ giải lao một lát."
+        "fullSentenceEn": "When I start getting tired in the afternoon, I always take a quick break to rest my eyes.",
+        "fullSentenceVi": "Cứ tầm chiều bắt đầu thấy mệt là mình lại nghỉ một lát cho mắt đỡ mỏi."
       }
     },
     {
@@ -870,9 +870,9 @@
         "logicType": "problem-solution",
         "targetId": "have-a-rough-day",
         "clause1En": "take a day off",
-        "clause2En": "had a really long week",
-        "fullSentenceEn": "I had a really long week, so I'm going to take a day off this Friday.",
-        "fullSentenceVi": "Tuần này mình mệt nhoài luôn, nên thứ Sáu này mình sẽ xin nghỉ một ngày."
+        "clause2En": "had a really rough week",
+        "fullSentenceEn": "You know what? I had a really rough week, so I'm going to take a day off this Friday.",
+        "fullSentenceVi": "Biết gì không? Tuần này mình mệt nhoài luôn nên thứ Sáu này mình sẽ xin nghỉ một ngày."
       }
     },
     {
@@ -889,10 +889,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "get-better",
-        "clause1En": "take it easy for a couple of days",
+        "clause1En": "take it easy all weekend",
         "clause2En": "get better",
-        "fullSentenceEn": "My doctor told me to take it easy for a couple of days so I can get better.",
-        "fullSentenceVi": "Bác sĩ dặn mình cứ nghỉ ngơi nhẹ nhàng vài ngày cho mau khỏe lại."
+        "fullSentenceEn": "My doctor told me to take it easy all weekend so I can get better by Monday.",
+        "fullSentenceVi": "Bác sĩ dặn mình cuối tuần cứ nghỉ ngơi nhẹ nhàng để thứ Hai khỏe lại hẳn."
       }
     },
     {
@@ -931,8 +931,8 @@
         "targetId": "make-a-difference",
         "clause1En": "takes a lot of time and energy",
         "clause2En": "makes a difference",
-        "fullSentenceEn": "Cooking healthy meals takes a lot of time and energy, but it really makes a difference.",
-        "fullSentenceVi": "Tự nấu đồ ăn lành mạnh tốn khá nhiều thời gian và công sức, nhưng thực sự tạo ra khác biệt lớn."
+        "fullSentenceEn": "If you ask me, cooking healthy meals takes a lot of time and energy, but it really makes a difference.",
+        "fullSentenceVi": "Theo mình thấy, tự nấu đồ ăn lành mạnh tốn khá nhiều thời gian và công sức, nhưng thực sự tạo ra khác biệt lớn."
       }
     },
     {
@@ -949,10 +949,10 @@
       "example": {
         "logicType": "cause-effect",
         "targetId": "get-rid-of",
-        "clause1En": "takes up way too much space",
-        "clause2En": "get rid of it",
-        "fullSentenceEn": "That old couch takes up way too much space, so let's get rid of it.",
-        "fullSentenceVi": "Cái ghế sofa cũ đó chiếm quá nhiều chỗ luôn, mình bỏ nó đi nhé."
+        "clause1En": "take up a new hobby",
+        "clause2En": "get rid of the old junk",
+        "fullSentenceEn": "I want to take up a new hobby this year, so let's get rid of the old junk in my study corner first.",
+        "fullSentenceVi": "Năm nay mình muốn bắt đầu một sở thích mới, nên dọn bỏ đống đồ cũ ở góc học tập trước đã."
       }
     },
     {
@@ -971,8 +971,8 @@
         "targetId": "get-right-on-it",
         "clause1En": "take care of dinner",
         "clause2En": "get right on it",
-        "fullSentenceEn": "Don't stress about the groceries—I'll get right on it and take care of dinner tonight.",
-        "fullSentenceVi": "Đừng lo chuyện đi chợ nữa — mình làm ngay đây và sẽ lo luôn bữa tối nay."
+        "fullSentenceEn": "No worries about the party groceries—I'll get right on it and take care of dinner tonight.",
+        "fullSentenceVi": "Đừng lo chuyện đi chợ cho bữa tiệc nha — mình làm ngay đây và sẽ lo luôn bữa tối nay."
       }
     },
     {
@@ -989,10 +989,10 @@
       "example": {
         "logicType": "contrast-shift",
         "targetId": "make-an-excuse",
-        "clause1En": "take responsibility for",
+        "clause1En": "take responsibility for it",
         "clause2En": "make an excuse",
-        "fullSentenceEn": "Don't make an excuse—just be honest and take responsibility for what happened.",
-        "fullSentenceVi": "Đừng viện cớ nữa — cứ thẳng thắn nhận trách nhiệm về chuyện đã xảy ra đi."
+        "fullSentenceEn": "Don't make an excuse for missing the party—just be honest and take responsibility for it.",
+        "fullSentenceVi": "Đừng viện cớ vì lỡ bữa tiệc nữa — cứ thẳng thắn nhận trách nhiệm đi."
       }
     },
     {
@@ -1009,10 +1009,10 @@
       "example": {
         "logicType": "cause-effect",
         "targetId": "have-a-lot-on-ones-plate",
-        "clause1En": "took on too many extra things",
+        "clause1En": "took on too many errands",
         "clause2En": "have a lot on my plate",
-        "fullSentenceEn": "I took on too many extra things this week, and now I have a lot on my plate.",
-        "fullSentenceVi": "Tuần này mình ôm đồm nhiều việc quá nên giờ ngập đầu luôn."
+        "fullSentenceEn": "To be fair, I took on too many errands for the party, so now I have a lot on my plate.",
+        "fullSentenceVi": "Công bằng mà nói, mình ôm hơi nhiều việc vặt cho bữa tiệc nên giờ mới ngập đầu thế này."
       }
     },
     {
@@ -1031,8 +1031,8 @@
         "targetId": "get-tired-sick-worse",
         "clause1En": "take over the driving",
         "clause2En": "getting tired",
-        "fullSentenceEn": "You look like you're getting tired—pull over and let me take over the driving.",
-        "fullSentenceVi": "Nhìn bạn có vẻ bắt đầu mệt rồi — tấp vào lề để mình đổi lái cho."
+        "fullSentenceEn": "You look like you're getting tired—do you mind if I take over the driving on the way to the party?",
+        "fullSentenceVi": "Nhìn bạn có vẻ bắt đầu mệt rồi — bạn có phiền nếu mình đổi lái trên đường tới bữa tiệc không?"
       }
     },
     {
@@ -1050,9 +1050,9 @@
         "logicType": "cause-result",
         "targetId": "go-through-documents",
         "clause1En": "took notes",
-        "clause2En": "went through the travel guide",
-        "fullSentenceEn": "I went through the travel guide and took notes on all the best places to eat.",
-        "fullSentenceVi": "Mình xem qua cuốn cẩm nang du lịch và ghi chú lại mấy quán ăn ngon nhất."
+        "clause2En": "went through the hotel guide",
+        "fullSentenceEn": "Speaking of which, I went through the hotel guide and took notes on the best places to stay.",
+        "fullSentenceVi": "Nhắc mới nhớ, mình xem qua cẩm nang khách sạn và ghi chú lại mấy chỗ ở ổn nhất rồi."
       }
     },
     {
@@ -1070,9 +1070,9 @@
         "logicType": "problem-solution",
         "targetId": "go-up",
         "clause1En": "take action",
-        "clause2En": "keeps going up",
-        "fullSentenceEn": "My electricity bill keeps going up, so I need to take action and save power.",
-        "fullSentenceVi": "Tiền điện nhà mình cứ tăng mãi nên mình phải hành động để tiết kiệm điện thôi."
+        "clause2En": "keep going up",
+        "fullSentenceEn": "Ticket prices for the beach trip keep going up, so let's take action and book tonight.",
+        "fullSentenceVi": "Giá vé đi biển cứ tăng mãi, nên tụi mình hành động đặt ngay tối nay thôi."
       }
     },
     {
@@ -1091,8 +1091,8 @@
         "targetId": "have-no-idea",
         "clause1En": "if I had to take a guess",
         "clause2En": "have no idea",
-        "fullSentenceEn": "I have no idea how much it costs, but if I had to take a guess, I'd say fifty dollars.",
-        "fullSentenceVi": "Mình không rõ giá bao nhiêu đâu, nhưng nếu phải đoán thì chắc tầm năm mươi đô."
+        "fullSentenceEn": "I have no idea how much the beach hotel costs, but if I had to take a guess, I'd say fifty dollars.",
+        "fullSentenceVi": "Mình không rõ khách sạn biển bao nhiêu tiền đâu, nhưng nếu phải đoán thì chắc tầm năm mươi đô."
       }
     },
     {
@@ -1111,8 +1111,8 @@
         "targetId": "have-a-point",
         "clause1En": "I'll take that into consideration",
         "clause2En": "have a point",
-        "fullSentenceEn": "You actually have a point about the location—I'll take that into consideration before we book.",
-        "fullSentenceVi": "Bạn nói có lý về vị trí đó đấy — mình sẽ cân nhắc kỹ trước khi đặt phòng."
+        "fullSentenceEn": "Fair enough, you have a point about the location—I'll take that into consideration before we book.",
+        "fullSentenceVi": "Cũng hợp lý, bạn nói có lý về vị trí đó đấy — mình sẽ cân nhắc kỹ trước khi đặt phòng."
       }
     },
     {
@@ -1131,8 +1131,8 @@
         "targetId": "come-to-a-decision",
         "clause1En": "take everyone's schedule into account",
         "clause2En": "come to a decision",
-        "fullSentenceEn": "Before we come to a decision, we should take everyone's schedule into account.",
-        "fullSentenceVi": "Trước khi chốt quyết định, tụi mình nên tính đến lịch trình của mọi người nữa."
+        "fullSentenceEn": "It's worth taking time before we come to a decision so we can take everyone's schedule into account.",
+        "fullSentenceVi": "Đáng để cân nhắc kỹ trước khi chốt quyết định để tụi mình tính đến lịch trình của mọi người nữa."
       }
     },
     {
@@ -1149,10 +1149,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "go-down",
-        "clause1En": "take advantage of the sale",
+        "clause1En": "take advantage of the deal",
         "clause2En": "went down",
-        "fullSentenceEn": "Flight prices just went down, so let's take advantage of the sale and book now.",
-        "fullSentenceVi": "Giá vé máy bay vừa giảm rồi, mình tranh thủ ưu đãi đặt luôn đi."
+        "fullSentenceEn": "Speaking of which, prices for the weekend pottery class just went down, so let's take advantage of the deal!",
+        "fullSentenceVi": "Nhắc mới nhớ, học phí lớp gốm cuối tuần vừa giảm giá rồi, mình tranh thủ ưu đãi đăng ký luôn đi!"
       }
     },
     {
@@ -1171,8 +1171,8 @@
         "targetId": "come-first",
         "clause1En": "take my health for granted",
         "clause2En": "comes first",
-        "fullSentenceEn": "I used to take my health for granted, but now I know it really comes first.",
-        "fullSentenceVi": "Trước đây mình hay coi sức khỏe là chuyện hiển nhiên, nhưng giờ mình biết nó mới là ưu tiên hàng đầu."
+        "fullSentenceEn": "To be honest, I used to take my health for granted, but now I know it really comes first.",
+        "fullSentenceVi": "Nói thật trước đây mình hay coi sức khỏe là hiển nhiên, nhưng giờ mình biết nó mới là ưu tiên hàng đầu."
       }
     },
     {
@@ -1191,8 +1191,8 @@
         "targetId": "come-across-as",
         "clause1En": "take offense",
         "clause2En": "come across as",
-        "fullSentenceEn": "Please don't take offense—I know I sometimes come across as a little too direct.",
-        "fullSentenceVi": "Đừng phật lòng nhé — mình biết đôi lúc mình nói chuyện nghe hơi thẳng quá."
+        "fullSentenceEn": "Please don't take offense—I know I sometimes come across as too direct when we're planning trips.",
+        "fullSentenceVi": "Đừng phật lòng nhé — mình biết đôi lúc mình nói hơi thẳng quá khi tụi mình bàn kế hoạch đi chơi."
       }
     },
     {
@@ -1209,10 +1209,10 @@
       "example": {
         "logicType": "problem-solution",
         "targetId": "get-over",
-        "clause1En": "Don't take it personally",
+        "clause1En": "don't take it personally",
         "clause2En": "get over it",
-        "fullSentenceEn": "Don't take it personally—he's just having a bad day, so try to get over it.",
-        "fullSentenceVi": "Đừng để bụng nhé — hôm nay anh ấy đang bực sẵn thôi, cố bỏ qua đi."
+        "fullSentenceEn": "No worries, don't take it personally—I'm just nervous about the long drive, so let's get over it and plan together.",
+        "fullSentenceVi": "Không có gì đâu, đừng để bụng nhé — mình chỉ hơi lo vụ lái xe đường dài thôi, bỏ qua rồi tụi mình bàn tiếp nha."
       }
     },
     {
@@ -1230,9 +1230,9 @@
         "logicType": "cause-result",
         "targetId": "go-for",
         "clause1En": "take a chance",
-        "clause2En": "go for what you really want",
-        "fullSentenceEn": "Sometimes you just have to take a chance and go for what you really want.",
-        "fullSentenceVi": "Đôi khi bạn cứ phải liều thử một phen và theo đuổi điều mình thật sự muốn thôi."
+        "clause2En": "go for the beginner class",
+        "fullSentenceEn": "To be honest, I'm nervous to try something new, so I'll take a chance and go for the beginner class.",
+        "fullSentenceVi": "Nói thật mình hơi ngại thử cái mới, nhưng cứ liều một phen chọn lớp cơ bản vậy."
       }
     },
     {
@@ -1251,8 +1251,8 @@
         "targetId": "go-back-on",
         "clause1En": "take your word for it",
         "clause2En": "go back on a promise",
-        "fullSentenceEn": "You never go back on a promise, so I'll take your word for it.",
-        "fullSentenceVi": "Bạn chưa bao giờ thất hứa cả, nên mình tin lời bạn hoàn toàn luôn."
+        "fullSentenceEn": "You never go back on a promise to help out, so I'll take your word for it.",
+        "fullSentenceVi": "Bạn chưa bao giờ thất hứa khi đã nhận lời giúp cả, nên mình tin lời bạn hoàn toàn luôn."
       }
     },
     {
@@ -1270,9 +1270,9 @@
         "logicType": "cause-result",
         "targetId": "go-with-option",
         "clause1En": "made up my mind",
-        "clause2En": "go with the white sneakers",
-        "fullSentenceEn": "I finally made up my mind and decided to go with the white sneakers.",
-        "fullSentenceVi": "Cuối cùng mình cũng chốt được rồi — mình quyết định lấy đôi giày trắng."
+        "clause2En": "go with the seaside hotel",
+        "fullSentenceEn": "Actually, I just made up my mind—I'm going to go with the seaside hotel.",
+        "fullSentenceVi": "Thật ra mình vừa chốt xong rồi — mình sẽ chọn khách sạn sát biển."
       }
     },
     {
@@ -1291,8 +1291,8 @@
         "targetId": "have-no-choice",
         "clause1En": "make a decision",
         "clause2En": "have no choice",
-        "fullSentenceEn": "We need to make a decision tonight, or we'll have no choice but to stay home.",
-        "fullSentenceVi": "Tối nay tụi mình cần chốt quyết định đi, không thì đành ở nhà mất."
+        "fullSentenceEn": "We need to make a decision on the beach trip tonight, or we'll have no choice but to stay home.",
+        "fullSentenceVi": "Tối nay tụi mình cần chốt chuyến đi biển đi, không thì đành ở nhà mất."
       }
     },
     {
@@ -1311,8 +1311,8 @@
         "targetId": "go-wrong",
         "clause1En": "make sure",
         "clause2En": "goes wrong",
-        "fullSentenceEn": "Let's double-check our bags to make sure nothing goes wrong at the airport.",
-        "fullSentenceVi": "Mình kiểm tra lại hành lý cho chắc để ra sân bay không có trục trặc gì nhé."
+        "fullSentenceEn": "Hang on a sec, let's check the kitchen to make sure nothing goes wrong while we're away.",
+        "fullSentenceVi": "Chờ chút nhé, mình kiểm tra lại bếp cho chắc để lúc đi vắng không có trục trặc gì."
       }
     },
     {
@@ -1331,8 +1331,8 @@
         "targetId": "go-out",
         "clause1En": "made a reservation",
         "clause2En": "go out for dinner",
-        "fullSentenceEn": "I made a reservation for seven, so let's go out for dinner tonight.",
-        "fullSentenceVi": "Mình đặt bàn lúc bảy giờ rồi, tối nay tụi mình ra ngoài ăn tối nhé."
+        "fullSentenceEn": "Sounds good! I already made a reservation for seven, so let's go out for dinner instead of cooking tonight.",
+        "fullSentenceVi": "Nghe ổn đấy! Mình đặt bàn lúc bảy giờ rồi, tối nay tụi mình ra ngoài ăn tối thay vì nấu nhé."
       }
     },
     {
@@ -1351,8 +1351,8 @@
         "targetId": "get-stuck-in-traffic",
         "clause1En": "made it on time",
         "clause2En": "got stuck in traffic",
-        "fullSentenceEn": "Even though we got stuck in traffic, we still made it on time for the movie.",
-        "fullSentenceVi": "Dù bị kẹt xe nhưng tụi mình vẫn kịp giờ xem phim."
+        "fullSentenceEn": "Even though we got stuck in traffic, it turns out we still made it on time for lunch.",
+        "fullSentenceVi": "Dù bị kẹt xe nhưng hóa ra tụi mình vẫn kịp giờ ăn trưa."
       }
     },
     {
@@ -1369,10 +1369,10 @@
       "example": {
         "logicType": "contrast-shift",
         "targetId": "have-time",
-        "clause1En": "make time for a quick workout",
+        "clause1En": "make time to cook",
         "clause2En": "have time to relax",
-        "fullSentenceEn": "Even when I don't have time to relax, I still make time for a quick workout.",
-        "fullSentenceVi": "Ngay cả khi không rảnh để thư giãn, mình vẫn cố thu xếp tập thể dục một chút."
+        "fullSentenceEn": "Even when I don't have time to relax, I still make time to cook a real dinner.",
+        "fullSentenceVi": "Ngay cả khi không rảnh để thư giãn, mình vẫn cố thu xếp nấu một bữa tối đàng hoàng."
       }
     },
     {
@@ -1391,8 +1391,8 @@
         "targetId": "get-it",
         "clause1En": "makes sense",
         "clause2En": "totally get it",
-        "fullSentenceEn": "Once you put it like that, it makes sense—I totally get it now.",
-        "fullSentenceVi": "Bạn nói thế thì nghe hợp lý hẳn ra — giờ mình hiểu hoàn toàn rồi."
+        "fullSentenceEn": "Once you explain the shorter route, it makes sense—I totally get it now.",
+        "fullSentenceVi": "Bạn giải thích cung đường ngắn hơn thì nghe hợp lý hẳn ra — giờ mình hiểu hoàn toàn rồi."
       }
     },
     {
@@ -1431,8 +1431,8 @@
         "targetId": "dont-get-me-wrong",
         "clause1En": "make it clear",
         "clause2En": "Don't get me wrong",
-        "fullSentenceEn": "Don't get me wrong—I'd love to help, I just want to make it clear I'm busy on Friday.",
-        "fullSentenceVi": "Đừng hiểu nhầm nhé — mình rất sẵn lòng giúp, chỉ muốn nói rõ là thứ Sáu mình bận thôi."
+        "fullSentenceEn": "Don't get me wrong—I'd love to join the trip, I just want to make it clear I have to leave early Friday.",
+        "fullSentenceVi": "Đừng hiểu nhầm nhé — mình rất muốn đi cùng, chỉ muốn nói rõ là thứ Sáu mình phải về sớm thôi."
       }
     },
     {
@@ -1451,8 +1451,8 @@
         "targetId": "take-responsibility",
         "clause1En": "make an excuse",
         "clause2En": "take responsibility for it",
-        "fullSentenceEn": "I'm not going to make an excuse—I messed up, so I'll take responsibility for it.",
-        "fullSentenceVi": "Mình sẽ không viện cớ đâu — mình làm hỏng chuyện nên mình sẽ nhận trách nhiệm."
+        "fullSentenceEn": "I'm not going to make an excuse for forgetting your birthday—I'll take responsibility for it.",
+        "fullSentenceVi": "Mình sẽ không viện cớ cho việc quên sinh nhật bạn đâu — mình xin nhận lỗi hoàn toàn."
       }
     },
     {
@@ -1471,8 +1471,8 @@
         "targetId": "come-up-with",
         "clause1En": "make something up",
         "clause2En": "come up with a story",
-        "fullSentenceEn": "Don't make something up—just tell me the truth instead of trying to come up with a story.",
-        "fullSentenceVi": "Đừng bịa chuyện nữa — cứ nói thật đi chứ đừng cố nghĩ ra câu chuyện nào khác."
+        "fullSentenceEn": "Don't make something up about why you missed the party—just be honest instead of trying to come up with a story.",
+        "fullSentenceVi": "Đừng bịa chuyện vì sao bạn lỡ bữa tiệc nữa — cứ nói thật đi chứ đừng cố nghĩ ra lý do khác."
       }
     },
     {
@@ -1491,7 +1491,7 @@
         "targetId": "take-into-consideration",
         "clause1En": "made a really good suggestion",
         "clause2En": "take that into consideration",
-        "fullSentenceEn": "You made a really good suggestion about the trip, and I'll definitely take that into consideration.",
+        "fullSentenceEn": "You made a really good suggestion about the road trip, and I'll definitely take that into consideration.",
         "fullSentenceVi": "Bạn góp ý rất hay về chuyến đi đấy, mình chắc chắn sẽ cân nhắc kỹ."
       }
     },
@@ -1510,9 +1510,9 @@
         "logicType": "contrast-shift",
         "targetId": "dont-take-it-personally",
         "clause1En": "make a big deal out of it",
-        "clause2En": "Don't take it personally",
-        "fullSentenceEn": "Don't take it personally—he's just stressed today, so try not to make a big deal out of it.",
-        "fullSentenceVi": "Đừng để bụng chuyện đó — hôm nay anh ấy hơi căng thẳng thôi nên đừng làm quá lên nhé."
+        "clause2En": "don't take it personally",
+        "fullSentenceEn": "Anyway, don't take it personally—I forgot the date too, so let's not make a big deal out of it.",
+        "fullSentenceVi": "Thôi kệ đi, đừng để bụng nhé — mình cũng hay quên ngày mà, đừng làm quá chuyện đó lên."
       }
     },
     {
@@ -1531,8 +1531,8 @@
         "targetId": "get-better-at",
         "clause1En": "making real progress",
         "clause2En": "getting better at speaking",
-        "fullSentenceEn": "You're making real progress every week and getting better at speaking naturally.",
-        "fullSentenceVi": "Mỗi tuần bạn đều tiến bộ rõ rệt và nói tự nhiên hơn hẳn rồi đấy."
+        "fullSentenceEn": "It's worth practicing daily—you're making real progress and getting better at speaking naturally.",
+        "fullSentenceVi": "Đáng để luyện mỗi ngày lắm — bạn đang tiến bộ rõ rệt và nói tự nhiên hơn hẳn rồi đấy."
       }
     },
     {
@@ -1551,8 +1551,8 @@
         "targetId": "come-true",
         "clause1En": "made a huge effort",
         "clause2En": "came true",
-        "fullSentenceEn": "She made a huge effort for two years, and her dream of opening a cafe finally came true.",
-        "fullSentenceVi": "Cô ấy đã nỗ lực suốt hai năm liền, và giấc mơ mở quán cà phê cuối cùng cũng thành hiện thực."
+        "fullSentenceEn": "At the end of the day, we made a huge effort to save up, and our dream of moving into our own place came true.",
+        "fullSentenceVi": "Suy cho cùng, tụi mình đã cố gắng tiết kiệm rất nhiều và giấc mơ có căn nhà riêng đã thành hiện thực."
       }
     },
     {
@@ -1570,9 +1570,9 @@
         "logicType": "problem-solution",
         "targetId": "go-over",
         "clause1En": "made a small mistake",
-        "clause2En": "go over our travel plan",
-        "fullSentenceEn": "I think I made a small mistake with the dates, so let's go over our travel plan again.",
-        "fullSentenceVi": "Hình như mình ghi nhầm ngày rồi, mình xem lại lịch đi chơi một lượt nữa nhé."
+        "clause2En": "go over the plan",
+        "fullSentenceEn": "I think I made a small mistake with your birthday date, so let's go over the plan again.",
+        "fullSentenceVi": "Hình như mình nhớ nhầm ngày sinh nhật bạn rồi, mình xem lại kế hoạch một lượt nhé."
       }
     },
     {
@@ -1591,8 +1591,8 @@
         "targetId": "come-down-to",
         "clause1En": "makes a huge difference",
         "clause2En": "comes down to",
-        "fullSentenceEn": "Getting enough sleep makes a huge difference—for me, it just comes down to putting my phone away early.",
-        "fullSentenceVi": "Ngủ đủ giấc tạo khác biệt lớn lắm — với mình thì suy cho cùng chỉ là cất điện thoại sớm thôi."
+        "fullSentenceEn": "If you ask me, good sleep makes a huge difference—it just comes down to putting your phone away early.",
+        "fullSentenceVi": "Theo mình thì ngủ đủ giấc tạo khác biệt lớn lắm — suy cho cùng chỉ là cất điện thoại sớm thôi."
       }
     },
     {
@@ -1609,10 +1609,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "go-home-away",
-        "clause1En": "make the most of this nice weather",
-        "clause2En": "go away for the weekend",
-        "fullSentenceEn": "Let's go away for the weekend and make the most of this nice weather.",
-        "fullSentenceVi": "Cuối tuần này mình đi chơi xa và tận hưởng trọn vẹn thời tiết đẹp này nhé."
+        "clause1En": "making the most of this nice weather",
+        "clause2En": "going away for the weekend",
+        "fullSentenceEn": "How do you feel about going away for the weekend and making the most of this nice weather?",
+        "fullSentenceVi": "Bạn thấy sao nếu cuối tuần này mình đi chơi xa để tận hưởng trọn vẹn thời tiết đẹp này?"
       }
     },
     {
@@ -1631,8 +1631,8 @@
         "targetId": "get-into",
         "clause1En": "makes a living",
         "clause2En": "got into photography",
-        "fullSentenceEn": "He first got into photography for fun, and now he actually makes a living doing it.",
-        "fullSentenceVi": "Ban đầu anh ấy thích chụp ảnh cho vui thôi, vậy mà giờ lại kiếm sống được từ nghề đó luôn."
+        "fullSentenceEn": "Believe it or not, he first got into photography for fun, and now he actually makes a living doing it.",
+        "fullSentenceVi": "Tin hay không thì tùy, ban đầu anh ấy chụp ảnh cho vui thôi mà giờ kiếm sống bằng nghề đó luôn."
       }
     },
     {
@@ -1651,8 +1651,8 @@
         "targetId": "have-a-good-time",
         "clause1En": "makes everyone laugh",
         "clause2En": "have a great time",
-        "fullSentenceEn": "Nam always makes everyone laugh, so we always have a great time when he's around.",
-        "fullSentenceVi": "Nam lúc nào cũng làm mọi người cười nghiêng ngả nên có cậu ấy đi cùng là vui lắm."
+        "fullSentenceEn": "Nam always makes everyone laugh—I can't help smiling, and we always have a great time with him.",
+        "fullSentenceVi": "Nam lúc nào cũng làm mọi người bật cười — mình không nhịn được cười và lúc nào đi cùng cậu ấy cũng vui."
       }
     },
     {
@@ -1709,10 +1709,10 @@
       "example": {
         "logicType": "problem-solution",
         "targetId": "get-sth-done",
-        "clause1En": "make up for lost time",
-        "clause2En": "get my packing done",
-        "fullSentenceEn": "I slept in late, so I'm moving fast to make up for lost time and get my packing done.",
-        "fullSentenceVi": "Mình lỡ ngủ nướng nên giờ phải làm nhanh tay để bù giờ và soạn xong hành lý."
+        "clause1En": "make up for forgetting the cake",
+        "clause2En": "get everything done",
+        "fullSentenceEn": "I'm moving fast to make up for forgetting the cake and get everything done before dinner.",
+        "fullSentenceVi": "Mình đang chạy nhanh để bù cho vụ quên đặt bánh và lo xong mọi thứ trước bữa tối."
       }
     },
     {
@@ -1771,8 +1771,8 @@
         "targetId": "take-out-trash",
         "clause1En": "made a mess in the kitchen",
         "clause2En": "take out the trash",
-        "fullSentenceEn": "Baking cookies made a mess in the kitchen, so I'll wipe the counter while you take out the trash.",
-        "fullSentenceVi": "Nướng bánh xong làm bếp bừa bộn hết cả, nên mình lau bàn còn bạn mang rác đi đổ nhé."
+        "fullSentenceEn": "Baking cookies made a mess in the kitchen—could you help me out and take out the trash?",
+        "fullSentenceVi": "Nướng bánh làm bếp bừa bộn hết rồi — bạn phụ mình mang rác đi đổ được không?"
       }
     },
     {
@@ -1811,8 +1811,8 @@
         "targetId": "come-true",
         "clause1En": "make a toast to",
         "clause2En": "coming true",
-        "fullSentenceEn": "Raise your glasses—let's make a toast to your dream trip finally coming true!",
-        "fullSentenceVi": "Nâng ly lên nào — cùng chúc mừng chuyến đi trong mơ của bạn cuối cùng cũng thành hiện thực!"
+        "fullSentenceEn": "Raise your glasses—let's make a toast to our dream trip with friends finally coming true!",
+        "fullSentenceVi": "Nâng ly lên nào — cùng chúc mừng chuyến đi trong mơ của cả nhóm cuối cùng cũng thành hiện thực!"
       }
     },
     {
@@ -1831,8 +1831,8 @@
         "targetId": "take-a-guess",
         "clause1En": "have no idea",
         "clause2En": "if I had to take a guess",
-        "fullSentenceEn": "Honestly I have no idea where my keys are, but if I had to take a guess, they're in the car.",
-        "fullSentenceVi": "Thật lòng mình chẳng biết chìa khóa để đâu, nhưng nếu phải đoán thì chắc ở trên xe."
+        "fullSentenceEn": "To be honest, I have no idea where to stay for the beach trip, but if I had to take a guess, near the water is best.",
+        "fullSentenceVi": "Thật lòng mình chưa biết ở đâu cho chuyến đi biển, nhưng nếu phải đoán thì gần biển vẫn thích nhất."
       }
     },
     {
@@ -1851,8 +1851,8 @@
         "targetId": "go-well",
         "clause1En": "have a feeling",
         "clause2En": "go really well",
-        "fullSentenceEn": "We planned everything so carefully—I have a feeling this weekend will go really well.",
-        "fullSentenceVi": "Tụi mình chuẩn bị kỹ lắm rồi — mình có linh cảm cuối tuần này sẽ cực kỳ suôn sẻ."
+        "fullSentenceEn": "Actually, we planned everything so well—I have a feeling this beach trip will go really well.",
+        "fullSentenceVi": "Thật ra tụi mình chuẩn bị kỹ lắm rồi — mình có linh cảm chuyến đi biển này sẽ cực kỳ suôn sẻ."
       }
     },
     {
@@ -1871,8 +1871,8 @@
         "targetId": "take-into-account",
         "clause1En": "have a point",
         "clause2En": "take that into account",
-        "fullSentenceEn": "You have a point about the weather—we should definitely take that into account before packing.",
-        "fullSentenceVi": "Bạn nói có lý về thời tiết đấy — tụi mình chắc chắn nên tính đến chuyện đó trước khi xếp đồ."
+        "fullSentenceEn": "You have a point about the weather on the drive—we should definitely take that into account.",
+        "fullSentenceVi": "Bạn nói có lý về thời tiết dọc đường đấy — tụi mình chắc chắn nên tính đến chuyện đó."
       }
     },
     {
@@ -1891,8 +1891,8 @@
         "targetId": "make-a-decision",
         "clause1En": "having second thoughts about",
         "clause2En": "made a decision",
-        "fullSentenceEn": "I already made a decision to move, but now I'm having second thoughts about leaving my friends.",
-        "fullSentenceVi": "Mình đã quyết định chuyển đi rồi, nhưng giờ lại hơi lấn cấn chuyện xa bạn bè."
+        "fullSentenceEn": "To be honest, we already made a decision on the road trip, but now I'm having second thoughts about driving so far.",
+        "fullSentenceVi": "Nói thật là tụi mình đã chốt chuyến đi rồi, nhưng giờ mình lại hơi lấn cấn chuyện lái xe xa quá."
       }
     },
     {
@@ -1911,8 +1911,8 @@
         "targetId": "make-a-suggestion",
         "clause1En": "have anything in mind",
         "clause2En": "make a suggestion",
-        "fullSentenceEn": "If you don't have anything in mind for lunch, can I make a suggestion?",
-        "fullSentenceVi": "Nếu bạn chưa nghĩ ra trưa nay ăn gì thì để mình gợi ý nhé?"
+        "fullSentenceEn": "By the way, if you don't have anything in mind for the weekend, can I make a suggestion?",
+        "fullSentenceVi": "À mà nếu bạn chưa nghĩ ra cuối tuần đi đâu thì để mình gợi ý nhé?"
       }
     },
     {
@@ -1931,8 +1931,8 @@
         "targetId": "make-up-ones-mind",
         "clause1En": "have mixed feelings about",
         "clause2En": "make up my mind",
-        "fullSentenceEn": "I have mixed feelings about moving to a bigger apartment, so I still can't make up my mind.",
-        "fullSentenceVi": "Mình hơi nửa muốn nửa không vụ chuyển sang căn hộ lớn hơn nên vẫn chưa chốt được."
+        "fullSentenceEn": "To be honest, I have mixed feelings about driving all the way to the beach, so I still can't make up my mind.",
+        "fullSentenceVi": "Nói thật là mình hơi nửa muốn nửa không vụ tự lái xe ra biển nên vẫn chưa chốt được."
       }
     },
     {
@@ -1969,10 +1969,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "get-together",
-        "clause1En": "have coffee",
-        "clause2En": "get together",
-        "fullSentenceEn": "It's been so long—let's get together and have coffee this Sunday.",
-        "fullSentenceVi": "Lâu lắm rồi chưa gặp — Chủ nhật này tụi mình gặp nhau uống cà phê nhé."
+        "clause1En": "having coffee",
+        "clause2En": "getting together",
+        "fullSentenceEn": "How do you feel about getting together at my place and having coffee this Sunday?",
+        "fullSentenceVi": "Chủ nhật này bạn thấy sao nếu tụi mình gặp nhau uống cà phê ở nhà mình?"
       }
     },
     {
@@ -1991,8 +1991,8 @@
         "targetId": "make-it-clear",
         "clause1En": "have a quick chat",
         "clause2En": "make it clear",
-        "fullSentenceEn": "Let's have a quick chat tonight to make it clear who's bringing what to the picnic.",
-        "fullSentenceVi": "Tối nay tụi mình nói chuyện nhanh một chút để chốt rõ ai mang món gì đi dã ngoại nhé."
+        "fullSentenceEn": "Let's have a quick chat tonight to make it clear who's bringing what for our weekend trip.",
+        "fullSentenceVi": "Tối nay tụi mình nói chuyện nhanh một chút để chốt rõ ai mang gì cho chuyến đi cuối tuần nhé."
       }
     },
     {
@@ -2011,8 +2011,8 @@
         "targetId": "get-back-to",
         "clause1En": "have a look at it",
         "clause2En": "get back to you",
-        "fullSentenceEn": "Send me the menu so I can have a look at it and get back to you in a minute.",
-        "fullSentenceVi": "Gửi mình xem thực đơn nhé, mình ngó qua một cái rồi nhắn lại cho bạn liền."
+        "fullSentenceEn": "Sounds good—send me the hotel link so I can have a look at it and get back to you in a minute.",
+        "fullSentenceVi": "Nghe ổn đấy — gửi mình link khách sạn nhé, mình ngó qua một cái rồi nhắn lại liền."
       }
     },
     {
@@ -2051,8 +2051,8 @@
         "targetId": "get-along-with",
         "clause1En": "have so much in common",
         "clause2En": "get along so well",
-        "fullSentenceEn": "It's no surprise they get along so well—they have so much in common.",
-        "fullSentenceVi": "Chẳng lạ gì khi họ hợp nhau đến thế — cả hai có quá nhiều điểm chung."
+        "fullSentenceEn": "No wonder they get along so well—they have so much in common!",
+        "fullSentenceVi": "Thảo nào họ hợp nhau đến thế — cả hai có quá nhiều điểm chung!"
       }
     },
     {
@@ -2070,9 +2070,9 @@
         "logicType": "cause-effect",
         "targetId": "take-on",
         "clause1En": "have a lot on my plate",
-        "clause2En": "take on anything else",
-        "fullSentenceEn": "I already have a lot on my plate this week, so I can't take on anything else right now.",
-        "fullSentenceVi": "Tuần này mình ngập đầu việc rồi nên giờ không thể ôm thêm gì nữa đâu."
+        "clause2En": "take on any extra plans",
+        "fullSentenceEn": "The thing is, I have a lot on my plate this week, so I can't take on any extra plans.",
+        "fullSentenceVi": "Vấn đề là tuần này mình ngập đầu việc rồi nên không thể nhận thêm kèo nào nữa đâu."
       }
     },
     {
@@ -2090,9 +2090,9 @@
         "logicType": "problem-solution",
         "targetId": "get-used-to",
         "clause1En": "had a hard time sleeping",
-        "clause2En": "got used to the street noise",
-        "fullSentenceEn": "I had a hard time sleeping at first, but I finally got used to the street noise.",
-        "fullSentenceVi": "Lúc đầu mình khó ngủ lắm, nhưng rồi cuối cùng cũng quen với tiếng xe ngoài phố."
+        "clause2En": "getting used to",
+        "fullSentenceEn": "To be honest, I had a hard time sleeping all week, but I'm finally getting used to the busy schedule.",
+        "fullSentenceVi": "Nói thật cả tuần nay mình khó ngủ lắm, nhưng cuối cùng cũng đang dần quen với lịch trình bận rộn."
       }
     },
     {
@@ -2130,9 +2130,9 @@
         "logicType": "condition-outcome",
         "targetId": "go-over",
         "clause1En": "have a chance",
-        "clause2En": "go over our shopping list",
-        "fullSentenceEn": "When you have a chance, let's go over our shopping list before we head out.",
-        "fullSentenceVi": "Lúc nào bạn rảnh tay thì tụi mình xem lại danh sách mua đồ trước khi ra ngoài nhé."
+        "clause2En": "go over the class schedule",
+        "fullSentenceEn": "When you have a chance, let's go over the class schedule for this weekend.",
+        "fullSentenceVi": "Lúc nào bạn rảnh tay thì tụi mình xem lại lịch học cuối tuần này nhé."
       }
     },
     {
@@ -2171,8 +2171,8 @@
         "targetId": "make-time",
         "clause1En": "have time to cook",
         "clause2En": "make time for it",
-        "fullSentenceEn": "I barely have time to cook on weekdays, so I always make time for it on Sundays.",
-        "fullSentenceVi": "Ngày thường mình hầu như chẳng rảnh để nấu ăn, nên Chủ nhật nào mình cũng cố thu xếp vào bếp."
+        "fullSentenceEn": "To be honest, I barely have time to cook on weekdays, so I always make time for it on Sundays.",
+        "fullSentenceVi": "Thật lòng mà nói, ngày thường mình hầu như chẳng rảnh nấu ăn, nên Chủ nhật nào mình cũng cố thu xếp vào bếp."
       }
     },
     {
@@ -2209,10 +2209,10 @@
       "example": {
         "logicType": "contrast-shift",
         "targetId": "take-responsibility",
-        "clause1En": "had nothing to do with the mess",
+        "clause1En": "had nothing to do with the party mess",
         "clause2En": "took responsibility for",
-        "fullSentenceEn": "Even though he had nothing to do with the mess, he still took responsibility for cleaning it up.",
-        "fullSentenceVi": "Dù anh ấy chẳng liên quan gì đến đống bừa bộn đó, anh ấy vẫn nhận trách nhiệm dọn sạch."
+        "fullSentenceEn": "Even though he had nothing to do with the party mess, he still took responsibility for cleaning it up.",
+        "fullSentenceVi": "Dù anh ấy chẳng liên quan gì đến đống bừa bộn sau tiệc, anh ấy vẫn nhận trách nhiệm dọn sạch."
       }
     },
     {
@@ -2231,8 +2231,8 @@
         "targetId": "go-wrong",
         "clause1En": "has something to do with",
         "clause2En": "went wrong",
-        "fullSentenceEn": "Something went wrong with my phone battery—it probably has something to do with the new update.",
-        "fullSentenceVi": "Pin điện thoại mình bị làm sao ấy — chắc có liên quan tới bản cập nhật mới rồi."
+        "fullSentenceEn": "No wonder something went wrong with the party speaker—it probably has something to do with the loose cable.",
+        "fullSentenceVi": "Thảo nào cái loa tiệc bị trục trặc — chắc có liên quan tới dây cắm bị lỏng rồi."
       }
     },
     {
@@ -2249,10 +2249,10 @@
       "example": {
         "logicType": "problem-solution",
         "targetId": "take-sth-back",
-        "clause1En": "have the screen fixed",
-        "clause2En": "take my phone back",
-        "fullSentenceEn": "I need to take my phone back to the shop tomorrow to have the screen fixed.",
-        "fullSentenceVi": "Ngày mai mình phải mang điện thoại lại tiệm để sửa màn hình."
+        "clause1En": "have the switch fixed",
+        "clause2En": "take this lamp back",
+        "fullSentenceEn": "Before we move into the new apartment, I need to take this lamp back to have the switch fixed.",
+        "fullSentenceVi": "Trước khi dọn sang căn hộ mới, mình phải mang cái đèn này lại tiệm nhờ thợ sửa công tắc."
       }
     },
     {
@@ -2269,10 +2269,10 @@
       "example": {
         "logicType": "condition-outcome",
         "targetId": "get-the-hang-of",
-        "clause1En": "have a go at pottery",
+        "clause1En": "having a go at pottery class",
         "clause2En": "get the hang of it",
-        "fullSentenceEn": "Why don't you have a go at pottery this weekend? You'll get the hang of it fast.",
-        "fullSentenceVi": "Cuối tuần này thử làm gốm một phen đi? Bạn sẽ quen tay nhanh thôi."
+        "fullSentenceEn": "How do you feel about having a go at pottery class this weekend? You'll get the hang of it fast.",
+        "fullSentenceVi": "Cuối tuần này bạn thấy sao nếu đi thử lớp làm gốm? Bạn sẽ quen tay nhanh thôi."
       }
     },
     {
@@ -2289,10 +2289,10 @@
       "example": {
         "logicType": "cause-effect",
         "targetId": "take-action",
-        "clause1En": "had enough of this leaky sink",
+        "clause1En": "had enough of this crazy day",
         "clause2En": "take action",
-        "fullSentenceEn": "I've had enough of this leaky sink—it's time to take action and call a plumber.",
-        "fullSentenceVi": "Mình chịu hết nổi cái bồn rửa bị rỉ nước này rồi — phải xử lý ngay và gọi thợ sửa ống nước thôi."
+        "fullSentenceEn": "I've finally had enough of this crazy day—it's time to take action and fix my morning routine.",
+        "fullSentenceVi": "Mình chịu hết nổi cái ngày hỗn loạn này rồi — phải hành động sửa lại nếp sinh hoạt buổi sáng thôi."
       }
     },
     {
@@ -2311,8 +2311,8 @@
         "targetId": "come-through",
         "clause1En": "have your back",
         "clause2En": "come through for you",
-        "fullSentenceEn": "Don't worry, I always have your back—I'll come through for you whenever you need me.",
-        "fullSentenceVi": "Yên tâm đi, mình luôn đứng sau ủng hộ bạn — lúc nào bạn cần mình cũng sẽ có mặt."
+        "fullSentenceEn": "No worries, I always have your back—I'll come through for you before the party starts.",
+        "fullSentenceVi": "Không phải lo đâu, mình luôn đứng sau ủng hộ bạn — trước giờ tiệc bắt đầu mình nhất định lo xong."
       }
     },
     {
@@ -2329,10 +2329,10 @@
       "example": {
         "logicType": "contrast-shift",
         "targetId": "make-the-bed-dinner",
-        "clause1En": "go out for pizza",
+        "clause1En": "going out for pizza",
         "clause2En": "making dinner",
-        "fullSentenceEn": "I don't feel like making dinner tonight, so let's go out for pizza instead.",
-        "fullSentenceVi": "Tối nay mình lười nấu ăn quá, hay tụi mình ra ngoài ăn pizza đi."
+        "fullSentenceEn": "How do you feel about going out for pizza on Friday instead of making dinner at home?",
+        "fullSentenceVi": "Thứ Sáu này bạn thấy sao nếu tụi mình ra ngoài ăn pizza thay vì tự nấu ở nhà?"
       }
     },
     {
@@ -2351,8 +2351,8 @@
         "targetId": "make-time",
         "clause1En": "go swimming",
         "clause2En": "make time",
-        "fullSentenceEn": "Even on busy weeks, I still make time to go swimming twice a week.",
-        "fullSentenceVi": "Kể cả những tuần bận rộn, mình vẫn cố thu xếp đi bơi hai buổi mỗi tuần."
+        "fullSentenceEn": "Even on busy weeks, I still make time to go swimming near home twice a week.",
+        "fullSentenceVi": "Kể cả những tuần bận rộn, mình vẫn cố thu xếp đi bơi gần nhà hai buổi mỗi tuần."
       }
     },
     {
@@ -2371,8 +2371,8 @@
         "targetId": "take-a-day-off",
         "clause1En": "go away for the weekend",
         "clause2En": "took Friday off",
-        "fullSentenceEn": "I took Friday off so we can go away for the weekend.",
-        "fullSentenceVi": "Mình xin nghỉ thứ Sáu rồi để tụi mình đi chơi xa cuối tuần."
+        "fullSentenceEn": "I took Friday off so we can clean up the house and then go away for the weekend.",
+        "fullSentenceVi": "Mình xin nghỉ thứ Sáu rồi để tụi mình dọn nhà xong rồi đi chơi xa cuối tuần."
       }
     },
     {
@@ -2389,10 +2389,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "take-a-break",
-        "clause1En": "go back to work",
+        "clause1En": "go back to the store",
         "clause2En": "take a quick break",
-        "fullSentenceEn": "Let's take a quick break for coffee before we go back to work.",
-        "fullSentenceVi": "Mình nghỉ giải lao uống ly cà phê đã rồi quay lại làm tiếp nhé."
+        "fullSentenceEn": "Do you mind if we take a quick break for coffee before we go back to the store?",
+        "fullSentenceVi": "Bạn có phiền không nếu tụi mình nghỉ uống ly cà phê chút đã rồi quay lại cửa hàng?"
       }
     },
     {
@@ -2409,10 +2409,10 @@
       "example": {
         "logicType": "condition-outcome",
         "targetId": "get-started",
-        "clause1En": "go ahead and order",
+        "clause1En": "go ahead and grab our seats",
         "clause2En": "get started",
-        "fullSentenceEn": "If I'm five minutes late, just go ahead and order so everyone can get started.",
-        "fullSentenceVi": "Nếu mình tới trễ năm phút thì mọi người cứ gọi món trước để bắt đầu luôn nhé."
+        "fullSentenceEn": "No worries if I'm late to the station—just go ahead and grab our seats so we can get started.",
+        "fullSentenceVi": "Không sao đâu nếu mình tới ga trễ — bạn cứ vào giữ chỗ trước để tụi mình kịp xuất phát nhé."
       }
     },
     {
@@ -2431,8 +2431,8 @@
         "targetId": "take-a-chance",
         "clause1En": "go for it",
         "clause2En": "take a chance",
-        "fullSentenceEn": "If you really want to try it, just take a chance and go for it!",
-        "fullSentenceVi": "Nếu bạn thật sự muốn thử thì cứ liều một phen và làm tới luôn đi!"
+        "fullSentenceEn": "If you ask me, that pottery class sounds awesome—just take a chance and go for it!",
+        "fullSentenceVi": "Theo mình lớp gốm đó nghe hay lắm đấy — cứ liều thử một phen và đăng ký luôn đi!"
       }
     },
     {
@@ -2449,10 +2449,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "have-a-feeling",
-        "clause1En": "How did your driving test go",
+        "clause1En": "how did your weekend trip go",
         "clause2En": "have a feeling",
-        "fullSentenceEn": "How did your driving test go today? I have a feeling you passed!",
-        "fullSentenceVi": "Hôm nay thi lái xe sao rồi bạn? Mình có linh cảm bạn đậu rồi đấy!"
+        "fullSentenceEn": "Hey, how did your weekend trip go? I have a feeling you had a blast!",
+        "fullSentenceVi": "Này, chuyến đi chơi cuối tuần của bạn thế nào? Mình có linh cảm là vui hết nấc luôn!"
       }
     },
     {
@@ -2489,10 +2489,10 @@
       "example": {
         "logicType": "cause-effect",
         "targetId": "get-annoyed",
-        "clause1En": "went on talking",
+        "clause1En": "went on complaining",
         "clause2En": "got annoyed",
-        "fullSentenceEn": "He just went on talking for an hour until everyone got annoyed.",
-        "fullSentenceVi": "Anh ấy cứ nói thao thao bất tuyệt cả tiếng đồng hồ làm ai cũng thấy khó chịu."
+        "fullSentenceEn": "Then the guy behind me went on complaining for ten minutes until everyone in line got annoyed.",
+        "fullSentenceVi": "Rồi anh đứng sau cứ phàn nàn suốt mười phút làm cả hàng ai cũng thấy khó chịu."
       }
     },
     {
@@ -2511,8 +2511,8 @@
         "targetId": "have-sbs-back",
         "clause1En": "going through a rough patch",
         "clause2En": "have her back",
-        "fullSentenceEn": "My friend is going through a rough patch lately, so I want her to know I have her back.",
-        "fullSentenceVi": "Dạo này bạn mình đang trải qua giai đoạn khó khăn nên mình muốn cậu ấy biết mình luôn ở bên ủng hộ."
+        "fullSentenceEn": "My friend is going through a rough patch this week, so I want her to know I have her back.",
+        "fullSentenceVi": "Tuần này bạn mình đang trải qua giai đoạn khó khăn nên mình muốn cậu ấy biết mình luôn ủng hộ."
       }
     },
     {
@@ -2531,8 +2531,8 @@
         "targetId": "make-plans",
         "clause1En": "go with the flow",
         "clause2En": "make plans",
-        "fullSentenceEn": "On vacation I'd rather go with the flow than make plans for every single hour.",
-        "fullSentenceVi": "Đi du lịch mình thích tùy hứng thuận theo dòng hơn là lên lịch kín từng giờ một."
+        "fullSentenceEn": "If you ask me, on busy weekends it's nicer to go with the flow than make plans for every hour.",
+        "fullSentenceVi": "Theo mình thì cuối tuần bận rộn cứ tùy hứng thuận theo dòng vẫn thích hơn là lên lịch từng giờ một."
       }
     },
     {
@@ -2551,8 +2551,8 @@
         "targetId": "make-sb-feel",
         "clause1En": "went out of her way",
         "clause2En": "made us feel welcome",
-        "fullSentenceEn": "My neighbor went out of her way to help us move in and really made us feel welcome.",
-        "fullSentenceVi": "Cô hàng xóm rất nhiệt tình giúp tụi mình dọn vào nhà mới và khiến tụi mình thấy cực kỳ ấm áp."
+        "fullSentenceEn": "Our new neighbor went out of her way to help us move in and really made us feel welcome.",
+        "fullSentenceVi": "Cô hàng xóm mới rất nhiệt tình giúp tụi mình dọn vào nhà và khiến tụi mình thấy cực kỳ ấm áp."
       }
     },
     {
@@ -2569,10 +2569,10 @@
       "example": {
         "logicType": "problem-solution",
         "targetId": "make-a-mistake",
-        "clause1En": "go over the bill",
+        "clause1En": "go over the hotel booking",
         "clause2En": "make a mistake",
-        "fullSentenceEn": "Let's go over the bill together so we don't make a mistake splitting it.",
-        "fullSentenceVi": "Mình xem lại hóa đơn một lượt nhé kẻo chia tiền bị nhầm."
+        "fullSentenceEn": "Could you help me out with checking the dates? Let's go over the hotel booking so we don't make a mistake.",
+        "fullSentenceVi": "Bạn phụ mình kiểm tra lại ngày nhé? Mình soát kỹ đơn đặt khách sạn kẻo nhầm."
       }
     },
     {
@@ -2589,10 +2589,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "take-notes",
-        "clause1En": "go through these recipes",
+        "clause1En": "go through the hotel reviews",
         "clause2En": "take notes",
-        "fullSentenceEn": "I'll go through these recipes tonight and take notes on what groceries we need.",
-        "fullSentenceVi": "Tối nay mình xem qua mấy công thức này rồi ghi chú lại xem cần mua những đồ gì."
+        "fullSentenceEn": "I'll go through the hotel reviews tonight and take notes on the best ones.",
+        "fullSentenceVi": "Tối nay mình đọc lượt đánh giá khách sạn rồi ghi chú lại mấy chỗ ổn nhất."
       }
     },
     {
@@ -2609,10 +2609,10 @@
       "example": {
         "logicType": "contrast-shift",
         "targetId": "have-second-thoughts",
-        "clause1En": "go ahead with the move",
+        "clause1En": "go ahead with the beach trip",
         "clause2En": "having second thoughts",
-        "fullSentenceEn": "I was having second thoughts at first, but we decided to go ahead with the move.",
-        "fullSentenceVi": "Ban đầu mình còn phân vân, nhưng rồi tụi mình vẫn quyết định chuyển nhà."
+        "fullSentenceEn": "Actually, I was having second thoughts at first, but we decided to go ahead with the beach trip.",
+        "fullSentenceVi": "Thật ra ban đầu mình còn phân vân, nhưng rồi tụi mình vẫn quyết định triển khai chuyến đi biển."
       }
     },
     {
@@ -2629,10 +2629,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "make-up-ones-mind",
-        "clause1En": "go with the Italian place",
+        "clause1En": "go with the seaside hotel",
         "clause2En": "made up our minds",
-        "fullSentenceEn": "We finally made up our minds and decided to go with the Italian place for dinner.",
-        "fullSentenceVi": "Cuối cùng tụi mình cũng chốt được và chọn ăn tối ở quán Ý."
+        "fullSentenceEn": "You know what? We finally made up our minds and decided to go with the seaside hotel for the trip.",
+        "fullSentenceVi": "Biết gì không? Cuối cùng tụi mình cũng chốt được và chọn khách sạn sát biển cho chuyến đi rồi."
       }
     },
     {
@@ -2651,8 +2651,8 @@
         "targetId": "take-your-word-for-it",
         "clause1En": "go back on your word",
         "clause2En": "take your word for it",
-        "fullSentenceEn": "I'll take your word for it this time, just don't go back on your word again.",
-        "fullSentenceVi": "Lần này mình sẽ tin lời bạn, chỉ cần đừng nuốt lời thêm lần nữa là được."
+        "fullSentenceEn": "I'll take your word for it this time, just don't go back on your word and bail on us again.",
+        "fullSentenceVi": "Lần này mình sẽ tin lời bạn, chỉ cần đừng nuốt lời rồi hủy kèo phút chót nữa là được."
       }
     },
     {
@@ -2671,8 +2671,8 @@
         "targetId": "make-a-living",
         "clause1En": "gone up so much",
         "clause2En": "make a living",
-        "fullSentenceEn": "Rent has gone up so much this year that it's getting harder to make a living here.",
-        "fullSentenceVi": "Tiền thuê nhà năm nay tăng nhiều quá, giờ sống ở đây kiếm đủ trang trải cũng khó hơn."
+        "fullSentenceEn": "To be fair, rent has gone up so much this year that it's getting harder to make a living here.",
+        "fullSentenceVi": "Công bằng mà nói, tiền thuê nhà năm nay tăng nhiều quá nên sống ở đây cũng khó xoay xở hơn."
       }
     },
     {
@@ -2691,8 +2691,8 @@
         "targetId": "take-advantage-of",
         "clause1En": "went down",
         "clause2En": "take advantage of it",
-        "fullSentenceEn": "Prices went down for the weekend sale, so let's take advantage of it.",
-        "fullSentenceVi": "Cuối tuần đang giảm giá đấy, mình tranh thủ mua luôn đi."
+        "fullSentenceEn": "As far as I know, grocery prices went down for the weekend sale, so let's take advantage of it.",
+        "fullSentenceVi": "Theo mình biết thì cuối tuần đồ siêu thị đang giảm giá đấy, mình tranh thủ mua luôn đi."
       }
     },
     {
@@ -2709,10 +2709,10 @@
       "example": {
         "logicType": "condition-outcome",
         "targetId": "come-up-with",
-        "clause1En": "goes wrong",
+        "clause1En": "went wrong this morning",
         "clause2En": "come up with a backup plan",
-        "fullSentenceEn": "If anything goes wrong with our car on the trip, we'll just come up with a backup plan.",
-        "fullSentenceVi": "Nếu xe có trục trặc gì trên đường đi chơi thì tụi mình tính phương án dự phòng thôi."
+        "fullSentenceEn": "Everything went wrong this morning—my car wouldn't start, so I had to come up with a backup plan.",
+        "fullSentenceVi": "Sáng nay đủ thứ trục trặc luôn — xe mình không đề được nên phải nghĩ ngay phương án dự phòng."
       }
     },
     {
@@ -2729,10 +2729,10 @@
       "example": {
         "logicType": "cause-effect",
         "targetId": "have-a-big-impact",
-        "clause1En": "went viral overnight",
+        "clause1En": "went viral online",
         "clause2En": "had a big impact on",
-        "fullSentenceEn": "His cooking video went viral overnight and had a big impact on his little cafe.",
-        "fullSentenceVi": "Video nấu ăn của anh ấy nổi rần rần sau một đêm và giúp quán nhỏ đông khách hẳn lên."
+        "fullSentenceEn": "My funny post about the chaotic morning went viral online and had a big impact on my mood.",
+        "fullSentenceVi": "Bài viết hài hước của mình về buổi sáng hỗn loạn nổi rần rần trên mạng và làm tâm trạng mình vui hẳn lên."
       }
     },
     {
@@ -2751,8 +2751,8 @@
         "targetId": "get-rid-of",
         "clause1En": "gone bad",
         "clause2En": "get rid of it",
-        "fullSentenceEn": "The milk in the fridge has gone bad, so let's get rid of it before breakfast.",
-        "fullSentenceVi": "Hộp sữa trong tủ lạnh bị hỏng rồi, bỏ đi trước khi ăn sáng nhé."
+        "fullSentenceEn": "To top it off, the milk in the fridge had gone bad, so I had to get rid of it before breakfast.",
+        "fullSentenceVi": "Đã thế hộp sữa trong tủ lạnh còn bị hỏng nữa nên mình phải bỏ đi trước khi ăn sáng."
       }
     },
     {
@@ -2771,8 +2771,8 @@
         "targetId": "take-your-time",
         "clause1En": "mind went completely blank",
         "clause2En": "Take your time",
-        "fullSentenceEn": "My mind went completely blank for a second, and she just smiled and said, 'Take your time.'",
-        "fullSentenceVi": "Đầu óc mình bỗng trống rỗng mất một giây, mà bạn ấy chỉ mỉm cười bảo: 'Cứ từ từ thôi.'"
+        "fullSentenceEn": "While explaining my crazy morning, my mind went completely blank, and she smiled and said, 'Take your time.'",
+        "fullSentenceVi": "Đang kể lại buổi sáng hỗn loạn thì đầu óc mình trống rỗng, bạn ấy chỉ mỉm cười bảo: 'Cứ từ từ thôi.'"
       }
     },
     {
@@ -2789,10 +2789,10 @@
       "example": {
         "logicType": "cause-effect",
         "targetId": "get-ready",
-        "clause1En": "alarm went off at six",
+        "clause1En": "alarm went off late",
         "clause2En": "got dressed in a hurry",
-        "fullSentenceEn": "My alarm went off at six, and I jumped up and got dressed in a hurry.",
-        "fullSentenceVi": "Chuông báo thức reo lúc sáu giờ, thế là mình bật dậy thay đồ vội vàng."
+        "fullSentenceEn": "My alarm went off late at seven, so I jumped up and got dressed in a hurry.",
+        "fullSentenceVi": "Chuông báo thức reo muộn lúc bảy giờ, thế là mình bật dậy thay đồ vội vàng."
       }
     },
     {
@@ -2809,10 +2809,10 @@
       "example": {
         "logicType": "cause-effect",
         "targetId": "have-a-meal-drink",
-        "clause1En": "go without my morning caffeine",
+        "clause1En": "go without caffeine",
         "clause2En": "have coffee",
-        "fullSentenceEn": "I can't go without my morning caffeine, so I always have coffee before nine.",
-        "fullSentenceVi": "Buổi sáng thiếu cà phê là mình chịu không nổi, nên trước chín giờ lúc nào mình cũng uống một ly."
+        "fullSentenceEn": "To be honest, when I'm tired I can't go without caffeine, so I always have coffee before noon.",
+        "fullSentenceVi": "Nói thật lúc mệt mà thiếu cà phê là mình chịu không nổi, nên trước trưa lúc nào mình cũng uống một ly."
       }
     },
     {
@@ -2831,8 +2831,8 @@
         "targetId": "have-sb-over",
         "clause1En": "come over for dinner",
         "clause2En": "have you over",
-        "fullSentenceEn": "Feel free to come over for dinner tonight; we'd love to have you over.",
-        "fullSentenceVi": "Cứ thoải mái ghé sang ăn tối nay nhé; tụi mình rất vui được đón bạn sang chơi."
+        "fullSentenceEn": "Feel free to come over for dinner on Friday; we'd love to have you over.",
+        "fullSentenceVi": "Thứ Sáu cứ thoải mái ghé sang ăn tối nhé; tụi mình rất vui được đón bạn sang chơi."
       }
     },
     {
@@ -2851,8 +2851,8 @@
         "targetId": "make-yourself-at-home",
         "clause1En": "Come on in",
         "clause2En": "make yourself at home",
-        "fullSentenceEn": "Come on in and make yourself at home while I grab some water.",
-        "fullSentenceVi": "Vào đi bạn, cứ tự nhiên như ở nhà trong lúc mình đi lấy chút nước nhé."
+        "fullSentenceEn": "Come on in and make yourself at home while I finish setting the table for Friday dinner.",
+        "fullSentenceVi": "Vào đi bạn, cứ tự nhiên như ở nhà trong lúc mình dọn nốt bàn ăn tối thứ Sáu nhé."
       }
     },
     {
@@ -2871,8 +2871,8 @@
         "targetId": "go-out",
         "clause1En": "come along with us",
         "clause2En": "going out for coffee",
-        "fullSentenceEn": "We're going out for coffee after work if you'd like to come along with us.",
-        "fullSentenceVi": "Tan làm tụi mình đi uống cà phê, nếu rảnh thì bạn đi cùng tụi mình luôn nhé."
+        "fullSentenceEn": "We're going out for coffee after Friday dinner—I was wondering if you'd like to come along with us.",
+        "fullSentenceVi": "Ăn tối thứ Sáu xong tụi mình đi uống cà phê — không biết bạn có muốn đi cùng tụi mình không?"
       }
     },
     {
@@ -2891,8 +2891,8 @@
         "targetId": "get-back-to",
         "clause1En": "come back home",
         "clause2En": "get back to you",
-        "fullSentenceEn": "As soon as I come back home, I'll check the tickets and get back to you.",
-        "fullSentenceVi": "Về tới nhà là mình kiểm tra vé rồi nhắn lại cho bạn liền nhé."
+        "fullSentenceEn": "As soon as I come back home from the store, I'll check the receipt and get back to you.",
+        "fullSentenceVi": "Từ cửa hàng về tới nhà là mình kiểm tra hóa đơn rồi nhắn lại cho bạn liền nhé."
       }
     },
     {
@@ -2911,8 +2911,8 @@
         "targetId": "have-a-chat",
         "clause1En": "come by my place",
         "clause2En": "have a quick chat",
-        "fullSentenceEn": "If you're nearby this afternoon, come by my place so we can have a quick chat.",
-        "fullSentenceVi": "Chiều nay bạn có đi ngang gần đây thì ghé nhà mình chơi nói chuyện một chút nhé."
+        "fullSentenceEn": "Anyway, if you're nearby Friday afternoon, come by my place so we can have a quick chat.",
+        "fullSentenceVi": "À mà chiều thứ Sáu có đi ngang gần đây thì ghé nhà mình nói chuyện chút nhé."
       }
     },
     {
@@ -2931,8 +2931,8 @@
         "targetId": "have-in-common",
         "clause1En": "come from the same hometown",
         "clause2En": "have a lot in common",
-        "fullSentenceEn": "We come from the same hometown, so we have a lot in common.",
-        "fullSentenceVi": "Tụi mình cùng quê nên có rất nhiều điểm chung."
+        "fullSentenceEn": "It turns out we come from the same hometown, so we have a lot in common.",
+        "fullSentenceVi": "Hóa ra tụi mình cùng quê nên có rất nhiều điểm chung."
       }
     },
     {
@@ -2949,10 +2949,10 @@
       "example": {
         "logicType": "problem-solution",
         "targetId": "make-a-decision",
-        "clause1En": "come up with a few weekend ideas",
+        "clause1En": "come up with a few weekend trip ideas",
         "clause2En": "make a decision",
-        "fullSentenceEn": "Let's come up with a few weekend ideas before we make a decision.",
-        "fullSentenceVi": "Mình nghĩ ra vài ý tưởng cho cuối tuần đã rồi hãy chốt quyết định nhé."
+        "fullSentenceEn": "Let's come up with a few weekend trip ideas before we make a decision.",
+        "fullSentenceVi": "Mình nghĩ ra vài ý tưởng đi chơi cuối tuần đã rồi hãy chốt quyết định nhé."
       }
     },
     {
@@ -2971,8 +2971,8 @@
         "targetId": "make-it",
         "clause1En": "something came up",
         "clause2En": "make it to dinner",
-        "fullSentenceEn": "Sorry, something came up at home, so I can't make it to dinner tonight.",
-        "fullSentenceVi": "Xin lỗi nha, nhà mình đột xuất có chút việc nên tối nay mình không tới ăn tối được rồi."
+        "fullSentenceEn": "Sorry—the thing is, something came up this week, so I can't make it to dinner tonight.",
+        "fullSentenceVi": "Xin lỗi nha — vấn đề là tuần này mình đột xuất có chuyện nên tối nay không tới ăn tối được rồi."
       }
     },
     {
@@ -2989,10 +2989,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "take-a-look",
-        "clause1En": "came across our old photos",
-        "clause2En": "take a look at them",
-        "fullSentenceEn": "I came across our old photos while cleaning, so I stopped to take a look at them.",
-        "fullSentenceVi": "Lúc dọn phòng mình tình cờ thấy mấy tấm ảnh cũ của tụi mình nên dừng lại xem luôn."
+        "clause1En": "came across a cool jacket",
+        "clause2En": "take a look at it",
+        "fullSentenceEn": "While I was at the store, I came across a cool jacket and stopped to take a look at it.",
+        "fullSentenceVi": "Lúc ở cửa hàng mình tình cờ thấy một chiếc áo khoác đẹp quá nên dừng lại xem thử."
       }
     },
     {
@@ -3011,8 +3011,8 @@
         "targetId": "go-crazy",
         "clause1En": "came out yesterday",
         "clause2En": "went viral",
-        "fullSentenceEn": "That new song came out yesterday and already went viral.",
-        "fullSentenceVi": "Bài hát mới đó mới ra hôm qua mà nay đã nổi rần rần rồi."
+        "fullSentenceEn": "That new cooking show came out yesterday and already went viral.",
+        "fullSentenceVi": "Chương trình nấu ăn mới đó mới ra hôm qua mà nay đã nổi rần rần rồi."
       }
     },
     {
@@ -3031,8 +3031,8 @@
         "targetId": "have-sbs-back",
         "clause1En": "always comes through",
         "clause2En": "has my back",
-        "fullSentenceEn": "Even at the last minute, Minh always comes through because he really has my back.",
-        "fullSentenceVi": "Kể cả phút chót Minh vẫn luôn giúp trót lọt vì cậu ấy thật sự rất hết lòng vì mình."
+        "fullSentenceEn": "Even at the last minute this week, Minh always comes through because he really has my back.",
+        "fullSentenceVi": "Kể cả phút chót tuần này Minh vẫn luôn giúp trót lọt vì cậu ấy thật sự rất hết lòng vì mình."
       }
     },
     {
@@ -3051,8 +3051,8 @@
         "targetId": "have-sth-in-mind",
         "clause1En": "comes to mind",
         "clause2En": "have a place in mind",
-        "fullSentenceEn": "Nothing comes to mind right now—do you already have a place in mind for dinner?",
-        "fullSentenceVi": "Giờ mình chưa nghĩ ra chỗ nào cả — bạn có nhắm sẵn quán nào ăn tối chưa?"
+        "fullSentenceEn": "Actually, nothing comes to mind for this weekend—do you already have a place in mind?",
+        "fullSentenceVi": "Thật ra cuối tuần này mình chưa nghĩ ra chỗ nào cả — bạn có nhắm sẵn nơi nào chưa?"
       }
     },
     {
@@ -3091,8 +3091,8 @@
         "targetId": "make-a-difference",
         "clause1En": "comes down to daily practice",
         "clause2En": "makes a big difference",
-        "fullSentenceEn": "Honestly, speaking well just comes down to daily practice—even ten minutes makes a big difference.",
-        "fullSentenceVi": "Thật ra nói giỏi suy cho cùng chỉ là luyện tập mỗi ngày — mỗi ngày mười phút thôi cũng tạo khác biệt lớn rồi."
+        "fullSentenceEn": "If you ask me, speaking well comes down to daily practice—even ten minutes makes a big difference.",
+        "fullSentenceVi": "Theo mình, nói giỏi suy cho cùng là luyện tập mỗi ngày — mười phút thôi cũng tạo khác biệt lớn rồi."
       }
     },
     {
@@ -3109,10 +3109,10 @@
       "example": {
         "logicType": "contrast-shift",
         "targetId": "get-along-with",
-        "clause1En": "came across as a bit shy",
+        "clause1En": "came across as a bit strict",
         "clause2En": "get along really well with him",
-        "fullSentenceEn": "He came across as a bit shy at first, but now I get along really well with him.",
-        "fullSentenceVi": "Lúc mới gặp anh ấy có vẻ hơi ngại ngùng, nhưng giờ mình lại rất hợp với anh ấy."
+        "fullSentenceEn": "Actually, he came across as a bit strict when planning the trip, but now I get along really well with him.",
+        "fullSentenceVi": "Thật ra lúc lên kế hoạch chuyến đi anh ấy có vẻ hơi kỹ tính, nhưng giờ mình lại rất hợp với anh ấy."
       }
     },
     {
@@ -3131,8 +3131,8 @@
         "targetId": "have-a-point",
         "clause1En": "I see where you're coming from",
         "clause2En": "have a point",
-        "fullSentenceEn": "I see where you're coming from, and you definitely have a point about leaving earlier.",
-        "fullSentenceVi": "Mình hiểu góc nhìn của bạn, và bạn nói có lý về việc nên đi sớm hơn đấy."
+        "fullSentenceEn": "Fair enough—I see where you're coming from, and you definitely have a point about leaving earlier for the drive.",
+        "fullSentenceVi": "Cũng hợp lý đấy — mình hiểu góc nhìn của bạn, và bạn nói có lý về việc nên xuất phát sớm hơn."
       }
     },
     {
@@ -3171,8 +3171,8 @@
         "targetId": "take-notes",
         "clause1En": "come in handy",
         "clause2En": "take notes",
-        "fullSentenceEn": "Let's take notes on the directions—they'll really come in handy if we lose signal.",
-        "fullSentenceVi": "Mình ghi chú lại đường đi đi — lỡ mất sóng thì mấy ghi chú đó sẽ cực kỳ hữu ích đấy."
+        "fullSentenceEn": "Let's take notes on the shop address—it'll really come in handy next time we're downtown.",
+        "fullSentenceVi": "Mình ghi chú lại địa chỉ quán đi — lần sau ra trung tâm sẽ cực kỳ hữu ích đấy."
       }
     },
     {
@@ -3209,10 +3209,10 @@
       "example": {
         "logicType": "cause-effect",
         "targetId": "take-a-day-off",
-        "clause1En": "coming down with the flu",
+        "clause1En": "coming down with a cold",
         "clause2En": "take a day off",
-        "fullSentenceEn": "I think I'm coming down with the flu, so I should take a day off to rest.",
-        "fullSentenceVi": "Mình thấy hình như sắp bị cúm rồi, nên chắc phải xin nghỉ một ngày để dưỡng sức."
+        "fullSentenceEn": "I think I'm coming down with a cold, so I might take a day off tomorrow.",
+        "fullSentenceVi": "Mình thấy hình như sắp bị cảm rồi, nên chắc ngày mai mình xin nghỉ một ngày."
       }
     },
     {
@@ -3231,8 +3231,8 @@
         "targetId": "make-an-effort",
         "clause1En": "came true",
         "clause2En": "made an effort",
-        "fullSentenceEn": "My dream of traveling solo finally came true because I made an effort to save up.",
-        "fullSentenceVi": "Ước mơ đi du lịch một mình của mình cuối cùng cũng thành hiện thực nhờ mình cố gắng tiết kiệm."
+        "fullSentenceEn": "My dream of speaking English smoothly finally came true because I made an effort every single day.",
+        "fullSentenceVi": "Ước mơ nói tiếng Anh trôi chảy của mình cuối cùng cũng thành hiện thực nhờ mình cố gắng mỗi ngày."
       }
     },
     {
@@ -3249,10 +3249,10 @@
       "example": {
         "logicType": "contrast-shift",
         "targetId": "get-through",
-        "clause1En": "came close to quitting",
-        "clause2En": "got through the last mile",
-        "fullSentenceEn": "I came close to quitting halfway through the run, but I somehow got through the last mile.",
-        "fullSentenceVi": "Chạy được nửa đường mình suýt nữa bỏ cuộc, vậy mà bằng cách nào đó vẫn vượt qua được đoạn cuối."
+        "clause1En": "came close to missing the train",
+        "clause2En": "got through the crowd",
+        "fullSentenceEn": "I came close to missing the train, but I somehow got through the crowd in time.",
+        "fullSentenceVi": "Mình suýt nữa thì lỡ chuyến tàu, may sao vẫn len qua được đám đông kịp giờ."
       }
     },
     {
@@ -3271,8 +3271,8 @@
         "targetId": "make-time",
         "clause1En": "always comes first",
         "clause2En": "make time for them",
-        "fullSentenceEn": "My family always comes first, so I always make time for them even on busy weeks.",
-        "fullSentenceVi": "Gia đình luôn là ưu tiên số một của mình, nên dù tuần có bận mấy mình vẫn thu xếp thời gian cho cả nhà."
+        "fullSentenceEn": "If you ask me, family dinner always comes first, so I make time for them even on busy weeks.",
+        "fullSentenceVi": "Theo mình thì bữa cơm gia đình luôn là ưu tiên số một, nên dù tuần bận mấy mình vẫn thu xếp thời gian cho cả nhà."
       }
     },
     {
@@ -3289,10 +3289,10 @@
       "example": {
         "logicType": "cause-result",
         "targetId": "make-sure",
-        "clause1En": "Come to think of it",
+        "clause1En": "come to think of it",
         "clause2En": "make sure",
-        "fullSentenceEn": "Come to think of it, let me check the front door to make sure it's locked.",
-        "fullSentenceVi": "Nghĩ lại mới nhớ, để mình kiểm tra cửa trước cho chắc là đã khóa kỹ."
+        "fullSentenceEn": "Hang on a sec—come to think of it, let me check the door to make sure it's locked.",
+        "fullSentenceVi": "Chờ mình xíu — nghĩ lại mới nhớ, để mình kiểm tra cửa cho chắc là đã khóa kỹ."
       }
     }
   ],
@@ -3707,12 +3707,12 @@
         "problem-solution"
       ],
       "spans": [
-        "Something came up",
+        "something came up",
         "make it to dinner",
         "take you out for coffee"
       ],
-      "fullEn": "Something came up last minute so I couldn't make it to dinner, but let me take you out for coffee tomorrow.",
-      "fullVi": "Phút chót mình có việc đột xuất nên không tới ăn tối được, để mai mình mời bạn đi cà phê bù nhé."
+      "fullEn": "To be honest, something came up last minute so I can't make it to dinner, but let me take you out for coffee tomorrow.",
+      "fullVi": "Nói thật phút chót mình có việc đột xuất nên không tới ăn tối được, để mai mình mời bạn đi cà phê bù nhé."
     },
     {
       "id": "chain-come-over-welcome",
@@ -3767,12 +3767,12 @@
         "contrast-shift"
       ],
       "spans": [
-        "When it comes to speaking",
-        "had a hard time",
+        "when it comes to speaking",
+        "has a hard time",
         "make real progress"
       ],
-      "fullEn": "When it comes to speaking English, I had a hard time at first, but practicing ten minutes a day helped me make real progress.",
-      "fullVi": "Nói đến chuyện nói tiếng Anh thì lúc đầu mình chật vật lắm, nhưng luyện mười phút mỗi ngày giúp mình tiến bộ rõ rệt."
+      "fullEn": "If you ask me, when it comes to speaking English, everyone has a hard time at first, but ten minutes a day helps you make real progress.",
+      "fullVi": "Theo mình thì nói đến chuyện luyện nói tiếng Anh, ai lúc đầu cũng chật vật, nhưng mười phút mỗi ngày sẽ giúp bạn tiến bộ rõ rệt."
     },
     {
       "id": "chain-get-traffic-rush",
@@ -3791,8 +3791,8 @@
         "took the train",
         "made it to the airport on time"
       ],
-      "fullEn": "We got stuck in traffic on the way, so we hopped out, took the train, and barely made it to the airport on time.",
-      "fullVi": "Trên đường bị kẹt xe nên tụi mình xuống đi tàu, và suýt soát mới kịp giờ ra sân bay."
+      "fullEn": "Long story short, we got stuck in traffic, hopped out and took the train, and barely made it to the airport on time.",
+      "fullVi": "Nói ngắn gọn là tụi mình bị kẹt xe, xuống bắt tàu và suýt soát mới kịp giờ ra sân bay."
     },
     {
       "id": "chain-get-report-reward",
@@ -3811,8 +3811,8 @@
         "take a quick break",
         "go out for dinner"
       ],
-      "fullEn": "Let's get all the cleaning done by five, take a quick break, and then go out for dinner together.",
-      "fullVi": "Tụi mình dọn dẹp cho xong trước năm giờ, nghỉ một lát rồi cùng ra ngoài ăn tối nhé."
+      "fullEn": "Could you help me out with the house? Once we get all the cleaning done, we can take a quick break and go out for dinner.",
+      "fullVi": "Bạn phụ mình dọn nhà nhé? Dọn xong hết là tụi mình nghỉ một lát rồi cùng ra ngoài ăn tối."
     },
     {
       "id": "chain-get-habit-mastery",
@@ -3851,8 +3851,8 @@
         "had no idea",
         "came across this super cozy cafe"
       ],
-      "fullEn": "We got lost downtown and had no idea where the bus stop was, but we came across this super cozy cafe.",
-      "fullVi": "Tụi mình bị lạc ở trung tâm và chẳng biết bến xe buýt ở đâu, thế mà lại tình cờ gặp một quán cà phê siêu ấm cúng."
+      "fullEn": "Believe it or not, we got lost downtown and had no idea where the bus stop was, but we came across this super cozy cafe.",
+      "fullVi": "Tin hay không thì tùy, tụi mình bị lạc ở trung tâm chẳng biết bến xe buýt đâu mà lại tình cờ gặp quán cà phê siêu ấm cúng."
     },
     {
       "id": "chain-go-review-launch",
@@ -3871,8 +3871,8 @@
         "make a mistake",
         "come to a decision"
       ],
-      "fullEn": "Let's go over the travel plan together so we don't make a mistake before we come to a decision on the hotel.",
-      "fullVi": "Mình xem lại lịch trình chuyến đi cùng nhau nhé kẻo nhầm lẫn trước khi chốt khách sạn."
+      "fullEn": "Why don't we go over the travel plan together so we don't make a mistake before we come to a decision on the hotel?",
+      "fullVi": "Hay là tụi mình xem lại lịch trình cùng nhau nhé kẻo nhầm lẫn trước khi chốt khách sạn?"
     },
     {
       "id": "chain-go-tough-support",
@@ -3908,11 +3908,11 @@
       ],
       "spans": [
         "went down this morning",
-        "take advantage of the deal",
-        "make plans"
+        "taking advantage of the deal",
+        "making plans"
       ],
-      "fullEn": "Hotel prices went down this morning, so let's take advantage of the deal and make plans for a weekend beach trip.",
-      "fullVi": "Sáng nay giá khách sạn vừa giảm, mình tranh thủ ưu đãi lên kế hoạch đi biển cuối tuần nhé."
+      "fullEn": "Actually, hotel prices went down this morning—how do you feel about taking advantage of the deal and making plans for the beach?",
+      "fullVi": "Thật ra sáng nay giá khách sạn vừa giảm đấy — bạn thấy sao nếu tranh thủ ưu đãi lên kế hoạch đi biển?"
     },
     {
       "id": "chain-go-blank-stage",
@@ -3928,11 +3928,11 @@
       ],
       "spans": [
         "mind went blank",
-        "Take your time",
+        "take your time",
         "made sense"
       ],
-      "fullEn": "Halfway through telling the story my mind went blank, so my friend smiled, said 'Take your time,' and then everything made sense.",
-      "fullVi": "Kể chuyện tới nửa chừng thì đầu óc mình trống rỗng, bạn mình mỉm cười bảo 'Cứ từ từ thôi', thế là mình kể lại trôi chảy ngay."
+      "fullEn": "Halfway through the story my mind went blank, but my friend said, 'No worries, take your time,' and then everything made sense.",
+      "fullVi": "Kể chuyện tới nửa chừng đầu óc mình trống rỗng, nhưng bạn mình bảo 'Không sao đâu, cứ từ từ thôi', thế là mình kể lại trôi chảy ngay."
     },
     {
       "id": "chain-have-plate-reset",
@@ -3951,8 +3951,8 @@
         "made time",
         "take a break"
       ],
-      "fullEn": "I've had a lot on my plate all week, so today I made time to go for a walk and take a break.",
-      "fullVi": "Cả tuần nay mình bận ngập đầu nên hôm nay mình tự thu xếp đi dạo và nghỉ xả hơi một chút."
+      "fullEn": "To be honest, I've had a lot on my plate all week, so today I made time to go for a walk and take a break.",
+      "fullVi": "Nói thật cả tuần nay mình bận ngập đầu nên hôm nay mình tự thu xếp đi dạo và nghỉ xả hơi một chút."
     },
     {
       "id": "chain-have-second-thoughts-go",
@@ -3971,8 +3971,8 @@
         "came up with a simpler route",
         "go ahead with it"
       ],
-      "fullEn": "At first we had second thoughts about the road trip, but we came up with a simpler route and decided to go ahead with it.",
-      "fullVi": "Ban đầu tụi mình còn phân vân về chuyến đi chơi xa, nhưng sau khi tìm được cung đường dễ đi hơn thì quyết định triển khai luôn."
+      "fullEn": "It turns out we had second thoughts at first, but once we came up with a simpler route, we decided to go ahead with it.",
+      "fullVi": "Hóa ra ban đầu tụi mình còn phân vân, nhưng khi tìm được cung đường dễ đi hơn thì quyết định triển khai luôn."
     },
     {
       "id": "chain-have-point-feedback",
@@ -4031,8 +4031,8 @@
         "take a chance",
         "go for her dream"
       ],
-      "fullEn": "After thinking about it for months, she made a decision to take a chance and go for her dream of opening a coffee shop.",
-      "fullVi": "Suy nghĩ mấy tháng trời, cuối cùng cô ấy quyết định liều một phen và theo đuổi ước mơ mở quán cà phê."
+      "fullEn": "At the end of the day, she made a decision to take a chance and go for her dream of opening a coffee shop.",
+      "fullVi": "Suy cho cùng, cô ấy đã quyết định liều một phen và theo đuổi ước mơ mở quán cà phê."
     },
     {
       "id": "chain-make-mess-clean",
@@ -4067,12 +4067,12 @@
         "cause-result"
       ],
       "spans": [
-        "Make sure",
+        "make sure",
         "get on the train",
         "come back home"
       ],
-      "fullEn": "Make sure you check the departure time before you get on the train so you can come back home before dark.",
-      "fullVi": "Nhớ xem kỹ giờ chạy trước khi lên tàu để kịp về nhà trước khi trời tối nhé."
+      "fullEn": "Hang on a sec—make sure you check the time before you get on the train so you can come back home before dark.",
+      "fullVi": "Chờ chút đã — nhớ xem kỹ giờ trước khi lên tàu để kịp về nhà trước khi trời tối nhé."
     },
     {
       "id": "chain-make-effort-fluent",
@@ -4091,8 +4091,8 @@
         "get better at expressing yourself",
         "have a big impact on"
       ],
-      "fullEn": "If you make an effort to speak a little every night, you'll get better at expressing yourself and it'll have a big impact on your confidence.",
-      "fullVi": "Nếu tối nào bạn cũng cố nói một chút, bạn sẽ diễn đạt tốt lên hẳn và điều đó giúp bạn tự tin hơn nhiều."
+      "fullEn": "It's worth trying: if you make an effort to speak a little every night, you'll get better at expressing yourself and it'll have a big impact on your confidence.",
+      "fullVi": "Đáng thử lắm: nếu tối nào bạn cũng cố nói một chút, bạn sẽ diễn đạt tốt lên hẳn và giúp bạn tự tin hơn nhiều."
     },
     {
       "id": "chain-take-look-bug",
@@ -4171,8 +4171,8 @@
         "comes first",
         "makes a big difference"
       ],
-      "fullEn": "I used to take quiet evenings for granted, but remembering that family comes first really makes a big difference.",
-      "fullVi": "Trước đây mình hay coi những buổi tối bình yên là điều hiển nhiên, nhưng nhớ rằng gia đình là ưu tiên số một thực sự tạo khác biệt rất lớn."
+      "fullEn": "If you ask me, it's easy to take quiet evenings for granted, but remembering family comes first really makes a big difference.",
+      "fullVi": "Theo mình thì người ta dễ coi những buổi tối bình yên là hiển nhiên, nhưng nhớ gia đình là ưu tiên số một thực sự tạo khác biệt lớn."
     }
   ],
   "axes": [
