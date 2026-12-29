@@ -6,13 +6,13 @@ import Testing
 @Suite("Speaking Core Engine & Data Integrity Tests")
 struct SpeakingCoreTests {
 
-    @Test("Load and validate bundled seed_data.json (163 phrases, 18 lanes, 24 chains)")
+    @Test("Load and validate bundled seed_data.json (163 phrases, 22 lanes, 24 chains)")
     func testLoadBundledSeedData() throws {
         let seed = try DataLoaderService.loadSeedPack(from: .speakingResources)
         #expect(seed.schemaVersion == 1)
         #expect(seed.packId == "core-6-verbs-v1")
         #expect(seed.phrases.count == 163)
-        #expect(seed.lanes.count == 18)
+        #expect(seed.lanes.count == 22)
         #expect(seed.chains.count == 24)
 
         let report = DataValidator.validate(pack: seed, strictCoverage: true)
@@ -304,15 +304,15 @@ struct SpeakingCoreTests {
     }
 
     @MainActor
-    @Test("NuanceAxesStore loads 12 curated axes, filters by verb & Vietnamese search, and steps neighbors")
+    @Test("NuanceAxesStore loads 14 curated axes, filters by verb & Vietnamese search, and steps neighbors")
     func testNuanceAxesBehavior() throws {
         let seed = try DataLoaderService.loadSeedPack(from: .speakingResources)
-        #expect(seed.axes?.count == 12)
+        #expect(seed.axes?.count == 14)
         let dataset = DataLoaderService.merge(seed: seed, importedPacks: [])
-        #expect(dataset.axes.count == 12)
+        #expect(dataset.axes.count == 14)
 
         let store = NuanceAxesStore()
-        #expect(store.filteredAxes(in: dataset).count == 12)
+        #expect(store.filteredAxes(in: dataset).count == 14)
 
         // Filter by verb MAKE
         store.verbFilter = .make
@@ -602,5 +602,36 @@ struct SpeakingCoreTests {
         tts.stop()
         #expect(!tts.isSpeaking)
         #expect(tts.activeUtteranceId == nil)
+    }
+
+    @MainActor
+    @Test("Daily 80/20 expansion pack imports cleanly into AppRepository with zero conflicts")
+    func testDailyExpansionPackImport() throws {
+        let packURL = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent() // SpeakingTests
+            .deletingLastPathComponent() // Tests
+            .deletingLastPathComponent() // ios
+            .deletingLastPathComponent() // repo root
+            .appendingPathComponent("packs/daily-80-20-expansion-v1.json")
+        let packData = try Data(contentsOf: packURL)
+
+        let tempDir = FileManager.default.temporaryDirectory.appendingPathComponent("speaking-exp-\(UUID().uuidString)", isDirectory: true)
+        let suiteName = "speaking-exp-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suiteName))
+        defer {
+            try? FileManager.default.removeItem(at: tempDir)
+            defaults.removePersistentDomain(forName: suiteName)
+        }
+
+        let persistence = PersistenceService(baseDirectory: tempDir, userDefaults: defaults)
+        let repo = AppRepository(persistence: persistence, bundle: .speakingResources)
+        let imported = try repo.importContentPack(from: packData)
+
+        #expect(imported.packId == "daily-80-20-expansion-v1")
+        #expect(repo.dataset.verbs.count == 12)
+        #expect(repo.dataset.phrases.count == 195)
+        #expect(repo.dataset.lanes.count == 28)
+        #expect(repo.dataset.chains.count == 30)
+        #expect(repo.dataset.axes.count == 18)
     }
 }

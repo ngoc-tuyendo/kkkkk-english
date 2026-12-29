@@ -1,0 +1,1059 @@
+{
+  "schemaVersion": 1,
+  "packId": "daily-80-20-expansion-v1",
+  "title": "Daily 80/20 Expansion (PUT · GIVE · KEEP · TURN · PICK · LOOK)",
+  "verbs": [
+    {
+      "id": "PUT",
+      "label": "PUT",
+      "palette": "indigo"
+    },
+    {
+      "id": "GIVE",
+      "label": "GIVE",
+      "palette": "amber"
+    },
+    {
+      "id": "KEEP",
+      "label": "KEEP",
+      "palette": "emerald"
+    },
+    {
+      "id": "TURN",
+      "label": "TURN",
+      "palette": "blue"
+    },
+    {
+      "id": "PICK",
+      "label": "PICK",
+      "palette": "orange"
+    },
+    {
+      "id": "LOOK",
+      "label": "LOOK",
+      "palette": "violet"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "put-on",
+      "verb": "PUT",
+      "phrase": "put on [a jacket / shoes / music]",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "tshirt",
+      "nuanceTag": "Mặc / đeo vào",
+      "meaning": "mặc quần áo, mang giày hoặc mở nhạc lên",
+      "trapNote": "Cặp đối lập trực tiếp của 'take off'. Dùng 'put on' cho hành động mặc vào; 'wear' cho trạng thái đang mặc sẵn trên người.",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "turn-off",
+        "clause1En": "put on your jacket",
+        "clause2En": "turn off the lights",
+        "fullSentenceEn": "Hang on a sec—put on your jacket while I turn off the lights before we head out.",
+        "fullSentenceVi": "Chờ xíu nha — bạn mặc áo khoác vào trong lúc mình tắt đèn trước khi ra ngoài."
+      }
+    },
+    {
+      "id": "put-away",
+      "verb": "PUT",
+      "phrase": "put away [your phone / the dishes]",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "archivebox",
+      "nuanceTag": "Cất gọn lại",
+      "meaning": "cất đồ về đúng chỗ sau khi dùng xong",
+      "trapNote": "Đại từ đặt giữa: 'put it away / put them away', không nói 'put away it'.",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "give-a-hand",
+        "clause1En": "put away the groceries",
+        "clause2En": "give me a hand",
+        "fullSentenceEn": "Could you give me a hand and help me put away the groceries?",
+        "fullSentenceVi": "Bạn phụ mình một tay cất gọn đống đồ siêu thị này nhé?"
+      }
+    },
+    {
+      "id": "put-off",
+      "verb": "PUT",
+      "phrase": "put off [a task / V-ing]",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "calendar.badge.clock",
+      "nuanceTag": "Trì hoãn (+V-ing)",
+      "meaning": "dời lại, trì hoãn việc gì sang lúc khác",
+      "trapNote": "BẪY + V-ING: Sau 'put off' bắt buộc dùng V-ing ('put off going to the gym'), KHÔNG dùng 'to V'.",
+      "vIngTrap": true,
+      "example": {
+        "logicType": "contrast-shift",
+        "targetId": "keep-going",
+        "clause1En": "put off my morning run",
+        "clause2En": "keep going",
+        "fullSentenceEn": "To be honest, I used to put off my morning run, but now I push myself to keep going.",
+        "fullSentenceVi": "Nói thật trước đây mình hay trì hoãn chạy bộ sáng lắm, nhưng giờ mình tự nhắc phải tiếp tục."
+      }
+    },
+    {
+      "id": "put-up-with",
+      "verb": "PUT",
+      "phrase": "put up with [noise / sth]",
+      "chunkClass": "core",
+      "tier": 2,
+      "icon": "speaker.slash",
+      "nuanceTag": "Chịu đựng",
+      "meaning": "chịu đựng điều khó chịu mà không bỏ cuộc",
+      "trapNote": "Cụm 3 từ luôn đi liền nhau 'put up with + N/V-ing'; không bao giờ bỏ 'up' hay 'with'.",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "contrast-shift",
+        "targetId": "give-up",
+        "clause1En": "put up with the rain",
+        "clause2En": "give up running",
+        "fullSentenceEn": "No matter how gloomy the weather gets, I'll put up with the rain rather than give up running.",
+        "fullSentenceVi": "Dù thời tiết âm u đến đâu, mình vẫn chịu đựng trời mưa chứ không chịu bỏ chạy đâu."
+      }
+    },
+    {
+      "id": "put-down",
+      "verb": "PUT",
+      "phrase": "put down [your bag / phone]",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "arrow.down.circle",
+      "nuanceTag": "Đặt xuống",
+      "meaning": "đặt thứ đang cầm trên tay xuống bàn/sàn",
+      "trapNote": "Tự nhiên hơn nhiều so với 'place it on the table' trong hội thoại hằng ngày ('Put your phone down for a bit').",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "give-back",
+        "clause1En": "put down your bag",
+        "clause2En": "give you back",
+        "fullSentenceEn": "Feel free to put down your bag—by the way, let me give you back the book I borrowed last week.",
+        "fullSentenceVi": "Cứ thoải mái đặt túi xuống đi — à nhân tiện, để mình trả bạn cuốn sách tuần trước mình mượn nhé."
+      }
+    },
+    {
+      "id": "put-together",
+      "verb": "PUT",
+      "phrase": "put together [a meal / a plan]",
+      "chunkClass": "core",
+      "tier": 2,
+      "icon": "puzzlepiece",
+      "nuanceTag": "Chuẩn bị / lắp ghép",
+      "meaning": "xoay xở chuẩn bị nhanh bữa ăn, kế hoạch hoặc lắp đồ",
+      "trapNote": "Rất hay dùng trong đời thường: 'I'll put together a quick salad' (mình trộn nhanh đĩa salad).",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "condition-outcome",
+        "targetId": "pick-up-sth",
+        "clause1En": "put together a quick dinner",
+        "clause2En": "pick up some bread",
+        "fullSentenceEn": "Sounds good—if you pick up some bread on the way home, I'll put together a quick dinner for us.",
+        "fullSentenceVi": "Chốt nha — nếu trên đường về bạn ghé mua ít bánh mì thì mình sẽ nấu nhanh bữa tối cho hai đứa."
+      }
+    },
+    {
+      "id": "give-up",
+      "verb": "GIVE",
+      "phrase": "give up (on [sth] / + V-ing)",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "flag.slash",
+      "nuanceTag": "Bỏ cuộc (+V-ing)",
+      "meaning": "từ bỏ một thói quen hoặc dừng cố gắng",
+      "trapNote": "BẪY + V-ING: Khi nói bỏ thói quen gì, dùng 'give up + V-ing' ('give up drinking soda'), không dùng 'to V'.",
+      "vIngTrap": true,
+      "example": {
+        "logicType": "contrast-shift",
+        "targetId": "keep-going",
+        "clause1En": "give up trying",
+        "clause2En": "keep going",
+        "fullSentenceEn": "At the end of the day, don't give up trying—just slow down and keep going.",
+        "fullSentenceVi": "Suy cho cùng đừng bỏ cuộc — cứ chậm lại một nhịp rồi tiếp tục thôi."
+      }
+    },
+    {
+      "id": "give-a-hand",
+      "verb": "GIVE",
+      "phrase": "give [sb] a hand (with [sth])",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "hand.raised",
+      "nuanceTag": "Giúp một tay",
+      "meaning": "phụ giúp ai đó một việc nhanh gọn",
+      "trapNote": "Thân mật và tự nhiên hơn hẳn 'assist me' ('Could you give me a hand with these bags?').",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "pick-up-sb",
+        "clause1En": "give you a hand",
+        "clause2En": "pick you up",
+        "fullSentenceEn": "No worries, I'll pick you up at six and give you a hand with your suitcase.",
+        "fullSentenceVi": "Không sao đâu, sáu giờ mình qua đón bạn rồi phụ bạn một tay xách vali luôn."
+      }
+    },
+    {
+      "id": "give-a-ride",
+      "verb": "GIVE",
+      "phrase": "give [sb] a ride",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "car",
+      "nuanceTag": "Cho đi nhờ xe",
+      "meaning": "chở ai đó đi cùng bằng xe hơi/xe máy",
+      "trapNote": "Anh-Mỹ dùng 'give someone a ride', Anh-Anh hay dùng 'give someone a lift'. Đừng dịch sát là 'carry you by car'.",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "look-after",
+        "clause1En": "give you a ride",
+        "clause2En": "look after your cat",
+        "fullSentenceEn": "No worries—I can give you a ride to the station before I head back to look after your cat.",
+        "fullSentenceVi": "Không sao đâu — mình có thể chở bạn ra nhà ga trước khi quay về trông bé mèo giùm bạn."
+      }
+    },
+    {
+      "id": "give-a-call",
+      "verb": "GIVE",
+      "phrase": "give [sb] a call / a ring",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "phone",
+      "nuanceTag": "Gọi điện thoại",
+      "meaning": "gọi điện nhanh cho ai đó",
+      "trapNote": "Nghe mềm mại, tự nhiên hơn 'telephone someone' ('Give me a call when you land!').",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "condition-outcome",
+        "targetId": "pick-up-sb",
+        "clause1En": "give me a call",
+        "clause2En": "pick you up",
+        "fullSentenceEn": "No worries, just give me a call when your train arrives, and I'll swing by to pick you up.",
+        "fullSentenceVi": "Không sao đâu, tàu tới nơi cứ gọi mình một tiếng, mình tạt qua đón bạn liền."
+      }
+    },
+    {
+      "id": "give-back",
+      "verb": "GIVE",
+      "phrase": "give [sth] back",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "arrow.uturn.backward",
+      "nuanceTag": "Trả lại đồ mượn",
+      "meaning": "gửi trả lại vật đã mượn cho chủ cũ",
+      "trapNote": "Khác 'take [sth] back' (mang trả cửa hàng); 'give [sth] back' dùng khi trả đồ mượn cho bạn bè/người thân.",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "put-away",
+        "clause1En": "give it back",
+        "clause2En": "put your winter clothes away",
+        "fullSentenceEn": "By the way, I washed your jacket so I can give it back before you put your winter clothes away.",
+        "fullSentenceVi": "À nhân tiện, mình giặt áo khoác của bạn rồi để trả lại trước khi bạn cất đồ mùa đông nhé."
+      }
+    },
+    {
+      "id": "give-in",
+      "verb": "GIVE",
+      "phrase": "give in (to [sth / sb])",
+      "chunkClass": "core",
+      "tier": 2,
+      "icon": "arrow.down.right.circle",
+      "nuanceTag": "Nhượng bộ / xuôi theo",
+      "meaning": "chịu thua cơn lười hoặc nhượng bộ sau khi chống cự",
+      "trapNote": "Khác 'give up' (bỏ hẳn mục tiêu); 'give in' nhấn mạnh việc cuối cùng xiêu lòng/nhượng bộ trước cám dỗ hay lời nài nỉ.",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "contrast-shift",
+        "targetId": "keep-up-with",
+        "clause1En": "give in to laziness",
+        "clause2En": "keep up with",
+        "fullSentenceEn": "To be honest, it's tempting to give in to laziness on cold mornings, but I want to keep up with my running group.",
+        "fullSentenceVi": "Nói thật sáng lạnh dễ xiêu lòng nằm nướng lắm, nhưng mình muốn theo kịp nhóm chạy bộ."
+      }
+    },
+    {
+      "id": "keep-in-touch",
+      "verb": "KEEP",
+      "phrase": "keep in touch (with [sb])",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "message",
+      "nuanceTag": "Giữ liên lạc",
+      "meaning": "duy trì nhắn tin/hỏi thăm nhau thường xuyên",
+      "trapNote": "Phân biệt: 'get in touch' = bắt đầu liên lạc; 'keep / stay in touch' = giữ liên lạc lâu dài.",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "give-a-call",
+        "clause1En": "keep in touch",
+        "clause2En": "give me a call",
+        "fullSentenceEn": "Let's keep in touch while you're away—feel free to give me a call anytime.",
+        "fullSentenceVi": "Lúc đi xa nhớ giữ liên lạc nha — cứ thoải mái gọi cho mình bất cứ lúc nào."
+      }
+    },
+    {
+      "id": "keep-going",
+      "verb": "KEEP",
+      "phrase": "keep going / keep + V-ing",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "figure.run",
+      "nuanceTag": "Cứ tiếp tục (+V-ing)",
+      "meaning": "tiếp tục kiên trì không dừng lại giữa chừng",
+      "trapNote": "BẪY + V-ING: Sau 'keep' luôn dùng V-ing ('keep practicing', 'keep trying'), KHÔNG dùng 'to V'.",
+      "vIngTrap": true,
+      "example": {
+        "logicType": "contrast-shift",
+        "targetId": "give-up",
+        "clause1En": "keep going",
+        "clause2En": "give up",
+        "fullSentenceEn": "If you ask me, the hardest part of running is not to give up—just keep going one more minute.",
+        "fullSentenceVi": "Theo mình phần khó nhất khi chạy bộ là đừng bỏ cuộc — cứ chạy tiếp thêm một phút nữa thôi."
+      }
+    },
+    {
+      "id": "keep-an-eye-on",
+      "verb": "KEEP",
+      "phrase": "keep an eye on [sth / sb]",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "eye",
+      "nuanceTag": "Để mắt trông chừng",
+      "meaning": "để ý trông giúp đồ đạc, bếp núc hoặc nhà cửa trong chốc lát",
+      "trapNote": "Luôn dùng số ít 'an eye' ('keep an eye on my bag'), không dùng 'eyes'. Nhẹ và ngắn hạn hơn 'look after'.",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "condition-outcome",
+        "targetId": "pick-up-sth",
+        "clause1En": "keep an eye on my apartment",
+        "clause2En": "pick up the mail",
+        "fullSentenceEn": "Could you help me out and keep an eye on my apartment while I'm gone? Just pick up the mail if any arrives.",
+        "fullSentenceVi": "Bạn để mắt trông căn hộ giùm mình lúc mình đi vắng nhé? Có thư tới thì lấy vào giùm mình thôi."
+      }
+    },
+    {
+      "id": "keep-up-with",
+      "verb": "KEEP",
+      "phrase": "keep up with [sb / sth]",
+      "chunkClass": "core",
+      "tier": 2,
+      "icon": "gauge.medium",
+      "nuanceTag": "Theo kịp nhịp",
+      "meaning": "theo kịp tốc độ chạy, bài học hoặc tin tức",
+      "trapNote": "Cụm 3 từ cố định 'keep up with + N' ('It's hard to keep up with him when he walks so fast').",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "problem-solution",
+        "targetId": "put-off",
+        "clause1En": "keep up with my running plan",
+        "clause2En": "putting off",
+        "fullSentenceEn": "The thing is, to keep up with my running plan, I had to stop putting off workouts until late at night.",
+        "fullSentenceVi": "Vấn đề là để theo kịp lịch chạy bộ, mình buộc phải bỏ thói quen dời buổi tập sang tận đêm muộn."
+      }
+    },
+    {
+      "id": "keep-a-promise",
+      "verb": "KEEP",
+      "phrase": "keep one's promise / word",
+      "chunkClass": "core",
+      "tier": 2,
+      "icon": "checkmark.seal",
+      "nuanceTag": "Giữ lời hứa",
+      "meaning": "làm đúng điều mình đã cam kết với bản thân hoặc người khác",
+      "trapNote": "Đổi đại từ sở hữu theo chủ ngữ ('keep my/your/his word'). Đối lập trực tiếp với 'go back on one's word'.",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "turn-up-arrive",
+        "clause1En": "kept my promise",
+        "clause2En": "turned up on time",
+        "fullSentenceEn": "Believe it or not, I kept my promise to train every weekend and turned up on time at six.",
+        "fullSentenceVi": "Tin hay không thì tùy, mình đã giữ đúng lời hứa tập mỗi cuối tuần và có mặt đúng sáu giờ."
+      }
+    },
+    {
+      "id": "keep-to-oneself",
+      "verb": "KEEP",
+      "phrase": "keep [sth] to oneself",
+      "chunkClass": "core",
+      "tier": 2,
+      "icon": "lock",
+      "nuanceTag": "Giữ kín bí mật",
+      "meaning": "giữ riêng cho mình biết, chưa kể ra với người khác",
+      "trapNote": "Dùng đại từ phản thân khớp chủ ngữ: 'Keep it to yourself!' (Giữ bí mật nhé, đừng kể ai!).",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "turn-out",
+        "clause1En": "kept the surprise to ourselves",
+        "clause2En": "turned out amazing",
+        "fullSentenceEn": "Long story short, we kept the surprise to ourselves all week, and the welcome dinner turned out amazing!",
+        "fullSentenceVi": "Nói ngắn gọn là tụi mình giữ kín bí mật suốt cả tuần, và bữa tối chào đón hóa ra thành công ngoài mong đợi!"
+      }
+    },
+    {
+      "id": "turn-on",
+      "verb": "TURN",
+      "phrase": "turn on [the light / AC / TV]",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "power",
+      "nuanceTag": "Bật thiết bị lên",
+      "meaning": "bật đèn, điều hòa, quạt hoặc TV",
+      "trapNote": "TUYỆT ĐỐI KHÔNG dịch từng chữ thành 'open the light' hay 'open the AC' — luôn dùng 'turn on'!",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "put-down",
+        "clause1En": "turn on the AC",
+        "clause2En": "put down your bag",
+        "fullSentenceEn": "It's boiling outside—put down your bag and let me turn on the AC right away.",
+        "fullSentenceVi": "Ngoài trời nóng như đổ lửa ấy — đặt túi xuống để mình bật điều hòa ngay nhé."
+      }
+    },
+    {
+      "id": "turn-off",
+      "verb": "TURN",
+      "phrase": "turn off [the light / phone / stove]",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "lightbulb.slash",
+      "nuanceTag": "Tắt thiết bị đi",
+      "meaning": "tắt đèn, bếp, điện thoại hoặc nước",
+      "trapNote": "TUYỆT ĐỐI KHÔNG nói 'close the light / close the TV' — luôn dùng 'turn off'!",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "put-away",
+        "clause1En": "turn off the stove",
+        "clause2En": "put away the pans",
+        "fullSentenceEn": "Hang on a sec, let me turn off the stove before we put away the pans.",
+        "fullSentenceVi": "Chờ xíu nha, để mình tắt bếp đã rồi tụi mình cất xoong chảo sau."
+      }
+    },
+    {
+      "id": "turn-up-volume",
+      "verb": "TURN",
+      "phrase": "turn up [the volume / heat]",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "speaker.plus",
+      "nuanceTag": "Vặn to / tăng lên",
+      "meaning": "tăng âm lượng nhạc, TV hoặc nhiệt độ",
+      "trapNote": "Khi dùng đại từ 'it', đặt ở giữa: 'Can you turn it up a bit?' (Vặn to lên chút được không?).",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "put-on",
+        "clause1En": "turn up the music",
+        "clause2En": "put on our favorite playlist",
+        "fullSentenceEn": "Why don't we put on our favorite playlist and turn up the music while we cook?",
+        "fullSentenceVi": "Hay là tụi mình mở danh sách nhạc yêu thích rồi vặn to lên chút trong lúc nấu ăn nhé?"
+      }
+    },
+    {
+      "id": "turn-down-volume",
+      "verb": "TURN",
+      "phrase": "turn down [the volume / an offer]",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "speaker.minus",
+      "nuanceTag": "Vặn nhỏ / từ chối",
+      "meaning": "giảm âm lượng xuống hoặc lịch sự từ chối lời mời",
+      "trapNote": "Hai nghĩa đều siêu phổ biến: 'turn down the TV' (vặn nhỏ TV) và 'turn down an invitation' (từ chối lời mời).",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "problem-solution",
+        "targetId": "give-a-call",
+        "clause1En": "turn down the volume",
+        "clause2En": "give my mom a call",
+        "fullSentenceEn": "Do you mind if I turn down the volume? I need to give my mom a call.",
+        "fullSentenceVi": "Bạn có phiền nếu mình vặn nhỏ tiếng lại chút không? Mình cần gọi điện cho mẹ."
+      }
+    },
+    {
+      "id": "turn-out",
+      "verb": "TURN",
+      "phrase": "turn out (to be / that)...",
+      "chunkClass": "semi-fixed",
+      "tier": 1,
+      "icon": "sparkles",
+      "nuanceTag": "Hóa ra là / kết quả là",
+      "meaning": "diễn tả kết quả cuối cùng bất ngờ khác với dự đoán ban đầu",
+      "trapNote": "Hai khung siêu hay dùng: 'It turned out great!' và 'It turns out that we live on the same street.'",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "pick-up-skill",
+        "clause1En": "turned out to be super fun",
+        "clause2En": "picked up a few phrases",
+        "fullSentenceEn": "Actually, the local language club turned out to be super fun, and I already picked up a few phrases.",
+        "fullSentenceVi": "Thật ra câu lạc bộ ngôn ngữ gần nhà hóa ra vui cực kỳ, và mình đã học lỏm được mấy cụm ngay buổi đầu."
+      }
+    },
+    {
+      "id": "turn-up-arrive",
+      "verb": "TURN",
+      "phrase": "turn up",
+      "chunkClass": "core",
+      "tier": 2,
+      "icon": "figure.walk",
+      "nuanceTag": "Xuất hiện / tìm thấy",
+      "meaning": "ai đó bất ngờ đến nơi hoặc món đồ thất lạc tự dưng lộ ra",
+      "trapNote": "Dùng rất tự nhiên thay cho 'arrive unexpectedly' ('Guess who turned up at the cafe today!').",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "contrast-shift",
+        "targetId": "look-for",
+        "clause1En": "turned up right behind me",
+        "clause2En": "looking for the club",
+        "fullSentenceEn": "Believe it or not, while I was looking for the club, an old college friend turned up right behind me.",
+        "fullSentenceVi": "Tin hay không thì tùy, lúc mình đang tìm đường vào câu lạc bộ thì một người bạn đại học cũ bỗng xuất hiện ngay sau lưng."
+      }
+    },
+    {
+      "id": "pick-up-sb",
+      "verb": "PICK",
+      "phrase": "pick [sb] up",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "car.fill",
+      "nuanceTag": "Đón ai bằng xe",
+      "meaning": "lái xe đến đón ai đó ở sân bay, nhà ga hoặc nhà riêng",
+      "trapNote": "Đại từ luôn đứng giữa: 'I'll pick you up at seven', KHÔNG nói 'pick up you'.",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "give-a-call",
+        "clause1En": "pick you up",
+        "clause2En": "give me a call",
+        "fullSentenceEn": "Sounds good—just give me a call when you're ready, and I'll swing by to pick you up.",
+        "fullSentenceVi": "Chốt nha — lúc nào xong cứ gọi mình một tiếng, mình tạt qua đón bạn liền."
+      }
+    },
+    {
+      "id": "pick-up-sth",
+      "verb": "PICK",
+      "phrase": "pick up [groceries / coffee]",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "bag",
+      "nuanceTag": "Ghé mua vội / nhặt",
+      "meaning": "ghé mua nhanh đồ ăn/tạp hóa trên đường về hoặc nhặt đồ lên",
+      "trapNote": "Tự nhiên hơn hẳn 'buy' khi nói tiện đường ghé lấy đồ ('Can you pick up some milk on your way home?').",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "put-together",
+        "clause1En": "pick up fresh fruit",
+        "clause2En": "put together a nice brunch",
+        "fullSentenceEn": "Why don't I pick up fresh fruit on the way so we can put together a nice brunch?",
+        "fullSentenceVi": "Hay để trên đường mình ghé mua ít trái cây tươi để tụi mình làm bữa sáng muộn thật ngon nhé?"
+      }
+    },
+    {
+      "id": "pick-up-skill",
+      "verb": "PICK",
+      "phrase": "pick up [a language / a habit]",
+      "chunkClass": "core",
+      "tier": 2,
+      "icon": "brain",
+      "nuanceTag": "Học lỏm tự nhiên",
+      "meaning": "tiếp thu kỹ năng hay câu nói mới một cách tự nhiên nhờ nghe/thực hành",
+      "trapNote": "Sắc thái nhẹ nhàng hơn 'study': nhấn mạnh việc học qua trải nghiệm đời thực chứ không phải ngồi cày sách.",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "look-up",
+        "clause1En": "pick up natural expressions",
+        "clause2En": "look up",
+        "fullSentenceEn": "It's worth joining—at the club I pick up natural expressions just by chatting, then I look up anything I didn't catch.",
+        "fullSentenceVi": "Đáng tham gia lắm — ở câu lạc bộ mình học lỏm mấy cách nói tự nhiên qua chuyện trò, rồi tra lại mấy chỗ chưa nghe rõ."
+      }
+    },
+    {
+      "id": "pick-out",
+      "verb": "PICK",
+      "phrase": "pick out [clothes / a gift]",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "hand.point.up.left",
+      "nuanceTag": "Chọn lựa kỹ",
+      "meaning": "chọn ra một món đồ ưng ý từ nhiều lựa chọn",
+      "trapNote": "Đời thường hơn 'select' rất nhiều ('Help me pick out a birthday gift for my sister').",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "give-a-hand",
+        "clause1En": "pick out a birthday gift",
+        "clause2En": "give me a hand",
+        "fullSentenceEn": "I was wondering if you could give me a hand and help me pick out a birthday gift for my sister?",
+        "fullSentenceVi": "Mình đang không biết bạn có phụ mình một tay chọn quà sinh nhật cho em gái được không?"
+      }
+    },
+    {
+      "id": "look-for",
+      "verb": "LOOK",
+      "phrase": "look for [sth / sb]",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "magnifyingglass",
+      "nuanceTag": "Tìm kiếm",
+      "meaning": "tìm đồ bị thất lạc hoặc tìm một địa điểm/lớp học mới",
+      "trapNote": "KHÔNG dùng 'find for' hay 'search a cafe'; nói chuẩn là 'look for a cafe / look for my keys'.",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "turn-out",
+        "clause1En": "looking for a speaking club",
+        "clause2En": "turned out",
+        "fullSentenceEn": "Speaking of which, I was looking for a speaking club nearby, and it turned out there's a great one five minutes away.",
+        "fullSentenceVi": "Nhắc mới nhớ, mình đang tìm một câu lạc bộ nói tiếng Anh gần nhà, và hóa ra có một chỗ cực ổn cách đây có năm phút."
+      }
+    },
+    {
+      "id": "look-after",
+      "verb": "LOOK",
+      "phrase": "look after [sb / a pet / a plant]",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "heart.circle",
+      "nuanceTag": "Chăm sóc / trông nom",
+      "meaning": "chăm sóc người thân, thú cưng hoặc cây cối khi ai đó vắng nhà",
+      "trapNote": "Tương đương 'take care of' nhưng rất tự nhiên khi nói về chăm trẻ nhỏ, thú cưng hoặc tưới cây giúp bạn.",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "keep-in-touch",
+        "clause1En": "look after your cat",
+        "clause2En": "keep in touch",
+        "fullSentenceEn": "No worries—I'll happily look after your cat all weekend, and we'll keep in touch with daily photos.",
+        "fullSentenceVi": "Không sao đâu — cuối tuần mình vui vẻ trông bé mèo giùm bạn, rồi tụi mình giữ liên lạc gửi ảnh mỗi ngày nhé."
+      }
+    },
+    {
+      "id": "look-forward-to",
+      "verb": "LOOK",
+      "phrase": "look forward to [N / V-ing]",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "sun.max",
+      "nuanceTag": "Mong chờ (+V-ing)",
+      "meaning": "háo hức mong đợi một sự kiện hay cuộc gặp sắp tới",
+      "trapNote": "BẪY + V-ING KINH ĐIỂN: 'to' là giới từ nên BẮT BUỘC dùng V-ing ('look forward to seeing you'), KHÔNG nói 'to see you'.",
+      "vIngTrap": true,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "pick-up-skill",
+        "clause1En": "looking forward to joining",
+        "clause2En": "pick up more daily phrases",
+        "fullSentenceEn": "To be honest, I'm really looking forward to joining the club so I can pick up more daily phrases.",
+        "fullSentenceVi": "Thật lòng mình rất mong chờ được tham gia câu lạc bộ để học lỏm thêm nhiều cụm nói hằng ngày."
+      }
+    },
+    {
+      "id": "look-up",
+      "verb": "LOOK",
+      "phrase": "look up [a word / a place]",
+      "chunkClass": "core",
+      "tier": 1,
+      "icon": "book",
+      "nuanceTag": "Tra cứu thông tin",
+      "meaning": "tra từ điển, tìm địa chỉ quán hoặc xem đánh giá trên mạng",
+      "trapNote": "Dùng cho tra cứu thông tin cụ thể ('look up the address / look it up online'), khác 'look for' (tìm vật bị mất).",
+      "vIngTrap": false,
+      "example": {
+        "logicType": "cause-result",
+        "targetId": "turn-up-arrive",
+        "clause1En": "looked up the club address",
+        "clause2En": "turn up on time",
+        "fullSentenceEn": "Actually, I looked up the club address last night so I could turn up on time for the first meetup.",
+        "fullSentenceVi": "Thật ra tối qua mình tra sẵn địa chỉ câu lạc bộ rồi để buổi gặp đầu tiên có mặt đúng giờ."
+      }
+    }
+  ],
+  "lanes": [
+    {
+      "id": "lane-exp-effort-persistence-scale",
+      "shape": "scale",
+      "title": "Thang Kiên trì: Trì hoãn → Bỏ cuộc ↶ Quay xe Bền bỉ",
+      "subtitle": "Từ lúc dời lịch, xiêu lòng, bỏ cuộc đến quay xe chịu khó, duy trì nhịp và giữ trọn cam kết",
+      "items": [
+        "put-off",
+        "give-in",
+        "give-up",
+        "put-up-with",
+        "keep-going",
+        "keep-up-with",
+        "keep-a-promise"
+      ],
+      "uturnId": "put-up-with"
+    },
+    {
+      "id": "lane-exp-daily-controls-perspective",
+      "shape": "perspective",
+      "title": "Đổi chiều Thao tác Nhà cửa: Bật/Tắt · Tăng/Giảm · Đặt/Lấy",
+      "subtitle": "Phản xạ tức thì các cặp động từ đối xứng dùng nhiều nhất với thiết bị và đồ vật hằng ngày",
+      "pairs": [
+        {
+          "a": "turn-on",
+          "b": "turn-off",
+          "label": "Bật thiết bị ⇄ Tắt thiết bị"
+        },
+        {
+          "a": "turn-up-volume",
+          "b": "turn-down-volume",
+          "label": "Vặn to lên ⇄ Vặn nhỏ xuống"
+        },
+        {
+          "a": "put-on",
+          "b": "put-away",
+          "label": "Mặc vào ra cửa ⇄ Cất gọn về chỗ"
+        },
+        {
+          "a": "put-down",
+          "b": "pick-up-sth",
+          "label": "Đặt đồ xuống ⇄ Nhặt lên / Ghé lấy"
+        }
+      ]
+    },
+    {
+      "id": "lane-exp-help-care-contrast",
+      "shape": "contrast",
+      "title": "Giúp đỡ & Chăm sóc: Ra tay nhanh ≠ Trông nom chu đáo",
+      "subtitle": "Phân biệt hỗ trợ ngắn hạn (phụ tay, cho đi nhờ, đón tận nơi) với trông hộ và chăm sóc kỹ",
+      "leftTitle": "Hỗ trợ nhanh & Đưa đón",
+      "rightTitle": "Trông nom & Chăm sóc",
+      "leftIds": [
+        "give-a-hand",
+        "give-a-ride",
+        "pick-up-sb"
+      ],
+      "rightIds": [
+        "keep-an-eye-on",
+        "look-after"
+      ]
+    },
+    {
+      "id": "lane-exp-discover-outcome-scale",
+      "shape": "scale",
+      "title": "Hành trình Khám phá: Tìm kiếm → Tra cứu → Bất ngờ",
+      "subtitle": "Từ lúc đi tìm, tra thông tin, mong chờ, có mặt học lỏm đến kết quả bất ngờ ngoài dự đoán",
+      "items": [
+        "look-for",
+        "look-up",
+        "look-forward-to",
+        "turn-up-arrive",
+        "pick-up-skill",
+        "turn-out"
+      ]
+    },
+    {
+      "id": "lane-exp-prep-shopping-scale",
+      "shape": "scale",
+      "title": "Mua sắm & Bếp núc: Chọn kỹ → Ghé mua → Chuẩn bị nhanh",
+      "subtitle": "Phân biệt chọn lựa kỹ, tiện đường ghé mua nhanh và tự tay chuẩn bị bữa ăn hoặc kế hoạch",
+      "items": [
+        "pick-out",
+        "pick-up-sth",
+        "put-together"
+      ]
+    },
+    {
+      "id": "lane-exp-connect-trust-contrast",
+      "shape": "contrast",
+      "title": "Giao tiếp & Chữ tín: Mở kết nối & Sòng phẳng ≠ Giữ kín",
+      "subtitle": "Đối chiếu sự chủ động gọi hỏi, giữ liên lạc, trả đồ mượn với việc giữ kín cho riêng mình",
+      "leftTitle": "Mở kết nối & Trả sòng phẳng",
+      "rightTitle": "Giữ kín riêng tư",
+      "leftIds": [
+        "give-a-call",
+        "keep-in-touch",
+        "give-back"
+      ],
+      "rightIds": [
+        "keep-to-oneself"
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "id": "chain-exp-morning-run",
+      "title": "Vượt cơn lười để giữ thói quen chạy sáng",
+      "nodeIds": [
+        "put-off",
+        "give-up",
+        "keep-going"
+      ],
+      "links": [
+        "contrast-shift",
+        "cause-result"
+      ],
+      "spans": [
+        "put off my morning runs",
+        "give up",
+        "keep going"
+      ],
+      "fullEn": "To be honest, I used to put off my morning runs, but I refused to give up and told myself to keep going every day.",
+      "fullVi": "Nói thật trước đây mình hay trì hoãn chạy bộ sáng lắm, nhưng mình không chịu bỏ cuộc mà tự nhắc cứ tiếp tục mỗi ngày."
+    },
+    {
+      "id": "chain-exp-weekend-cat-sitter",
+      "title": "Chở bạn ra ga, ghé mua đồ rồi trông mèo giùm",
+      "nodeIds": [
+        "give-a-ride",
+        "pick-up-sth",
+        "look-after"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "give you a ride",
+        "pick up some cat food",
+        "look after your cat"
+      ],
+      "fullEn": "No worries—I'll give you a ride to the station, pick up some cat food on the way back, and look after your cat all weekend.",
+      "fullVi": "Không sao đâu — mình chở bạn ra ga, trên đường về ghé mua ít đồ ăn mèo rồi trông bé mèo giùm bạn cả cuối tuần."
+    },
+    {
+      "id": "chain-exp-language-club",
+      "title": "Tìm câu lạc bộ tiếng Anh và kết quả bất ngờ",
+      "nodeIds": [
+        "look-for",
+        "pick-up-skill",
+        "turn-out"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "looking for a speaking club",
+        "pick up daily phrases",
+        "turned out great"
+      ],
+      "fullEn": "Actually, I was looking for a speaking club to pick up daily phrases, and the neighborhood group turned out great.",
+      "fullVi": "Thật ra mình đang tìm câu lạc bộ nói để học lỏm các cụm hằng ngày, và nhóm gần nhà hóa ra tuyệt vời luôn."
+    },
+    {
+      "id": "chain-exp-cozy-dinner-prep",
+      "title": "Ghé mua đồ, bật nhạc to rồi nấu bữa tối nhanh",
+      "nodeIds": [
+        "pick-up-sth",
+        "turn-up-volume",
+        "put-together"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "pick up some pasta",
+        "turn up the music",
+        "put together dinner"
+      ],
+      "fullEn": "Why don't you pick up some pasta on the way home, and we'll turn up the music and put together dinner fast?",
+      "fullVi": "Hay trên đường về bạn ghé mua ít mì Ý đi, rồi tụi mình bật nhạc to lên và nấu nhanh bữa tối nhé?"
+    },
+    {
+      "id": "chain-exp-tidy-before-leaving",
+      "title": "Tắt bếp, cất bát đĩa rồi gọi điện báo bạn",
+      "nodeIds": [
+        "turn-off",
+        "put-away",
+        "give-a-call"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "turn off the stove",
+        "put away the dishes",
+        "give you a call"
+      ],
+      "fullEn": "Hang on a sec—let me turn off the stove, put away the dishes, and I'll give you a call as soon as I leave.",
+      "fullVi": "Chờ xíu nha — để mình tắt bếp, cất gọn bát đĩa rồi vừa ra khỏi nhà mình gọi bạn liền."
+    },
+    {
+      "id": "chain-exp-keep-in-touch-trip",
+      "title": "Giữ liên lạc khi đi xa và mong chờ nghe kể chuyện",
+      "nodeIds": [
+        "keep-in-touch",
+        "give-a-call",
+        "look-forward-to"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "keep in touch",
+        "give me a call",
+        "looking forward to hearing"
+      ],
+      "fullEn": "Anyway, let's keep in touch while you're away—feel free to give me a call anytime, because I'm really looking forward to hearing about your trip!",
+      "fullVi": "Thôi nhé, đi xa nhớ giữ liên lạc nha — cứ thoải mái gọi cho mình bất cứ lúc nào, vì mình mong chờ nghe kể về chuyến đi lắm đấy!"
+    }
+  ],
+  "axes": [
+    {
+      "id": "axis-exp-persistence-quit",
+      "title": "Từ Bỏ cuộc ➔ Trì hoãn ➔ Kiên trì theo kịp",
+      "leftAnchor": "Buông xuôi / Dời lịch",
+      "rightAnchor": "Kiên trì giữ nhịp",
+      "stops": [
+        {
+          "phraseId": "give-up",
+          "shortTag": "Bỏ hẳn (+V-ing)",
+          "shortMeaning": "Từ bỏ không làm nữa",
+          "boundaryNote": "Đầu tiêu cực nhất: dừng hoàn toàn mục tiêu hoặc thói quen (give up running). Bẫy +V-ing: không dùng 'give up to V'."
+        },
+        {
+          "phraseId": "give-in",
+          "shortTag": "Xiêu lòng / nhượng bộ",
+          "shortMeaning": "Chịu thua cơn lười tạm",
+          "boundaryNote": "Chống cự một lúc rồi xuôi theo cám dỗ hay lời nài nỉ (ví dụ nằm nướng 1 sáng lạnh), nhẹ hơn bỏ hẳn mục tiêu như 'give up'."
+        },
+        {
+          "phraseId": "put-off",
+          "shortTag": "Dời lại (+V-ing)",
+          "shortMeaning": "Trì hoãn sang hôm khác",
+          "boundaryNote": "Chưa từ bỏ, chỉ đẩy lịch sang hôm khác. Bẫy ngữ pháp: sau 'put off' bắt buộc dùng +V-ing (put off calling)."
+        },
+        {
+          "phraseId": "put-up-with",
+          "shortTag": "Cố chịu đựng",
+          "shortMeaning": "Chấp nhận khó chịu",
+          "boundaryNote": "Bước chuyển sang kiên trì: vẫn bám trụ làm tiếp dù gặp điều phiền toái (mưa, ồn ào) thay vì bỏ cuộc."
+        },
+        {
+          "phraseId": "keep-going",
+          "shortTag": "Cứ bước tiếp (+V-ing)",
+          "shortMeaning": "Kiên trì không dừng",
+          "boundaryNote": "Chủ động tiến tới từng chút một dù mệt. Luôn đi với +V-ing (keep practicing, keep trying), không dùng 'to V'."
+        },
+        {
+          "phraseId": "keep-up-with",
+          "shortTag": "Theo kịp nhịp chung",
+          "shortMeaning": "Bắt kịp tốc độ/lịch trình",
+          "boundaryNote": "Đỉnh của trục: không chỉ tự làm tiếp mà còn theo kịp nhịp độ của cả nhóm, bài học hoặc kế hoạch đặt ra."
+        }
+      ]
+    },
+    {
+      "id": "axis-exp-help-watch-care",
+      "title": "Hỗ trợ nhanh ➔ Đưa đón ➔ Chăm sóc chu đáo",
+      "leftAnchor": "Hỗ trợ chốc lát",
+      "rightAnchor": "Chăm sóc trọn vẹn",
+      "stops": [
+        {
+          "phraseId": "give-a-hand",
+          "shortTag": "Phụ 1 tay nhanh",
+          "shortMeaning": "Giúp việc vặt vài phút",
+          "boundaryNote": "Mức nhẹ và nhanh nhất: nhờ ai xách đồ hay giữ cửa vài phút, không mang trách nhiệm kéo dài như 'look after'."
+        },
+        {
+          "phraseId": "give-a-ride",
+          "shortTag": "Cho đi nhờ chung đường",
+          "shortMeaning": "Chở ai đi nhờ xe",
+          "boundaryNote": "Cho ai đi nhờ cùng chiều hoặc chở ra ga/bến. Khác 'pick [sb] up' ở chỗ 'pick up' nhấn mạnh việc chủ động chạy tới tận nơi đón."
+        },
+        {
+          "phraseId": "pick-up-sb",
+          "shortTag": "Chạy tới đón tận nơi",
+          "shortMeaning": "Đón ở ga / sân bay",
+          "boundaryNote": "Hành động chủ động lái xe đến đón ai ở sân bay/nhà ga (đại từ đặt giữa: 'pick you up'), cụ thể điểm đón hơn 'give a ride'."
+        },
+        {
+          "phraseId": "keep-an-eye-on",
+          "shortTag": "Để mắt trông hộ",
+          "shortMeaning": "Ngó chừng đồ/nhà tạm",
+          "boundaryNote": "Mức trông nom ngắn hạn (ngó chừng túi xách, căn hộ). Nếu cần cho ăn, chăm sóc chu đáo (thú cưng, trẻ nhỏ), chuyển sang 'look after'."
+        },
+        {
+          "phraseId": "look-after",
+          "shortTag": "Chăm sóc chu đáo",
+          "shortMeaning": "Trông nom người / thú cưng",
+          "boundaryNote": "Mức trách nhiệm cao nhất: chăm sóc tận tình, cho ăn uống và lo liệu xuyên suốt (tương đương 'take care of')."
+        }
+      ]
+    },
+    {
+      "id": "axis-exp-search-discover",
+      "title": "Tìm kiếm ➔ Tra cứu ➔ Xuất hiện & Kết cục",
+      "leftAnchor": "Bắt đầu đi tìm",
+      "rightAnchor": "Tìm thấy & Kết cục",
+      "stops": [
+        {
+          "phraseId": "look-for",
+          "shortTag": "Đi tìm nói chung",
+          "shortMeaning": "Tìm đồ / nơi chưa thấy",
+          "boundaryNote": "Dùng cho tìm đồ thất lạc hoặc tìm địa điểm/lớp học nói chung. Đừng nhầm với 'look up' (tra cứu dữ liệu cụ thể)."
+        },
+        {
+          "phraseId": "look-up",
+          "shortTag": "Tra cứu cụ thể",
+          "shortMeaning": "Tra từ, địa chỉ, review",
+          "boundaryNote": "Mở từ điển, bản đồ hoặc Google để tra một thông tin cụ thể (địa chỉ quán, nghĩa từ), có mục tiêu rõ hơn 'look for'."
+        },
+        {
+          "phraseId": "turn-up-arrive",
+          "shortTag": "Bất ngờ lộ ra / tới",
+          "shortMeaning": "Xuất hiện / tìm thấy",
+          "boundaryNote": "Món đồ tưởng mất bỗng lộ ra hoặc ai đó bất ngờ xuất hiện tại buổi hẹn — đánh dấu khoảnh khắc tìm ra/có mặt."
+        },
+        {
+          "phraseId": "turn-out",
+          "shortTag": "Hóa ra kết cục là",
+          "shortMeaning": "Kết quả bất ngờ cuối cùng",
+          "boundaryNote": "Chốt lại kết cục thực tế sau khi trải nghiệm ('It turned out great!'), thường khác hoặc thú vị hơn dự đoán ban đầu."
+        }
+      ]
+    },
+    {
+      "id": "axis-exp-pick-put-actions",
+      "title": "Đặt cất ➔ Ghé lấy vội ➔ Chọn kỹ & Chuẩn bị",
+      "leftAnchor": "Thao tác nhanh",
+      "rightAnchor": "Chọn lọc & Bày biện",
+      "stops": [
+        {
+          "phraseId": "put-down",
+          "shortTag": "Đặt tạm xuống",
+          "shortMeaning": "Thả vật đang cầm xuống",
+          "boundaryNote": "Chỉ là đặt món đồ từ tay xuống bàn/sàn ngay tại chỗ ('put your bag down'), chưa phải cất gọn về đúng vị trí như 'put away'."
+        },
+        {
+          "phraseId": "put-away",
+          "shortTag": "Cất gọn về đúng chỗ",
+          "shortMeaning": "Dọn cất ngăn nắp",
+          "boundaryNote": "Cất đồ vào tủ/kệ cho gọn gàng sau khi dùng xong ('put the dishes away'), chỉn chu hơn hẳn 'put down'."
+        },
+        {
+          "phraseId": "pick-up-sth",
+          "shortTag": "Ghé mua vội / nhặt",
+          "shortMeaning": "Mua nhanh tiện đường",
+          "boundaryNote": "Tiện đường tạt vào lấy nhanh đồ thiết yếu (bánh mì, sữa, cà phê), ít cân nhắc hơn hẳn 'pick out'."
+        },
+        {
+          "phraseId": "pick-out",
+          "shortTag": "So sánh chọn kỹ",
+          "shortMeaning": "Lựa món ưng ý nhất",
+          "boundaryNote": "Dành thời gian ngắm nghía và chọn ra một món đẹp/hợp nhất từ nhiều lựa chọn (quà sinh nhật, quần áo)."
+        },
+        {
+          "phraseId": "put-together",
+          "shortTag": "Tự tay bày biện/lắp",
+          "shortMeaning": "Chuẩn bị nhanh bữa/kế hoạch",
+          "boundaryNote": "Tập hợp các món rời thành một bữa ăn, bộ đồ hay kế hoạch hoàn chỉnh ('put together a quick dinner')."
+        }
+      ]
+    }
+  ]
+}
