@@ -24,7 +24,7 @@ public struct NuanceAxesTabView: View {
         let axes = store.filteredAxes(in: dataset)
 
         VStack(spacing: 0) {
-            headerBar(totalCount: axes.count)
+            headerBar(dataset: dataset)
             verbFilterBar(dataset: dataset)
 
             GeometryReader { geo in
@@ -45,9 +45,15 @@ public struct NuanceAxesTabView: View {
                             stop: resolved.stop,
                             phrase: resolved.phrase,
                             dataset: dataset,
+                            isMastered: repository.isMastered(resolved.phrase.id),
                             ttsRate: repository.settings.ttsRate,
                             preferredVoiceId: repository.settings.preferredVoiceId,
                             paletteResolver: repository.palette(for:),
+                            onToggleMastered: {
+                                withAnimation(AppTheme.Motion.quick) {
+                                    repository.toggleMastered(resolved.phrase.id)
+                                }
+                            },
                             onSelectNeighbor: { neighborId in
                                 withAnimation(AppTheme.Motion.spring) {
                                     store.selectStop(axisId: resolved.axis.id, phraseId: neighborId, tts: tts)
@@ -83,9 +89,15 @@ public struct NuanceAxesTabView: View {
                             stop: resolved.stop,
                             phrase: resolved.phrase,
                             dataset: dataset,
+                            isMastered: repository.isMastered(resolved.phrase.id),
                             ttsRate: repository.settings.ttsRate,
                             preferredVoiceId: repository.settings.preferredVoiceId,
                             paletteResolver: repository.palette(for:),
+                            onToggleMastered: {
+                                withAnimation(AppTheme.Motion.quick) {
+                                    repository.toggleMastered(resolved.phrase.id)
+                                }
+                            },
                             onSelectNeighbor: { neighborId in
                                 withAnimation(AppTheme.Motion.quick) {
                                     store.selectStop(axisId: resolved.axis.id, phraseId: neighborId, tts: tts)
@@ -124,20 +136,24 @@ public struct NuanceAxesTabView: View {
 
     // MARK: - Header & Filter Strip
 
-    private func headerBar(totalCount: Int) -> some View {
-        FrostedHeaderBar {
+    private func headerBar(dataset: MergedDataset) -> some View {
+        let progress = store.masteryProgress(in: dataset, masteredIds: repository.masteredIds)
+
+        return FrostedHeaderBar {
             VStack(spacing: 10) {
                 HStack(spacing: 10) {
                     Text("Nuance Axes")
                         .font(AppTheme.FontStyle.pageTitle)
                         .foregroundStyle(AppTheme.textPrimary)
 
-                    Text("\(totalCount) axes")
-                        .font(.system(size: 11.5, weight: .bold).monospacedDigit())
-                        .foregroundStyle(AppTheme.textMuted)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(Capsule().fill(AppTheme.subtleBg))
+                    HeaderProgressBadge(
+                        mastered: progress.mastered,
+                        total: progress.total
+                    )
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Nuance Axes progress")
+                    .accessibilityValue("\(progress.mastered) of \(progress.total) mastered")
+                    .help("\(progress.mastered) of \(progress.total) mastered across Nuance Axes")
 
                     Spacer()
 
@@ -253,6 +269,7 @@ public struct NuanceAxesTabView: View {
 
     private func axisCard(axis: NuanceAxis, dataset: MergedDataset) -> some View {
         let isExpanded = store.isAxisExpanded(axis.id)
+        let masteredInAxis = axis.stops.filter { repository.isMastered($0.phraseId) }.count
 
         return VStack(alignment: .leading, spacing: 0) {
             Button {
@@ -275,12 +292,26 @@ public struct NuanceAxesTabView: View {
 
                         Spacer()
 
-                        Text("\(axis.stops.count) stops")
-                            .font(.system(size: 10.5, weight: .bold).monospacedDigit())
-                            .foregroundStyle(AppTheme.textMuted)
+                        if masteredInAxis > 0 {
+                            HStack(spacing: 3) {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .font(.system(size: 10, weight: .bold))
+                                    .foregroundStyle(AppTheme.success)
+                                Text("\(masteredInAxis)/\(axis.stops.count)")
+                                    .font(.system(size: 10.5, weight: .bold).monospacedDigit())
+                                    .foregroundStyle(DomainPalette.emerald.text)
+                            }
                             .padding(.horizontal, 7)
                             .padding(.vertical, 3)
-                            .background(Capsule().fill(AppTheme.subtleBg))
+                            .background(Capsule().fill(DomainPalette.emerald.softBg))
+                        } else {
+                            Text("\(axis.stops.count) stops")
+                                .font(.system(size: 10.5, weight: .bold).monospacedDigit())
+                                .foregroundStyle(AppTheme.textMuted)
+                                .padding(.horizontal, 7)
+                                .padding(.vertical, 3)
+                                .background(Capsule().fill(AppTheme.subtleBg))
+                        }
 
                         Image(systemName: "chevron.down")
                             .font(.system(size: 12, weight: .bold))
@@ -384,7 +415,7 @@ public struct NuanceAxesTabView: View {
         )
     }
 
-    // Minimalist Stop Card: Icon + Verb Color + English Chunk + Short Vi + 2–3 Word Nuance Tag
+    // Minimalist Stop Card: Icon + Verb Color + English Chunk + Short Vi + 2–3 Word Nuance Tag + Quick ✓
     private func stopCard(
         axis: NuanceAxis,
         stop: NuanceAxisStop,
@@ -394,6 +425,7 @@ public struct NuanceAxesTabView: View {
         let palette = repository.palette(for: phrase.verb)
         let isSelected = store.selected == SelectedAxisStop(axisId: axis.id, phraseId: stop.phraseId)
         let matchesFilter = store.isStopHighlighted(stop, in: dataset)
+        let isMastered = repository.isMastered(phrase.id)
 
         return Button {
             withAnimation(AppTheme.Motion.spring) {
@@ -418,7 +450,7 @@ public struct NuanceAxesTabView: View {
                             )
 
                         VerbPillBadge(verb: phrase.verb, palette: palette, compact: true)
-                        Spacer(minLength: 2)
+                        Spacer(minLength: 26)
                     }
 
                     Text(phrase.phrase)
@@ -459,10 +491,28 @@ public struct NuanceAxesTabView: View {
                     .stroke(isSelected ? palette.solid : palette.border.opacity(0.75), lineWidth: isSelected ? 2 : 1)
             )
             .shadow(color: isSelected ? palette.solid.opacity(0.18) : .clear, radius: 7, y: 2)
-            .opacity(matchesFilter ? 1.0 : 0.42)
             .contentShape(RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous))
         }
         .buttonStyle(.plain)
+        .overlay(alignment: .topTrailing) {
+            Button {
+                withAnimation(AppTheme.Motion.quick) {
+                    repository.toggleMastered(phrase.id)
+                }
+            } label: {
+                Image(systemName: isMastered ? "checkmark.circle.fill" : "checkmark.circle")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(isMastered ? AppTheme.success : AppTheme.textSubtle.opacity(0.75))
+                    .frame(width: 26, height: 26)
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 12)
+            .padding(.trailing, 8)
+            .accessibilityLabel(isMastered ? "Unmark \(phrase.phrase) mastered" : "Mark \(phrase.phrase) mastered")
+            .help(isMastered ? "Unmark mastered" : "Mark mastered")
+        }
+        .opacity(matchesFilter ? 1.0 : 0.42)
         .accessibilityLabel("\(phrase.verb.rawValue) \(phrase.phrase), \(stop.shortMeaning), \(stop.shortTag)")
     }
 }

@@ -61,6 +61,9 @@
     },
     "academic": {
       "$ref": "#/$defs/AcademicPack"
+    },
+    "visuals": {
+      "$ref": "#/$defs/VisualAtlasPack"
     }
   },
   "$defs": {
@@ -667,6 +670,153 @@
         }
       }
     },
+    "VisualAtlasPack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verbPhysics", "scenes", "forceBoards", "storyboards"],
+      "properties": {
+        "verbPhysics": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/VerbPhysicsCard" }
+        },
+        "scenes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/IllustratedScene" }
+        },
+        "forceBoards": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ForceDiagramBoard" }
+        },
+        "storyboards": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/VisualStoryboard" }
+        },
+        "phraseCues": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "VerbPhysicsCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verb", "archetypeEn", "archetypeVi", "mentalRuleEn", "mentalRuleVi", "motionKind", "featuredPhraseIds"],
+      "properties": {
+        "verb": { "$ref": "#/$defs/VerbID" },
+        "archetypeEn": { "type": "string", "minLength": 1 },
+        "archetypeVi": { "type": "string", "minLength": 1 },
+        "mentalRuleEn": { "type": "string", "minLength": 1 },
+        "mentalRuleVi": { "type": "string", "minLength": 1 },
+        "motionKind": {
+          "type": "string",
+          "enum": [
+            "reach-shift",
+            "grab-draw",
+            "forge-new",
+            "hold-inside",
+            "move-away",
+            "move-toward",
+            "place-set",
+            "hand-over",
+            "sustain-loop",
+            "pivot-flip",
+            "pluck-select",
+            "beam-focus"
+          ]
+        },
+        "featuredPhraseIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/KebabId" }
+        }
+      }
+    },
+    "SceneHotspot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "phraseId", "x", "y", "enCue"],
+      "properties": {
+        "id": { "$ref": "#/$defs/KebabId" },
+        "phraseId": { "$ref": "#/$defs/KebabId" },
+        "x": { "type": "number", "minimum": 0.03, "maximum": 0.97 },
+        "y": { "type": "number", "minimum": 0.03, "maximum": 0.97 },
+        "enCue": { "type": "string", "minLength": 1 }
+      }
+    },
+    "IllustratedScene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "subtitleEn", "subtitleVi", "imageName", "palette", "hotspots"],
+      "properties": {
+        "id": { "$ref": "#/$defs/KebabId" },
+        "title": { "type": "string", "minLength": 1 },
+        "subtitleEn": { "type": "string", "minLength": 1 },
+        "subtitleVi": { "type": "string", "minLength": 1 },
+        "imageName": { "type": "string", "minLength": 1 },
+        "palette": { "$ref": "#/$defs/PaletteColorKey" },
+        "hotspots": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/SceneHotspot" }
+        }
+      }
+    },
+    "ForceDiagramItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phraseId", "diagramKind", "shortLabelEn", "enCue", "microContrastEn"],
+      "properties": {
+        "phraseId": { "$ref": "#/$defs/KebabId" },
+        "diagramKind": { "$ref": "#/$defs/KebabId" },
+        "shortLabelEn": { "type": "string", "minLength": 1 },
+        "enCue": { "type": "string", "minLength": 1 },
+        "microContrastEn": { "type": "string", "minLength": 1 }
+      }
+    },
+    "ForceDiagramBoard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "subtitleEn", "subtitleVi", "leftAnchorEn", "rightAnchorEn", "items"],
+      "properties": {
+        "id": { "$ref": "#/$defs/KebabId" },
+        "title": { "type": "string", "minLength": 1 },
+        "subtitleEn": { "type": "string", "minLength": 1 },
+        "subtitleVi": { "type": "string", "minLength": 1 },
+        "leftAnchorEn": { "type": "string", "minLength": 1 },
+        "rightAnchorEn": { "type": "string", "minLength": 1 },
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/ForceDiagramItem" }
+        }
+      }
+    },
+    "StoryboardPanel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "imageName", "enCue"],
+      "properties": {
+        "index": { "type": "integer", "minimum": 0, "maximum": 2 },
+        "imageName": { "type": "string", "minLength": 1 },
+        "enCue": { "type": "string", "minLength": 1 }
+      }
+    },
+    "VisualStoryboard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "chainId", "moodTagEn", "panels"],
+      "properties": {
+        "id": { "$ref": "#/$defs/KebabId" },
+        "chainId": { "$ref": "#/$defs/KebabId" },
+        "moodTagEn": { "type": "string", "minLength": 1 },
+        "panels": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "$ref": "#/$defs/StoryboardPanel" }
+        }
+      }
+    },
     "UserBackupDocument": {
       "title": "Speaking User Backup (v1)",
       "type": "object",
@@ -702,7 +852,8 @@
             "ttsRate": { "type": "number", "enum": [0.8, 1.0, 1.15] },
             "preferredVoiceId": { "type": ["string", "null"] },
             "themeMode": { "type": "string", "enum": ["system", "light", "dark"] },
-            "defaultTierFilter": { "type": ["integer", "null"], "enum": [1, 2, null] }
+            "defaultTierFilter": { "type": ["integer", "null"], "enum": [1, 2, null] },
+            "atlasThinkInEnglish": { "type": "boolean" }
           }
         },
         "importedPacks": {

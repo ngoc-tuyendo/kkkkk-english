@@ -5,6 +5,7 @@ import Observation
 
 public struct RepositoryUndoSnapshot: Sendable {
     public let masteredIds: Set<String>
+    public let studioMasteredIds: Set<String>
     public let settings: AppSettings
     public let importedPacks: [ContentPackDocument]
     public let userProfile: UserProfile
@@ -36,6 +37,7 @@ public final class AppRepository {
     )
 
     public private(set) var masteredIds: Set<String> = []
+    public private(set) var studioMasteredIds: Set<String> = []
     public private(set) var academicMasteredIds: Set<String> = []
     public private(set) var academicNeedsPracticeIds: Set<String> = []
     public private(set) var pinnedAcademicCombos: [PinnedAcademicCombo] = []
@@ -72,6 +74,7 @@ public final class AppRepository {
             self.importedPacks = packs
             self.dataset = DataLoaderService.merge(seed: seed, importedPacks: packs)
             self.masteredIds = Set(userState.masteredIds)
+            self.studioMasteredIds = Set(userState.studioMasteredIds ?? [])
             self.academicMasteredIds = Set(userState.academicMasteredIds ?? [])
             self.academicNeedsPracticeIds = Set(userState.academicNeedsPracticeIds ?? [])
             self.pinnedAcademicCombos = userState.pinnedAcademicCombos ?? []
@@ -109,6 +112,21 @@ public final class AppRepository {
             masteredIds.remove(phraseId)
         } else {
             masteredIds.insert(phraseId)
+        }
+        persistUserState()
+    }
+
+    // MARK: - Studio Flow Mastery (2-Stop & 3-Stop Cards)
+
+    public func isStudioMastered(_ itemId: String) -> Bool {
+        studioMasteredIds.contains(itemId)
+    }
+
+    public func toggleStudioMastered(_ itemId: String) {
+        if studioMasteredIds.contains(itemId) {
+            studioMasteredIds.remove(itemId)
+        } else {
+            studioMasteredIds.insert(itemId)
         }
         persistUserState()
     }
@@ -287,6 +305,7 @@ public final class AppRepository {
             schemaVersion: 1,
             exportedAt: Date(),
             masteredIds: masteredIds.sorted(),
+            studioMasteredIds: studioMasteredIds.sorted(),
             settings: settings,
             importedPacks: importedPacks,
             profile: userProfile,
@@ -325,6 +344,7 @@ public final class AppRepository {
         importedPacks = backup.importedPacks
         dataset = DataLoaderService.merge(seed: seedPack, importedPacks: importedPacks)
         masteredIds = Set(backup.masteredIds)
+        studioMasteredIds = Set(backup.studioMasteredIds ?? [])
         academicMasteredIds = Set(backup.academicMasteredIds ?? [])
         academicNeedsPracticeIds = Set(backup.academicNeedsPracticeIds ?? [])
         pinnedAcademicCombos = backup.pinnedAcademicCombos ?? []
@@ -353,6 +373,7 @@ public final class AppRepository {
     public func resetProgress() -> RepositoryUndoSnapshot {
         let snapshot = makeUndoSnapshot()
         masteredIds = []
+        studioMasteredIds = []
         academicMasteredIds = []
         academicNeedsPracticeIds = []
         persistUserState()
@@ -365,6 +386,7 @@ public final class AppRepository {
         importedPacks = snapshot.importedPacks
         dataset = DataLoaderService.merge(seed: seedPack, importedPacks: importedPacks)
         masteredIds = snapshot.masteredIds
+        studioMasteredIds = snapshot.studioMasteredIds
         academicMasteredIds = snapshot.academicMasteredIds
         academicNeedsPracticeIds = snapshot.academicNeedsPracticeIds
         pinnedAcademicCombos = snapshot.pinnedAcademicCombos
@@ -385,6 +407,7 @@ public final class AppRepository {
     private func makeUndoSnapshot() -> RepositoryUndoSnapshot {
         RepositoryUndoSnapshot(
             masteredIds: masteredIds,
+            studioMasteredIds: studioMasteredIds,
             settings: settings,
             importedPacks: importedPacks,
             userProfile: userProfile,
@@ -400,6 +423,7 @@ public final class AppRepository {
         let state = PersistedUserState(
             schemaVersion: 1,
             masteredIds: masteredIds.sorted(),
+            studioMasteredIds: studioMasteredIds.sorted(),
             academicMasteredIds: academicMasteredIds.sorted(),
             academicNeedsPracticeIds: academicNeedsPracticeIds.sorted(),
             pinnedAcademicCombos: pinnedAcademicCombos,

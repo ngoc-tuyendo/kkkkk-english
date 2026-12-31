@@ -34,10 +34,20 @@
 		AA110004BB220004CC330004 /* AcademicPlaybookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA220004BB220004CC330004 /* AcademicPlaybookView.swift */; };
 		AA110005BB220005CC330005 /* AcademicDrillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA220005BB220005CC330005 /* AcademicDrillView.swift */; };
 		AA110006BB220006CC330006 /* AcademicComposerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA220006BB220006CC330006 /* AcademicComposerView.swift */; };
+		BB110001CC220001DD330001 /* VisualAtlasModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB220001CC220001DD330001 /* VisualAtlasModels.swift */; };
+		BB110002CC220002DD330002 /* VisualAtlasStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB220002CC220002DD330002 /* VisualAtlasStore.swift */; };
+		BB110003CC220003DD330003 /* VisualAssetLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB220003CC220003DD330003 /* VisualAssetLoader.swift */; };
+		BB110004CC220004DD330004 /* AtlasTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB220004CC220004DD330004 /* AtlasTabView.swift */; };
+		BB110005CC220005DD330005 /* AtlasScenesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB220005CC220005DD330005 /* AtlasScenesView.swift */; };
+		BB110006CC220006DD330006 /* AtlasForcesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB220006CC220006DD330006 /* AtlasForcesView.swift */; };
+		BB110007CC220007DD330007 /* ForceDiagramCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB220007CC220007DD330007 /* ForceDiagramCanvasView.swift */; };
+		BB110008CC220008DD330008 /* AtlasStoryboardsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB220008CC220008DD330008 /* AtlasStoryboardsView.swift */; };
+		BB110009CC220009DD330009 /* VisualReflexSprintModal.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB220009CC220009DD330009 /* VisualReflexSprintModal.swift */; };
 		2FBF49E5568D7F4F6EBB8A43 /* seed_data.json in Resources */ = {isa = PBXBuildFile; fileRef = 63067D987CBDE7E0C235848E /* seed_data.json */; };
 		19B0B05A8D3639A1AC545191 /* background.jpg in Resources */ = {isa = PBXBuildFile; fileRef = C2A4778524B72EB46D70F938 /* background.jpg */; };
 		3F8A2C91B4E56D709A1B2C3D /* app_icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 4E9B3D02C5F67E810B2C3D4E /* app_icon.png */; };
 		A74D3F0F546C24E1AD1BFE96 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8D7172619DB15AD08404D409 /* Assets.xcassets */; };
+		BB110010CC220010DD330010 /* Visuals in Resources */ = {isa = PBXBuildFile; fileRef = BB220010CC220010DD330010 /* Visuals */; };
 /* End PBXBuildFile section */
 /* Begin PBXFileReference section */
 		A241BC5DA0F0802B39138383 /* Speaking.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Speaking.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -70,10 +80,20 @@
 		AA220004BB220004CC330004 /* AcademicPlaybookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AcademicPlaybookView.swift"; sourceTree = "<group>"; };
 		AA220005BB220005CC330005 /* AcademicDrillView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AcademicDrillView.swift"; sourceTree = "<group>"; };
 		AA220006BB220006CC330006 /* AcademicComposerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AcademicComposerView.swift"; sourceTree = "<group>"; };
+		BB220001CC220001DD330001 /* VisualAtlasModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VisualAtlasModels.swift"; sourceTree = "<group>"; };
+		BB220002CC220002DD330002 /* VisualAtlasStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VisualAtlasStore.swift"; sourceTree = "<group>"; };
+		BB220003CC220003DD330003 /* VisualAssetLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VisualAssetLoader.swift"; sourceTree = "<group>"; };
+		BB220004CC220004DD330004 /* AtlasTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AtlasTabView.swift"; sourceTree = "<group>"; };
+		BB220005CC220005DD330005 /* AtlasScenesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AtlasScenesView.swift"; sourceTree = "<group>"; };
+		BB220006CC220006DD330006 /* AtlasForcesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AtlasForcesView.swift"; sourceTree = "<group>"; };
+		BB220007CC220007DD330007 /* ForceDiagramCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ForceDiagramCanvasView.swift"; sourceTree = "<group>"; };
+		BB220008CC220008DD330008 /* AtlasStoryboardsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AtlasStoryboardsView.swift"; sourceTree = "<group>"; };
+		BB220009CC220009DD330009 /* VisualReflexSprintModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VisualReflexSprintModal.swift"; sourceTree = "<group>"; };
 		63067D987CBDE7E0C235848E /* seed_data.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "seed_data.json"; sourceTree = "<group>"; };
 		C2A4778524B72EB46D70F938 /* background.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "background.jpg"; sourceTree = "<group>"; };
 		4E9B3D02C5F67E810B2C3D4E /* app_icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "app_icon.png"; sourceTree = "<group>"; };
 		8D7172619DB15AD08404D409 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		BB220010CC220010DD330010 /* Visuals */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "Visuals"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 /* Begin PBXFrameworksBuildPhase section */
 		804DB52E2955449D2F091C7E /* Frameworks */ = {
@@ -132,6 +152,7 @@
 				802B497CE9FFF674970DA776 /* NuanceAxesStore.swift */,
 				E6838B4306D64C082B54A0EC /* SpectrumStore.swift */,
 				F036CF8A796EFB8785FD78E0 /* StudioEngine.swift */,
+				BB220002CC220002DD330002 /* VisualAtlasStore.swift */,
 			);
 			path = "Engines";
 			sourceTree = "<group>";
@@ -142,6 +163,7 @@
 				AA220002BB220002CC330002 /* AcademicModels.swift */,
 				AD377012EE3FB4F5E397CBB6 /* CoreModels.swift */,
 				666C5F98D2D8798D578508AB /* PersistenceModels.swift */,
+				BB220001CC220001DD330001 /* VisualAtlasModels.swift */,
 			);
 			path = "Models";
 			sourceTree = "<group>";
@@ -153,6 +175,7 @@
 				C2A4778524B72EB46D70F938 /* background.jpg */,
 				4E9B3D02C5F67E810B2C3D4E /* app_icon.png */,
 				8D7172619DB15AD08404D409 /* Assets.xcassets */,
+				BB220010CC220010DD330010 /* Visuals */,
 			);
 			path = "Resources";
 			sourceTree = "<group>";
@@ -164,6 +187,7 @@
 				AF9C37C6343D03493FED9AA6 /* DataValidator.swift */,
 				8ECDEA4F00A47E529E2C06FE /* PersistenceService.swift */,
 				B670CC47C4B306087D8C5DD3 /* TTSService.swift */,
+				BB220003CC220003DD330003 /* VisualAssetLoader.swift */,
 			);
 			path = "Services";
 			sourceTree = "<group>";
@@ -181,6 +205,7 @@
 			isa = PBXGroup;
 			children = (
 				AA330001BB330001CC330001 /* Academic */,
+				BB330001CC330001DD330001 /* Atlas */,
 				0E9F65AC3F5FF186C490FFDA /* Axes */,
 				B7F719BE7842D00A4CA8D45F /* Root */,
 				E7E29372D884A07FCF6E6F58 /* Shared */,
@@ -199,6 +224,19 @@
 				AA220006BB220006CC330006 /* AcademicComposerView.swift */,
 			);
 			path = "Academic";
+			sourceTree = "<group>";
+		};
+		BB330001CC330001DD330001 /* Atlas */ = {
+			isa = PBXGroup;
+			children = (
+				BB220004CC220004DD330004 /* AtlasTabView.swift */,
+				BB220005CC220005DD330005 /* AtlasScenesView.swift */,
+				BB220006CC220006DD330006 /* AtlasForcesView.swift */,
+				BB220007CC220007DD330007 /* ForceDiagramCanvasView.swift */,
+				BB220008CC220008DD330008 /* AtlasStoryboardsView.swift */,
+				BB220009CC220009DD330009 /* VisualReflexSprintModal.swift */,
+			);
+			path = "Atlas";
 			sourceTree = "<group>";
 		};
 		0E9F65AC3F5FF186C490FFDA /* Axes */ = {
@@ -299,6 +337,7 @@
 				19B0B05A8D3639A1AC545191 /* background.jpg in Resources */,
 				3F8A2C91B4E56D709A1B2C3D /* app_icon.png in Resources */,
 				A74D3F0F546C24E1AD1BFE96 /* Assets.xcassets in Resources */,
+				BB110010CC220010DD330010 /* Visuals in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -336,6 +375,15 @@
 				AA110004BB220004CC330004 /* AcademicPlaybookView.swift in Sources */,
 				AA110005BB220005CC330005 /* AcademicDrillView.swift in Sources */,
 				AA110006BB220006CC330006 /* AcademicComposerView.swift in Sources */,
+				BB110001CC220001DD330001 /* VisualAtlasModels.swift in Sources */,
+				BB110002CC220002DD330002 /* VisualAtlasStore.swift in Sources */,
+				BB110003CC220003DD330003 /* VisualAssetLoader.swift in Sources */,
+				BB110004CC220004DD330004 /* AtlasTabView.swift in Sources */,
+				BB110005CC220005DD330005 /* AtlasScenesView.swift in Sources */,
+				BB110006CC220006DD330006 /* AtlasForcesView.swift in Sources */,
+				BB110007CC220007DD330007 /* ForceDiagramCanvasView.swift in Sources */,
+				BB110008CC220008DD330008 /* AtlasStoryboardsView.swift in Sources */,
+				BB110009CC220009DD330009 /* VisualReflexSprintModal.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

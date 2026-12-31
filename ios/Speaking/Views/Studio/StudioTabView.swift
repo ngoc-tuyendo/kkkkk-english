@@ -29,7 +29,7 @@ public struct StudioTabView: View {
         let current = engine.currentItem(from: dataset)
 
         VStack(spacing: 0) {
-            headerBar(poolCount: pool.count)
+            headerBar(dataset: dataset)
             filterStrips(dataset: dataset)
 
             ResettableScrollView(trigger: "\(engine.mode.rawValue)-\(engine.startVerb?.rawValue ?? "all")-\(engine.logicFilter?.rawValue ?? "all")-\(engine.tierFilter ?? 0)") {
@@ -61,22 +61,28 @@ public struct StudioTabView: View {
 
     // MARK: - Header & Mode Switcher
 
-    private func headerBar(poolCount: Int) -> some View {
-        FrostedHeaderBar {
+    private func headerBar(dataset: MergedDataset) -> some View {
+        let progress = engine.masteryProgress(
+            for: engine.mode,
+            in: dataset,
+            studioMasteredIds: repository.studioMasteredIds
+        )
+
+        return FrostedHeaderBar {
             VStack(spacing: 10) {
                 HStack(spacing: 10) {
                     Text("Studio")
                         .font(AppTheme.FontStyle.pageTitle)
                         .foregroundStyle(AppTheme.textPrimary)
 
-                    if poolCount > 0 {
-                        Text("\(min(engine.currentIndex + 1, poolCount)) / \(poolCount)")
-                            .font(.system(size: 11.5, weight: .bold).monospacedDigit())
-                            .foregroundStyle(AppTheme.textMuted)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
-                            .background(Capsule().fill(AppTheme.subtleBg))
-                    }
+                    HeaderProgressBadge(
+                        mastered: progress.mastered,
+                        total: progress.total
+                    )
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Studio \(engine.mode == .twoStop ? "2-Stop" : "3-Stop") progress")
+                    .accessibilityValue("\(progress.mastered) of \(progress.total) mastered")
+                    .help("\(progress.mastered) of \(progress.total) flows mastered")
 
                     Spacer()
 
@@ -164,15 +170,37 @@ public struct StudioTabView: View {
     // MARK: - Focus Stage (Pipeline + Active Recall Sentence + Controls)
 
     private func focusStage(item: StudioCardItem, poolCount: Int, dataset: MergedDataset) -> some View {
-        VStack(spacing: 14) {
+        let isFlowMastered = repository.isStudioMastered(item.id)
+
+        return VStack(spacing: 14) {
             // 1. Story Pipeline Nodes
             VStack(alignment: .leading, spacing: 10) {
-                HStack {
+                HStack(spacing: 8) {
                     Text(item.title)
                         .font(AppTheme.FontStyle.cardTitle)
                         .foregroundStyle(AppTheme.textPrimary)
                         .lineLimit(2)
-                    Spacer()
+                        .frame(maxWidth: .infinity, alignment: .leading)
+
+                    if poolCount > 0 {
+                        Text("\(min(engine.currentIndex + 1, poolCount))/\(poolCount)")
+                            .font(.system(size: 10.5, weight: .bold).monospacedDigit())
+                            .foregroundStyle(AppTheme.textMuted)
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 3)
+                            .background(Capsule().fill(AppTheme.subtleBg))
+                    }
+
+                    MasteredToggleButton(
+                        isMastered: isFlowMastered,
+                        label: isFlowMastered ? "Unmark flow mastered" : "Mark flow mastered",
+                        size: 32
+                    ) {
+                        withAnimation(AppTheme.Motion.quick) {
+                            repository.toggleStudioMastered(item.id)
+                        }
+                    }
+
                     IconActionButton(
                         systemName: engine.isHideMode ? "eye.slash" : "eye",
                         label: engine.isHideMode ? "Recall" : "Open",
@@ -209,7 +237,7 @@ public struct StudioTabView: View {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: AppTheme.Radius.lg, style: .continuous)
-                    .stroke(AppTheme.border, lineWidth: 1)
+                    .stroke(isFlowMastered ? DomainPalette.emerald.border : AppTheme.border, lineWidth: 1)
             )
 
             // 2. Active Recall Sentence Card

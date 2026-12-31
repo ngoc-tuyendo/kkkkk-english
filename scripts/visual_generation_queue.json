@@ -1,0 +1,421 @@
+{
+  "meta": {
+    "totalPhrases": 195,
+    "sceneBatchesRemaining": 5,
+    "scenesRemainingCount": 20,
+    "storyboardsRemainingCount": 57
+  },
+  "sceneBatches": [
+    {
+      "batch": "S1",
+      "pack": "expansion",
+      "label": "Expansion Pack — 32/32 chunks (PUT · GIVE · KEEP · TURN · PICK · LOOK)",
+      "scenes": [
+        {
+          "id": "scene-exp-home-controls",
+          "title": "Home Controls & Tidying",
+          "imageName": "scene_exp_home_controls",
+          "palette": "indigo",
+          "phraseIds": [
+            "put-on",
+            "put-down",
+            "put-away",
+            "put-together",
+            "turn-on",
+            "turn-off",
+            "turn-up-volume",
+            "turn-down-volume"
+          ]
+        },
+        {
+          "id": "scene-exp-errands-rides",
+          "title": "Errands, Rides & Lending a Hand",
+          "imageName": "scene_exp_errands_rides",
+          "palette": "amber",
+          "phraseIds": [
+            "give-a-hand",
+            "give-a-ride",
+            "give-a-call",
+            "give-back",
+            "pick-up-sb",
+            "pick-up-sth",
+            "pick-out",
+            "look-after"
+          ]
+        },
+        {
+          "id": "scene-exp-habits-grit",
+          "title": "Habits, Patience & Twists",
+          "imageName": "scene_exp_habits_grit",
+          "palette": "emerald",
+          "phraseIds": [
+            "put-off",
+            "put-up-with",
+            "give-up",
+            "give-in",
+            "keep-going",
+            "keep-up-with",
+            "turn-up-arrive",
+            "turn-out"
+          ]
+        },
+        {
+          "id": "scene-exp-connect-search",
+          "title": "Searching, Secrets & Looking Ahead",
+          "imageName": "scene_exp_connect_search",
+          "palette": "violet",
+          "phraseIds": [
+            "keep-in-touch",
+            "keep-an-eye-on",
+            "keep-a-promise",
+            "keep-to-oneself",
+            "pick-up-skill",
+            "look-for",
+            "look-up",
+            "look-forward-to"
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "S2",
+      "pack": "seed",
+      "label": "Seed Work, Review, Decisions & Projects (31 chunks)",
+      "scenes": [
+        {
+          "id": "scene-seed-work-sprint",
+          "title": "Project Kickoff & Ownership",
+          "imageName": "scene_seed_work_sprint",
+          "palette": "blue",
+          "phraseIds": [
+            "get-right-on-it",
+            "take-action",
+            "take-on",
+            "take-over",
+            "take-responsibility",
+            "make-progress",
+            "have-a-hard-time",
+            "go-ahead-with"
+          ]
+        },
+        {
+          "id": "scene-seed-review-desk",
+          "title": "Deep Review & Weighing Options",
+          "imageName": "scene_seed_review_desk",
+          "palette": "violet",
+          "phraseIds": [
+            "have-a-look",
+            "take-a-look",
+            "go-through-documents",
+            "take-into-account",
+            "take-into-consideration",
+            "make-sure",
+            "go-with-option",
+            "come-to-a-decision"
+          ]
+        },
+        {
+          "id": "scene-seed-idea-spark",
+          "title": "Brainstorming & Clarity",
+          "imageName": "scene_seed_idea_spark",
+          "palette": "orange",
+          "phraseIds": [
+            "have-no-idea",
+            "have-a-feeling",
+            "come-up-with",
+            "come-to-mind",
+            "have-sth-in-mind",
+            "make-a-decision",
+            "make-a-suggestion",
+            "make-it-clear"
+          ]
+        },
+        {
+          "id": "scene-seed-schedule-pace",
+          "title": "Plans, Priorities & Pacing",
+          "imageName": "scene_seed_schedule_pace",
+          "palette": "teal",
+          "phraseIds": [
+            "take-your-time",
+            "take-a-lot-of-time",
+            "make-plans",
+            "make-a-point",
+            "come-first",
+            "go-with-the-flow",
+            "have-no-choice"
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "S3",
+      "pack": "seed",
+      "label": "Seed Empathy, Trust, Mistakes & Friendship (30 chunks)",
+      "scenes": [
+        {
+          "id": "scene-seed-empathy-talk",
+          "title": "Honest Feedback & Empathy",
+          "imageName": "scene_seed_empathy_talk",
+          "palette": "teal",
+          "phraseIds": [
+            "get-it",
+            "dont-get-me-wrong",
+            "come-across-as",
+            "have-a-point",
+            "see-where-youre-coming-from",
+            "dont-take-it-personally",
+            "make-sense",
+            "when-it-comes-to"
+          ]
+        },
+        {
+          "id": "scene-seed-trust-repair",
+          "title": "Promises, Excuses & Making Peace",
+          "imageName": "scene_seed_trust_repair",
+          "palette": "rose",
+          "phraseIds": [
+            "make-a-mistake",
+            "make-an-excuse",
+            "make-sth-up",
+            "go-back-on",
+            "take-your-word-for-it",
+            "make-up-for",
+            "make-up-with",
+            "come-through"
+          ]
+        },
+        {
+          "id": "scene-seed-friendship-cafe",
+          "title": "New Friends & Warm Catch-ups",
+          "imageName": "scene_seed_friendship_cafe",
+          "palette": "amber",
+          "phraseIds": [
+            "come-from",
+            "make-friends",
+            "have-in-common",
+            "have-a-chat",
+            "make-sb-feel",
+            "make-a-toast",
+            "take-sb-out"
+          ]
+        },
+        {
+          "id": "scene-seed-neighbor-door",
+          "title": "Drop-Ins, Invites & Farewells",
+          "imageName": "scene_seed_neighbor_door",
+          "palette": "emerald",
+          "phraseIds": [
+            "come-in",
+            "come-by",
+            "come-along",
+            "get-in-touch-with",
+            "get-back-to",
+            "hows-it-going",
+            "take-care"
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "S4",
+      "pack": "seed",
+      "label": "Seed Shopping, Transit, Travel & Home Services (30 chunks)",
+      "scenes": [
+        {
+          "id": "scene-seed-transit-return",
+          "title": "Station Exits & Returning Home",
+          "imageName": "scene_seed_transit_return",
+          "palette": "blue",
+          "phraseIds": [
+            "get-off",
+            "get-out-of",
+            "get-to-place",
+            "go-back",
+            "come-back",
+            "go-home-away",
+            "go-off",
+            "go-v-ing"
+          ]
+        },
+        {
+          "id": "scene-seed-market-finds",
+          "title": "Street Market & Lucky Finds",
+          "imageName": "scene_seed_market_finds",
+          "palette": "orange",
+          "phraseIds": [
+            "come-out",
+            "come-across",
+            "come-in-handy",
+            "do-you-take",
+            "ill-take-it",
+            "take-sth-back",
+            "go-down",
+            "go-up"
+          ]
+        },
+        {
+          "id": "scene-seed-home-services",
+          "title": "Chores, Care & Errand Help",
+          "imageName": "scene_seed_home_services",
+          "palette": "violet",
+          "phraseIds": [
+            "make-a-mess",
+            "have-sth-done",
+            "take-care-of",
+            "go-out-of-ones-way",
+            "make-a-living",
+            "make-the-most-of",
+            "take-advantage-of"
+          ]
+        },
+        {
+          "id": "scene-seed-rest-recovery",
+          "title": "Burnout, Rest & Bouncing Back",
+          "imageName": "scene_seed_rest_recovery",
+          "palette": "emerald",
+          "phraseIds": [
+            "get-tired-sick-worse",
+            "have-a-rough-day",
+            "go-without",
+            "take-a-day-off",
+            "take-it-easy",
+            "get-over",
+            "go-well"
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "S5",
+      "pack": "seed",
+      "label": "Seed Skills, Bold Leaps, Emotions & Logic (30 chunks)",
+      "scenes": [
+        {
+          "id": "scene-seed-skill-studio",
+          "title": "Hobbies, Practice & Mastery",
+          "imageName": "scene_seed_skill_studio",
+          "palette": "indigo",
+          "phraseIds": [
+            "take-up",
+            "get-into",
+            "get-used-to",
+            "get-the-hang-of",
+            "get-better-at",
+            "make-an-effort",
+            "come-true"
+          ]
+        },
+        {
+          "id": "scene-seed-bold-leap",
+          "title": "Chances, Risks & Big Impact",
+          "imageName": "scene_seed_bold_leap",
+          "palette": "orange",
+          "phraseIds": [
+            "have-a-chance",
+            "have-a-go",
+            "take-a-chance",
+            "go-for",
+            "make-a-difference",
+            "have-a-big-impact",
+            "take-for-granted",
+            "come-close"
+          ]
+        },
+        {
+          "id": "scene-seed-emotion-storm",
+          "title": "Tension, Stage Fright & Limits",
+          "imageName": "scene_seed_emotion_storm",
+          "palette": "rose",
+          "phraseIds": [
+            "get-annoyed",
+            "take-offense",
+            "make-a-big-deal",
+            "go-blank",
+            "go-crazy",
+            "go-on",
+            "have-had-enough",
+            "have-mixed-feelings"
+          ]
+        },
+        {
+          "id": "scene-seed-logic-links",
+          "title": "Clues, Core Points & Signals",
+          "imageName": "scene_seed_logic_links",
+          "palette": "blue",
+          "phraseIds": [
+            "take-a-guess",
+            "come-to-think-of-it",
+            "come-down-to",
+            "have-nothing-to-do-with",
+            "have-something-to-do-with",
+            "go-ahead",
+            "come-on"
+          ]
+        }
+      ]
+    }
+  ],
+  "storyboardQueue": {
+    "expansionChains": [
+      "chain-exp-morning-run",
+      "chain-exp-weekend-cat-sitter",
+      "chain-exp-language-club",
+      "chain-exp-cozy-dinner-prep",
+      "chain-exp-tidy-before-leaving",
+      "chain-exp-keep-in-touch-trip",
+      "chain-exp-rainy-pickup",
+      "chain-exp-kitchen-help",
+      "chain-exp-music-compromise",
+      "chain-exp-book-return",
+      "chain-exp-reunion-arrive",
+      "chain-exp-secret-surprise",
+      "chain-exp-promise-kept"
+    ],
+    "seedChains": [
+      "chain-come-urgent-reschedule",
+      "chain-come-language-habit",
+      "chain-get-report-reward",
+      "chain-get-habit-mastery",
+      "chain-go-review-launch",
+      "chain-go-blank-stage",
+      "chain-have-second-thoughts-go",
+      "chain-have-point-feedback",
+      "chain-make-sure-train",
+      "chain-make-effort-fluent",
+      "chain-take-time-home",
+      "chain-take-granted-first",
+      "chain-go-alarm-morning",
+      "chain-go-milk-rush",
+      "chain-get-taxi-airport",
+      "chain-get-station-door",
+      "chain-get-dropby-fun",
+      "chain-get-drive-swap",
+      "chain-go-tired-rest",
+      "chain-take-hobby-click",
+      "chain-get-podcast-habit",
+      "chain-get-inbox-notes",
+      "chain-get-freelance-start",
+      "chain-have-rough-kindness",
+      "chain-come-shop-checkout",
+      "chain-take-repair-return",
+      "chain-take-return-decide",
+      "chain-have-hunch-guess",
+      "chain-have-menu-pick",
+      "chain-have-mixed-core",
+      "chain-come-tone-soften",
+      "chain-take-offense-mend",
+      "chain-get-annoyed-viral",
+      "chain-go-noise-action",
+      "chain-go-promise-makeup",
+      "chain-make-rumor-trust",
+      "chain-have-link-price",
+      "chain-come-background-friends",
+      "chain-get-reconnect-meet",
+      "chain-come-join-toast",
+      "chain-have-trip-joy",
+      "chain-come-warm-farewell",
+      "chain-come-encourage-treat",
+      "chain-have-time-getaway"
+    ]
+  }
+}

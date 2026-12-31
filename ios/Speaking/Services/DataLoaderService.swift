@@ -14,6 +14,9 @@ public struct MergedDataset: Sendable {
     public let academicGroupMap: [String: AcademicChunkGroup]
     public let academicChunkMap: [String: AcademicChunk]
     public let academicFormulaMap: [String: AcademicFormula]
+    public let visuals: VisualAtlasPack
+    public let chainMap: [String: StoryChain]
+    public let enCueByPhraseId: [String: String]
     public let laneIdsByPhrase: [String: [String]]
 
     public init(
@@ -25,6 +28,7 @@ public struct MergedDataset: Sendable {
         chains: [StoryChain],
         axes: [NuanceAxis] = [],
         academic: AcademicPack = .empty,
+        visuals: VisualAtlasPack = .empty,
         laneIdsByPhrase: [String: [String]]
     ) {
         self.verbs = verbs
@@ -38,6 +42,21 @@ public struct MergedDataset: Sendable {
         self.academicGroupMap = Dictionary(uniqueKeysWithValues: academic.groups.map { ($0.id, $0) })
         self.academicChunkMap = Dictionary(uniqueKeysWithValues: academic.chunks.map { ($0.id, $0) })
         self.academicFormulaMap = Dictionary(uniqueKeysWithValues: academic.formulas.map { ($0.id, $0) })
+        self.visuals = visuals
+        self.chainMap = Dictionary(uniqueKeysWithValues: chains.map { ($0.id, $0) })
+
+        var cueMap: [String: String] = visuals.phraseCues ?? [:]
+        for scene in visuals.scenes {
+            for hs in scene.hotspots where cueMap[hs.phraseId] == nil {
+                cueMap[hs.phraseId] = hs.enCue
+            }
+        }
+        for board in visuals.forceBoards {
+            for item in board.items where cueMap[item.phraseId] == nil {
+                cueMap[item.phraseId] = item.enCue
+            }
+        }
+        self.enCueByPhraseId = cueMap
         self.laneIdsByPhrase = laneIdsByPhrase
     }
 }
@@ -157,6 +176,16 @@ public enum DataLoaderService {
         var acPresetOrder: [String] = []
         var acPresetMap: [String: AcademicDomainPreset] = [:]
 
+        var visPhysicsOrder: [VerbID] = []
+        var visPhysicsMap: [VerbID: VerbPhysicsCard] = [:]
+        var visSceneOrder: [String] = []
+        var visSceneMap: [String: IllustratedScene] = [:]
+        var visBoardOrder: [String] = []
+        var visBoardMap: [String: ForceDiagramBoard] = [:]
+        var visStoryOrder: [String] = []
+        var visStoryMap: [String: VisualStoryboard] = [:]
+        var visPhraseCues: [String: String] = [:]
+
         for pack in allPacks {
             for v in pack.verbs ?? [] {
                 registerVerb(v)
@@ -215,6 +244,29 @@ public enum DataLoaderService {
                     acPresetMap[pre.id] = pre
                 }
             }
+            if let vis = pack.visuals {
+                for vp in vis.verbPhysics {
+                    if visPhysicsMap[vp.verb] == nil { visPhysicsOrder.append(vp.verb) }
+                    visPhysicsMap[vp.verb] = vp
+                }
+                for sc in vis.scenes {
+                    if visSceneMap[sc.id] == nil { visSceneOrder.append(sc.id) }
+                    visSceneMap[sc.id] = sc
+                }
+                for bd in vis.forceBoards {
+                    if visBoardMap[bd.id] == nil { visBoardOrder.append(bd.id) }
+                    visBoardMap[bd.id] = bd
+                }
+                for sb in vis.storyboards {
+                    if visStoryMap[sb.id] == nil { visStoryOrder.append(sb.id) }
+                    visStoryMap[sb.id] = sb
+                }
+                if let cues = vis.phraseCues {
+                    for (k, v) in cues {
+                        visPhraseCues[k] = v
+                    }
+                }
+            }
         }
 
         let verbs = verbOrder.compactMap { verbMap[$0] }
@@ -229,6 +281,14 @@ public enum DataLoaderService {
             qaPrompts: acPromptOrder.compactMap { acPromptMap[$0] },
             flowSprints: acSprintOrder.compactMap { acSprintMap[$0] },
             domainPresets: acPresetOrder.compactMap { acPresetMap[$0] }
+        )
+
+        let visuals = VisualAtlasPack(
+            verbPhysics: visPhysicsOrder.compactMap { visPhysicsMap[$0] },
+            scenes: visSceneOrder.compactMap { visSceneMap[$0] },
+            forceBoards: visBoardOrder.compactMap { visBoardMap[$0] },
+            storyboards: visStoryOrder.compactMap { visStoryMap[$0] },
+            phraseCues: visPhraseCues.isEmpty ? nil : visPhraseCues
         )
 
         var laneIdsByPhrase: [String: [String]] = [:]
@@ -247,6 +307,7 @@ public enum DataLoaderService {
             chains: chains,
             axes: axes,
             academic: academic,
+            visuals: visuals,
             laneIdsByPhrase: laneIdsByPhrase
         )
     }

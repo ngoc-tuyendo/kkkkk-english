@@ -900,6 +900,146 @@
       ],
       "fullEn": "Anyway, let's keep in touch while you're away—feel free to give me a call anytime, because I'm really looking forward to hearing about your trip!",
       "fullVi": "Thôi nhé, đi xa nhớ giữ liên lạc nha — cứ thoải mái gọi cho mình bất cứ lúc nào, vì mình mong chờ nghe kể về chuyến đi lắm đấy!"
+    },
+    {
+      "id": "chain-exp-rainy-pickup",
+      "title": "Khoác áo mưa đi đón bạn rồi bật đèn ấm trong nhà",
+      "nodeIds": [
+        "put-on",
+        "pick-up-sb",
+        "turn-on"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "put on",
+        "pick you up",
+        "turn on"
+      ],
+      "fullEn": "Let me put on my raincoat right now so I can pick you up at the station, and when we're back we'll turn on the heater.",
+      "fullVi": "Để mình mặc áo mưa ngay rồi ra ga đón cậu, về tới nhà mình bật máy sưởi cho ấm nhé."
+    },
+    {
+      "id": "chain-exp-kitchen-help",
+      "title": "Đặt túi xuống giúp một tay rồi để mắt trông nồi súp",
+      "nodeIds": [
+        "put-down",
+        "give-a-hand",
+        "keep-an-eye-on"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "put down",
+        "give me a hand",
+        "keep an eye on"
+      ],
+      "fullEn": "Just put down your bag by the table, give me a hand chopping carrots, and keep an eye on the soup while I grab plates.",
+      "fullVi": "Cứ đặt túi xuống cạnh bàn đi, phụ mình một tay cắt cà rốt rồi để mắt trông nồi súp lúc mình lấy đĩa nhé."
+    },
+    {
+      "id": "chain-exp-music-compromise",
+      "title": "Hết chịu nổi tiếng ồn nên nhờ vặn nhỏ loa và bạn vui vẻ đồng ý",
+      "nodeIds": [
+        "put-up-with",
+        "turn-down-volume",
+        "give-in"
+      ],
+      "links": [
+        "problem-solution",
+        "cause-result"
+      ],
+      "spans": [
+        "put up with",
+        "turn down",
+        "gave in"
+      ],
+      "fullEn": "I couldn't put up with the loud bass anymore, so I asked my brother to turn down the speaker and he finally gave in with a grin.",
+      "fullVi": "Mình không chịu nổi tiếng loa ầm nữa nên bảo em trai vặn nhỏ lại, cuối cùng cậu ấy cũng cười nhượng bộ."
+    },
+    {
+      "id": "chain-exp-book-return",
+      "title": "Tra địa chỉ tiệm sách, chọn quà sinh nhật rồi nhớ trả sách mượn",
+      "nodeIds": [
+        "look-up",
+        "pick-out",
+        "give-back"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "looked up",
+        "pick out",
+        "give back"
+      ],
+      "fullEn": "I looked up the bookstore hours so we could pick out a birthday gift and finally give back the novel I borrowed last month.",
+      "fullVi": "Mình tra giờ mở cửa hiệu sách để tụi mình chọn quà sinh nhật và tiện thể trả lại cuốn tiểu thuyết mượn tháng trước."
+    },
+    {
+      "id": "chain-exp-reunion-arrive",
+      "title": "Giữ lời hứa dù bận rộn và xuất hiện đúng giờ ở buổi họp mặt",
+      "nodeIds": [
+        "turn-up-arrive",
+        "keep-up-with",
+        "give-a-hand"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "turned up",
+        "keep up with",
+        "gave us a hand"
+      ],
+      "fullEn": "My old friend turned up right as the race began, helped me keep up with the pace, and gave us a hand packing gear afterward.",
+      "fullVi": "Cậu bạn cũ xuất hiện đúng lúc giải chạy bắt đầu, kéo mình theo kịp nhịp chạy rồi còn phụ thu dọn đồ sau đó."
+    },
+    {
+      "id": "chain-exp-secret-surprise",
+      "title": "Giữ kín bí mật, giữ đúng lời hứa rồi xuất hiện bất ngờ",
+      "nodeIds": [
+        "keep-to-oneself",
+        "pick-out",
+        "turn-up-arrive"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "kept the plan to myself",
+        "picked out",
+        "turned up"
+      ],
+      "fullEn": "I kept the plan to myself all week, picked out her favorite bakery cake, and turned up at her door to surprise her.",
+      "fullVi": "Mình giữ kín kế hoạch suốt cả tuần, chọn đúng chiếc bánh cô ấy thích nhất rồi bất ngờ xuất hiện trước cửa."
+    },
+    {
+      "id": "chain-exp-promise-kept",
+      "title": "Giữ lời hứa trả lại máy ảnh sớm và hóa ra bạn cũng đang cần gấp",
+      "nodeIds": [
+        "keep-a-promise",
+        "give-back",
+        "turn-out"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "kept my promise",
+        "give back",
+        "turned out"
+      ],
+      "fullEn": "I kept my promise to give back his camera before noon, and it turned out he needed it for an afternoon shoot.",
+      "fullVi": "Mình giữ đúng lời hứa trả lại máy ảnh cho cậu ấy trước trưa, hóa ra buổi chiều cậu ấy cũng đang cần đi chụp gấp."
     }
   ],
   "axes": [
@@ -1055,5 +1195,381 @@
         }
       ]
     }
-  ]
+  ],
+  "visuals": {
+    "verbPhysics": [
+      {
+        "verb": "PUT",
+        "archetypeEn": "Place & Set",
+        "archetypeVi": "Đặt vào vị trí / Gắn cố định",
+        "mentalRuleEn": "Set an object, layer, or task firmly into a physical or mental spot.",
+        "mentalRuleVi": "Đặt vật, lớp áo hoặc lịch việc vào đúng một vị trí cố định.",
+        "motionKind": "place-set",
+        "featuredPhraseIds": [
+          "put-on",
+          "put-away",
+          "put-off",
+          "put-together"
+        ]
+      },
+      {
+        "verb": "GIVE",
+        "archetypeEn": "Hand Over & Release",
+        "archetypeVi": "Trao ra ngoài / Buông nhả",
+        "mentalRuleEn": "Transfer help, rides, or calls outward — or release resistance and let go.",
+        "mentalRuleVi": "Trao sự giúp đỡ / cuộc gọi sang người khác, hoặc buông tay nhượng bộ.",
+        "motionKind": "hand-over",
+        "featuredPhraseIds": [
+          "give-a-hand",
+          "give-a-ride",
+          "give-up",
+          "give-back"
+        ]
+      },
+      {
+        "verb": "KEEP",
+        "archetypeEn": "Hold & Sustain",
+        "archetypeVi": "Duy trì bền bỉ không đứt nhịp",
+        "mentalRuleEn": "Maintain a steady loop — keep momentum, contact, promises, or watchful eyes unbroken.",
+        "mentalRuleVi": "Giữ vòng lặp ổn định: giữ nhịp tiến, giữ liên lạc, giữ lời và để mắt trông.",
+        "motionKind": "sustain-loop",
+        "featuredPhraseIds": [
+          "keep-going",
+          "keep-in-touch",
+          "keep-up-with",
+          "keep-a-promise"
+        ]
+      },
+      {
+        "verb": "TURN",
+        "archetypeEn": "Pivot & Flip",
+        "archetypeVi": "Xoay trục / Bật tắt / Đổi chiều",
+        "mentalRuleEn": "Flip a switch, twist a dial up/down, or pivot unexpectedly into a surprise result.",
+        "mentalRuleVi": "Bật/tắt công tắc, vặn nút tăng/giảm hoặc bẻ ngoặt sang kết quả bất ngờ.",
+        "motionKind": "pivot-flip",
+        "featuredPhraseIds": [
+          "turn-on",
+          "turn-off",
+          "turn-up-volume",
+          "turn-out"
+        ]
+      },
+      {
+        "verb": "PICK",
+        "archetypeEn": "Pluck & Lift",
+        "archetypeVi": "Nhặt lên / Chọn nổi bật / Ghé lấy",
+        "mentalRuleEn": "Pluck one clear target out of a set, scoop someone up by car, or absorb a skill naturally.",
+        "mentalRuleVi": "Chọn lọc ra 1 điểm sáng, ghé đón/mua nhanh hoặc hút kỹ năng một cách tự nhiên.",
+        "motionKind": "pluck-select",
+        "featuredPhraseIds": [
+          "pick-up-sb",
+          "pick-up-sth",
+          "pick-out",
+          "pick-up-skill"
+        ]
+      },
+      {
+        "verb": "LOOK",
+        "archetypeEn": "Aim & Focus",
+        "archetypeVi": "Chiếu tia nhìn & Tập trung tìm kiếm",
+        "mentalRuleEn": "Direct your gaze intentionally — search around, dig up facts, watch over, or gaze ahead.",
+        "mentalRuleVi": "Hướng ánh nhìn có chủ đích: tìm kiếm, tra cứu, chăm nom hoặc hướng mắt chờ đợi.",
+        "motionKind": "beam-focus",
+        "featuredPhraseIds": [
+          "look-for",
+          "look-up",
+          "look-after",
+          "look-forward-to"
+        ]
+      }
+    ],
+    "scenes": [],
+    "forceBoards": [
+      {
+        "id": "fb-exp-put-placement",
+        "title": "PUT: Place, Tidy & Postpone",
+        "subtitleEn": "Wearing on, setting down, storing away, building, delaying, and enduring",
+        "subtitleVi": "Mặc vào, đặt xuống, cất gọn, lắp ghép, dời lịch và chịu đựng",
+        "leftAnchorEn": "Set & Build",
+        "rightAnchorEn": "Delay & Endure",
+        "items": [
+          {
+            "phraseId": "put-on",
+            "diagramKind": "drape-layer-on",
+            "shortLabelEn": "Place layer on",
+            "enCue": "Slip on a jacket, shoes, or start music playing",
+            "microContrastEn": "Action of placing clothes ON (vs 'wear' state)."
+          },
+          {
+            "phraseId": "put-down",
+            "diagramKind": "place-down-pad",
+            "shortLabelEn": "Set firmly down",
+            "enCue": "Rest a heavy bag or phone onto the table",
+            "microContrastEn": "Downward placement onto a surface."
+          },
+          {
+            "phraseId": "put-away",
+            "diagramKind": "tuck-into-drawer",
+            "shortLabelEn": "Tuck back in place",
+            "enCue": "Store clean dishes or phone neatly back out of sight",
+            "microContrastEn": "Returns items to their proper storage home."
+          },
+          {
+            "phraseId": "put-together",
+            "diagramKind": "snap-pieces-together",
+            "shortLabelEn": "Assemble parts",
+            "enCue": "Combine ingredients or slides into a finished whole",
+            "microContrastEn": "Brings loose parts TOGETHER into one piece."
+          },
+          {
+            "phraseId": "put-off",
+            "diagramKind": "push-later-clock",
+            "shortLabelEn": "Push off to later",
+            "enCue": "Procrastinate and delay a task until another day",
+            "microContrastEn": "Trap: takes +V-ing (put off calling)."
+          },
+          {
+            "phraseId": "put-up-with",
+            "diagramKind": "endure-heavy-waves",
+            "shortLabelEn": "Stand under noise",
+            "enCue": "Tolerate annoying construction or delays without exploding",
+            "microContrastEn": "Holding steady despite ongoing irritation."
+          }
+        ]
+      },
+      {
+        "id": "fb-exp-turn-controls",
+        "title": "TURN: Switches, Dials & Twists",
+        "subtitleEn": "Powering on/off, adjusting volume, turning down offers, and surprise twists",
+        "subtitleVi": "Bật/tắt thiết bị, vặn tăng/giảm, từ chối và bước ngoặt bất ngờ",
+        "leftAnchorEn": "Flip & Dial",
+        "rightAnchorEn": "Appear & Twist",
+        "items": [
+          {
+            "phraseId": "turn-on",
+            "diagramKind": "switch-flip-on",
+            "shortLabelEn": "Flip power ON",
+            "enCue": "Start lights, AC, or TV with a switch",
+            "microContrastEn": "Always TURN ON devices (never 'open the light')."
+          },
+          {
+            "phraseId": "turn-off",
+            "diagramKind": "switch-flip-off",
+            "shortLabelEn": "Flip power OFF",
+            "enCue": "Shut down lights, stove, or phone completely",
+            "microContrastEn": "Always TURN OFF devices (never 'close the TV')."
+          },
+          {
+            "phraseId": "turn-up-volume",
+            "diagramKind": "dial-boost-up",
+            "shortLabelEn": "Twist dial higher",
+            "enCue": "Boost music volume or room heat upward",
+            "microContrastEn": "Clockwise dial boost UP."
+          },
+          {
+            "phraseId": "turn-down-volume",
+            "diagramKind": "dial-lower-down",
+            "shortLabelEn": "Lower or decline",
+            "enCue": "Soften loud sound — or politely decline a job offer",
+            "microContrastEn": "Dialing DOWN also rejects an invitation/offer."
+          },
+          {
+            "phraseId": "turn-up-arrive",
+            "diagramKind": "sudden-spike",
+            "shortLabelEn": "Pop into view",
+            "enCue": "Missing keys show up or a guest arrives unexpectedly",
+            "microContrastEn": "Intransitive — appears right where you didn't expect."
+          },
+          {
+            "phraseId": "turn-out",
+            "diagramKind": "twist-reveal-flip",
+            "shortLabelEn": "Twist into outcome",
+            "enCue": "Unexpected final result revealed in the end",
+            "microContrastEn": "Natural frame for surprising conclusions."
+          }
+        ]
+      },
+      {
+        "id": "fb-exp-give-exchange",
+        "title": "GIVE: Help, Rides & Letting Go",
+        "subtitleEn": "Offering help, rides, calls, returning borrowed gear, yielding, or quitting",
+        "subtitleVi": "Giúp tay, cho đi nhờ, gọi điện, trả đồ, nhượng bộ và bỏ cuộc",
+        "leftAnchorEn": "Offer Outward",
+        "rightAnchorEn": "Yield / Release",
+        "items": [
+          {
+            "phraseId": "give-a-hand",
+            "diagramKind": "lend-helping-arc",
+            "shortLabelEn": "Extend helping arc",
+            "enCue": "Pitch in physically to help carry or finish a task",
+            "microContrastEn": "Warm casual alternative to 'help me'."
+          },
+          {
+            "phraseId": "give-a-ride",
+            "diagramKind": "car-pickup-arc",
+            "shortLabelEn": "Offer car lift",
+            "enCue": "Drive a friend to the station or home in your car",
+            "microContrastEn": "You drive them (vs 'pick up' = go fetch them)."
+          },
+          {
+            "phraseId": "give-a-call",
+            "diagramKind": "ring-signal-wave",
+            "shortLabelEn": "Send phone ring",
+            "enCue": "Phone someone quickly when you land or get free",
+            "microContrastEn": "Warmer everyday flow than plain 'call me'."
+          },
+          {
+            "phraseId": "give-back",
+            "diagramKind": "reverse-item-return",
+            "shortLabelEn": "Hand borrowed back",
+            "enCue": "Return a borrowed book or charger to its owner",
+            "microContrastEn": "Owner-focused return (vs 'take back' to a shop)."
+          },
+          {
+            "phraseId": "give-in",
+            "diagramKind": "bend-yield-wall",
+            "shortLabelEn": "Bend & yield",
+            "enCue": "Stop resisting and finally agree to persuasion or craving",
+            "microContrastEn": "Surrenders to pressure — unlike quitting a goal."
+          },
+          {
+            "phraseId": "give-up",
+            "diagramKind": "release-drop-flag",
+            "shortLabelEn": "Drop & quit",
+            "enCue": "Stop trying a hard habit or quit smoking altogether",
+            "microContrastEn": "Trap: takes +V-ing (give up trying)."
+          }
+        ]
+      },
+      {
+        "id": "fb-exp-keep-sustain",
+        "title": "KEEP: Rhythm, Bonds & Guard",
+        "subtitleEn": "Unbroken forward loops, matching pace, staying close, and guarding trust",
+        "subtitleVi": "Tiếp tục bền bỉ, theo kịp nhịp, giữ liên lạc, giữ lời và giữ bí mật",
+        "leftAnchorEn": "Keep Moving",
+        "rightAnchorEn": "Hold Guarded",
+        "items": [
+          {
+            "phraseId": "keep-going",
+            "diagramKind": "pace-sync-runners",
+            "shortLabelEn": "Unbroken motion",
+            "enCue": "Stay in motion without stopping when it gets tough",
+            "microContrastEn": "Trap: KEEP + V-ing (keep practicing)."
+          },
+          {
+            "phraseId": "keep-up-with",
+            "diagramKind": "align-waves",
+            "shortLabelEn": "Match fast pace",
+            "enCue": "Stay level with a fast runner, trend, or busy class",
+            "microContrastEn": "Tracks another moving target at equal speed."
+          },
+          {
+            "phraseId": "keep-in-touch",
+            "diagramKind": "ring-signal-wave",
+            "shortLabelEn": "Keep line alive",
+            "enCue": "Stay warmly connected across distance over time",
+            "microContrastEn": "Maintains contact (vs 'get in touch' to start it)."
+          },
+          {
+            "phraseId": "keep-a-promise",
+            "diagramKind": "locked-vault-dot",
+            "shortLabelEn": "Hold word intact",
+            "enCue": "Honor what you pledged — opposite of 'go back on'",
+            "microContrastEn": "Keeps your spoken vow unbroken."
+          },
+          {
+            "phraseId": "keep-an-eye-on",
+            "diagramKind": "watchful-eye-arc",
+            "shortLabelEn": "Brief watchful beam",
+            "enCue": "Watch a laptop or boiling pot for a couple minutes",
+            "microContrastEn": "Short watch (vs 'look after' for full care)."
+          },
+          {
+            "phraseId": "keep-to-oneself",
+            "diagramKind": "locked-vault-dot",
+            "shortLabelEn": "Seal private inside",
+            "enCue": "Hold a secret quietly without spreading it around",
+            "microContrastEn": "Locks info inside your own private vault."
+          }
+        ]
+      },
+      {
+        "id": "fb-exp-pick-select",
+        "title": "PICK: Fetch, Grab, Choose & Absorb",
+        "subtitleEn": "Picking up friends or groceries, choosing carefully, and soaking up skills",
+        "subtitleVi": "Đón người, ghé mua đồ, chọn lọc kỹ và học lỏm tự nhiên",
+        "leftAnchorEn": "Scoop Up",
+        "rightAnchorEn": "Select & Absorb",
+        "items": [
+          {
+            "phraseId": "pick-up-sb",
+            "diagramKind": "car-pickup-arc",
+            "shortLabelEn": "Scoop friend up",
+            "enCue": "Drive over to fetch someone from the airport or school",
+            "microContrastEn": "Pronoun goes INSIDE: pick YOU up."
+          },
+          {
+            "phraseId": "pick-up-sth",
+            "diagramKind": "swoop-grab-go",
+            "shortLabelEn": "Quick errand grab",
+            "enCue": "Swing by a store on the way home for coffee or milk",
+            "microContrastEn": "Casual quick stop rather than a big shopping trip."
+          },
+          {
+            "phraseId": "pick-out",
+            "diagramKind": "lift-from-cluster",
+            "shortLabelEn": "Select one gem",
+            "enCue": "Carefully choose the best gift or outfit from many",
+            "microContrastEn": "Deliberate selection lifting 1 out of a group."
+          },
+          {
+            "phraseId": "pick-up-skill",
+            "diagramKind": "absorb-air-sparks",
+            "shortLabelEn": "Absorb naturally",
+            "enCue": "Learn slang or a new skill effortlessly through exposure",
+            "microContrastEn": "Natural organic absorption — no textbook grind."
+          }
+        ]
+      },
+      {
+        "id": "fb-exp-look-focus",
+        "title": "LOOK: Search, Lookup, Care & Horizon",
+        "subtitleEn": "Scanning for lost items, checking facts, nurturing, and excited anticipation",
+        "subtitleVi": "Tìm kiếm, tra cứu thông tin, chăm sóc và háo hức mong chờ",
+        "leftAnchorEn": "Scan & Find",
+        "rightAnchorEn": "Care & Look Ahead",
+        "items": [
+          {
+            "phraseId": "look-for",
+            "diagramKind": "search-radar-sweep",
+            "shortLabelEn": "Sweep to find",
+            "enCue": "Actively search around for keys or a new apartment",
+            "microContrastEn": "The searching process (vs 'find' = the result)."
+          },
+          {
+            "phraseId": "look-up",
+            "diagramKind": "focused-lens",
+            "shortLabelEn": "Dig up reference",
+            "enCue": "Search a dictionary or map to verify a specific fact",
+            "microContrastEn": "Targets structured info, never physical lost keys."
+          },
+          {
+            "phraseId": "look-after",
+            "diagramKind": "watchful-eye-arc",
+            "shortLabelEn": "Nurture & guard",
+            "enCue": "Take full caring responsibility for a pet, child, or plant",
+            "microContrastEn": "Deeper ongoing care than 'keep an eye on'."
+          },
+          {
+            "phraseId": "look-forward-to",
+            "diagramKind": "horizon-look-ahead",
+            "shortLabelEn": "Gaze ahead eagerly",
+            "enCue": "Feel genuinely excited counting down to an event",
+            "microContrastEn": "Trap: takes +V-ing (look forward to seeing you)."
+          }
+        ]
+      }
+    ],
+    "storyboards": []
+  }
 }

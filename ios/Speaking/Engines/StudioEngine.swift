@@ -104,6 +104,28 @@ public final class StudioEngine {
         return items[safeIndex]
     }
 
+    public func masteryProgress(
+        for targetMode: StudioMode? = nil,
+        in dataset: MergedDataset,
+        studioMasteredIds: Set<String>
+    ) -> (mastered: Int, total: Int) {
+        let activeMode = targetMode ?? mode
+        let allIds: [String]
+        switch activeMode {
+        case .twoStop:
+            allIds = dataset.phrases.compactMap { phrase in
+                dataset.phraseMap[phrase.example.targetId] != nil ? "2stop-\(phrase.id)" : nil
+            }
+        case .threeStop:
+            allIds = dataset.chains.compactMap { chain in
+                let validCount = chain.nodeIds.reduce(0) { $0 + (dataset.phraseMap[$1] != nil ? 1 : 0) }
+                return validCount == 3 ? chain.id : nil
+            }
+        }
+        let mastered = allIds.reduce(0) { $0 + (studioMasteredIds.contains($1) ? 1 : 0) }
+        return (mastered, allIds.count)
+    }
+
     // MARK: - Shuffle & Active Recall Actions
 
     public func shuffle(in dataset: MergedDataset, tts: TTSService? = nil, reduceMotion: Bool = false) {

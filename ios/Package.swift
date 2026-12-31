@@ -29,7 +29,8 @@ let package = Package(
             resources: [
                 .copy("Resources/seed_data.json"),
                 .copy("Resources/background.jpg"),
-                .copy("Resources/app_icon.png")
+                .copy("Resources/app_icon.png"),
+                .copy("Resources/Visuals")
             ]
         ),
         .executableTarget(

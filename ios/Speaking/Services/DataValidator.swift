@@ -323,7 +323,119 @@ public enum DataValidator {
             validateAcademicPack(academic, errors: &errors)
         }
 
+        // Visual Atlas Pack integrity (optional extension field)
+        if let visuals = pack.visuals {
+            validateVisualAtlasPack(
+                visuals,
+                phraseMap: combinedPhraseMap,
+                chainIds: seenChainIds,
+                errors: &errors
+            )
+        }
+
         return DataValidationReport(errors: errors, warnings: warnings)
+    }
+
+    private static func validateVisualAtlasPack(
+        _ visuals: VisualAtlasPack,
+        phraseMap: [String: PhraseItem],
+        chainIds: Set<String>,
+        errors: inout [String]
+    ) {
+        var seenPhysicsVerbs = Set<VerbID>()
+        for vp in visuals.verbPhysics {
+            if !seenPhysicsVerbs.insert(vp.verb).inserted {
+                errors.append("[Rule 2] Duplicate verbPhysics verb '\(vp.verb.rawValue)'.")
+            }
+            if vp.archetypeEn.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+                vp.mentalRuleEn.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                errors.append("[Rule 7] verbPhysics '\(vp.verb.rawValue)' missing required English cue fields.")
+            }
+            for pid in vp.featuredPhraseIds where phraseMap[pid] == nil {
+                errors.append("[Rule 5] verbPhysics '\(vp.verb.rawValue)' references missing phrase '\(pid)'.")
+            }
+        }
+
+        var seenSceneIds = Set<String>()
+        for scene in visuals.scenes {
+            if !matches(kebabRegex, scene.id) {
+                errors.append("[Rule 2] Invalid scene id '\(scene.id)'.")
+            }
+            if !seenSceneIds.insert(scene.id).inserted {
+                errors.append("[Rule 2] Duplicate scene id '\(scene.id)'.")
+            }
+            if scene.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+                scene.imageName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                errors.append("[Rule 7] Scene '\(scene.id)' missing title or imageName.")
+            }
+            if scene.hotspots.isEmpty {
+                errors.append("[Rule 7] Scene '\(scene.id)' must have >= 1 hotspot.")
+            }
+            var seenHotspotIds = Set<String>()
+            for hs in scene.hotspots {
+                if !seenHotspotIds.insert(hs.id).inserted {
+                    errors.append("[Rule 2] Scene '\(scene.id)' duplicate hotspot id '\(hs.id)'.")
+                }
+                if phraseMap[hs.phraseId] == nil {
+                    errors.append("[Rule 5] Scene '\(scene.id)' hotspot '\(hs.id)' references missing phrase '\(hs.phraseId)'.")
+                }
+                if !(0.03...0.97).contains(hs.x) || !(0.03...0.97).contains(hs.y) {
+                    errors.append("[Rule 7] Scene '\(scene.id)' hotspot '\(hs.id)' coordinates out of range [0.03, 0.97].")
+                }
+                if hs.enCue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    errors.append("[Rule 7] Scene '\(scene.id)' hotspot '\(hs.id)' missing enCue.")
+                }
+            }
+        }
+
+        var seenBoardIds = Set<String>()
+        for board in visuals.forceBoards {
+            if !matches(kebabRegex, board.id) {
+                errors.append("[Rule 2] Invalid forceBoard id '\(board.id)'.")
+            }
+            if !seenBoardIds.insert(board.id).inserted {
+                errors.append("[Rule 2] Duplicate forceBoard id '\(board.id)'.")
+            }
+            if board.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+                board.items.count < 2 {
+                errors.append("[Rule 7] ForceBoard '\(board.id)' missing title or has < 2 items.")
+            }
+            var seenItemIds = Set<String>()
+            for item in board.items {
+                if !seenItemIds.insert(item.phraseId).inserted {
+                    errors.append("[Rule 2] ForceBoard '\(board.id)' duplicate phraseId '\(item.phraseId)'.")
+                }
+                if phraseMap[item.phraseId] == nil {
+                    errors.append("[Rule 5] ForceBoard '\(board.id)' references missing phrase '\(item.phraseId)'.")
+                }
+                if item.shortLabelEn.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+                    item.enCue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    errors.append("[Rule 7] ForceBoard '\(board.id)' item '\(item.phraseId)' missing English labels.")
+                }
+            }
+        }
+
+        var seenStoryIds = Set<String>()
+        for story in visuals.storyboards {
+            if !matches(kebabRegex, story.id) {
+                errors.append("[Rule 2] Invalid storyboard id '\(story.id)'.")
+            }
+            if !seenStoryIds.insert(story.id).inserted {
+                errors.append("[Rule 2] Duplicate storyboard id '\(story.id)'.")
+            }
+            if !chainIds.isEmpty && !chainIds.contains(story.chainId) {
+                errors.append("[Rule 5] Storyboard '\(story.id)' references missing chain '\(story.chainId)'.")
+            }
+            if story.panels.count != 3 {
+                errors.append("[Rule 6] Storyboard '\(story.id)' must have exactly 3 panels.")
+            }
+            for panel in story.panels {
+                if panel.imageName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+                    panel.enCue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    errors.append("[Rule 7] Storyboard '\(story.id)' panel \(panel.index) missing imageName or enCue.")
+                }
+            }
+        }
     }
 
     private static func validateAcademicPack(_ academic: AcademicPack, errors: inout [String]) {

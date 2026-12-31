@@ -3,6 +3,7 @@ import SwiftUI
 // MARK: - Root App Shell (UnifiedBottomBar + Preserved Tabs + Double-Tap-to-Root + Global Toast)
 
 public enum AppTab: String, CaseIterable, Hashable, Sendable {
+    case atlas
     case spectrum
     case axes
     case studio
@@ -14,12 +15,13 @@ public struct RootShellView: View {
     @State private var tts: TTSService
     @State private var toast: ToastCenter
 
+    @State private var atlasStore: VisualAtlasStore
     @State private var spectrumStore: SpectrumStore
     @State private var axesStore: NuanceAxesStore
     @State private var studioEngine: StudioEngine
     @State private var academicStore: AcademicStore
 
-    @State private var selectedTab: AppTab = .spectrum
+    @State private var selectedTab: AppTab = .atlas
     @State private var lastTabTapTime: Date = .distantPast
     @State private var showSettingsSheet: Bool = false
 
@@ -32,6 +34,7 @@ public struct RootShellView: View {
         self._repository = State(initialValue: repository)
         self._tts = State(initialValue: tts)
         self._toast = State(initialValue: toast)
+        self._atlasStore = State(initialValue: VisualAtlasStore(defaultTierFilter: defaultTier))
         self._spectrumStore = State(initialValue: SpectrumStore(defaultTierFilter: defaultTier))
         self._axesStore = State(initialValue: NuanceAxesStore())
         self._studioEngine = State(initialValue: StudioEngine(defaultTierFilter: defaultTier))
@@ -64,6 +67,11 @@ public struct RootShellView: View {
                 VStack(spacing: 0) {
                     // Preserved Tab State Container
                     ZStack {
+                        AtlasTabView(store: atlasStore)
+                        .opacity(selectedTab == .atlas ? 1 : 0)
+                        .allowsHitTesting(selectedTab == .atlas)
+                        .accessibilityHidden(selectedTab != .atlas)
+
                         SpectrumTabView(store: spectrumStore)
                         .opacity(selectedTab == .spectrum ? 1 : 0)
                         .allowsHitTesting(selectedTab == .spectrum)
@@ -89,6 +97,12 @@ public struct RootShellView: View {
                     UnifiedBottomBar(
                         selectedTab: selectedTab,
                         tabs: [
+                            BottomBarTabItem(
+                                tab: .atlas,
+                                label: "Atlas",
+                                icon: "sparkles.rectangle.stack",
+                                activeIcon: "sparkles.rectangle.stack.fill"
+                            ),
                             BottomBarTabItem(
                                 tab: .spectrum,
                                 label: "Spectrum",
@@ -130,6 +144,13 @@ public struct RootShellView: View {
         .environment(tts)
         .environment(toast)
         .preferredColorScheme(repository.settings.themeMode.colorScheme)
+        .onChange(of: repository.settings.defaultTierFilter) { _, newTier in
+            withAnimation(AppTheme.Motion.quick) {
+                atlasStore.tierFilter = newTier
+                spectrumStore.filter.tier = newTier
+                studioEngine.tierFilter = newTier
+            }
+        }
         .sheet(isPresented: $showSettingsSheet) {
             SettingsModalView()
                 .environment(repository)
@@ -161,6 +182,8 @@ public struct RootShellView: View {
 
     private func resetTabToRoot(_ tab: AppTab) {
         switch tab {
+        case .atlas:
+            atlasStore.resetToRoot(tts: tts, defaultTierFilter: repository.settings.defaultTierFilter)
         case .spectrum:
             spectrumStore.resetToRoot(tts: tts)
         case .axes:

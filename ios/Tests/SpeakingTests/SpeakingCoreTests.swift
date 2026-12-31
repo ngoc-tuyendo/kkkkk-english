@@ -6,14 +6,14 @@ import Testing
 @Suite("Speaking Core Engine & Data Integrity Tests")
 struct SpeakingCoreTests {
 
-    @Test("Load and validate bundled seed_data.json (163 phrases, 22 lanes, 24 chains)")
+    @Test("Load and validate bundled seed_data.json (163 phrases, 22 lanes, 56 chains)")
     func testLoadBundledSeedData() throws {
         let seed = try DataLoaderService.loadSeedPack(from: .speakingResources)
         #expect(seed.schemaVersion == 1)
         #expect(seed.packId == "core-6-verbs-v1")
         #expect(seed.phrases.count == 163)
         #expect(seed.lanes.count == 22)
-        #expect(seed.chains.count == 24)
+        #expect(seed.chains.count == 56)
 
         let report = DataValidator.validate(pack: seed, strictCoverage: true)
         #expect(report.isValid, "Seed validation errors: \(report.errors)")
@@ -173,7 +173,7 @@ struct SpeakingCoreTests {
         // 3-Stop mode
         engine.mode = .threeStop
         let threeStopPool = engine.pool(from: dataset)
-        #expect(threeStopPool.count == 24)
+        #expect(threeStopPool.count == 56)
 
         let first = try #require(engine.currentItem(from: dataset))
         #expect(first.nodes.count == 3)
@@ -214,6 +214,16 @@ struct SpeakingCoreTests {
         engine.shuffle(in: dataset, reduceMotion: true)
         #expect(engine.currentIndex != oldIndex)
         #expect(engine.revealedIndices.isEmpty)
+
+        // Studio mastery progress across 2-Stop & 3-Stop modes
+        let firstTwoStop = try #require(twoStopPool.first)
+        let studioSample: Set<String> = [firstTwoStop.id, first.id]
+        let twoStopProgress = engine.masteryProgress(for: .twoStop, in: dataset, studioMasteredIds: studioSample)
+        #expect(twoStopProgress.total == 163)
+        #expect(twoStopProgress.mastered == 1)
+        let threeStopProgress = engine.masteryProgress(for: .threeStop, in: dataset, studioMasteredIds: studioSample)
+        #expect(threeStopProgress.total == 56)
+        #expect(threeStopProgress.mastered == 1)
     }
 
     @MainActor
@@ -232,13 +242,15 @@ struct SpeakingCoreTests {
         #expect(repo.loadError == nil)
         #expect(repo.dataset.phrases.count == 163)
 
-        // Toggle mastery & update settings
+        // Toggle mastery (phrases & Studio flows) & update settings
         repo.toggleMastered("get-ready")
+        repo.toggleStudioMastered("2stop-get-ready")
         repo.updateSettings {
             $0.ttsRate = 1.15
             $0.themeMode = .dark
         }
         #expect(repo.isMastered("get-ready"))
+        #expect(repo.isStudioMastered("2stop-get-ready"))
 
         // Import extensible Content Pack with new verb PUT referencing existing GET chunk
         let putPhrase = PhraseItem(
@@ -280,13 +292,16 @@ struct SpeakingCoreTests {
         let backupData = try repo.makeBackupData()
         let resetUndo = repo.resetProgress()
         #expect(!repo.isMastered("get-ready"))
+        #expect(!repo.isStudioMastered("2stop-get-ready"))
 
         repo.restoreUndoSnapshot(resetUndo)
         #expect(repo.isMastered("get-ready"))
+        #expect(repo.isStudioMastered("2stop-get-ready"))
 
         // Reload in a brand-new AppRepository instance -> verifies disk persistence!
         let reloaded = AppRepository(persistence: persistence, bundle: .speakingResources)
         #expect(reloaded.isMastered("get-ready"))
+        #expect(reloaded.isStudioMastered("2stop-get-ready"))
         #expect(reloaded.settings.ttsRate == 1.15)
         #expect(reloaded.settings.themeMode == .dark)
         #expect(reloaded.dataset.phrases.count == 164)
@@ -300,6 +315,7 @@ struct SpeakingCoreTests {
         )
         _ = try freshRepo.restoreBackup(from: backupData)
         #expect(freshRepo.isMastered("get-ready"))
+        #expect(freshRepo.isStudioMastered("2stop-get-ready"))
         #expect(freshRepo.dataset.phrases.count == 164)
     }
 
@@ -354,6 +370,11 @@ struct SpeakingCoreTests {
         #expect(accordionStore.isAxisExpanded(secondAxisId))
         accordionStore.toggleAxis(secondAxisId)
         #expect(accordionStore.expandedAxisId == nil)
+
+        // Nuance Axes mastery progress counts unique stops mastered across all axes
+        let axesProgress = store.masteryProgress(in: dataset, masteredIds: ["have-a-look", "take-a-look"])
+        #expect(axesProgress.total > 0)
+        #expect(axesProgress.mastered == 2)
     }
 
     @MainActor
@@ -631,7 +652,125 @@ struct SpeakingCoreTests {
         #expect(repo.dataset.verbs.count == 12)
         #expect(repo.dataset.phrases.count == 195)
         #expect(repo.dataset.lanes.count == 28)
-        #expect(repo.dataset.chains.count == 30)
+        #expect(repo.dataset.chains.count == 69)
         #expect(repo.dataset.axes.count == 18)
+
+        // Verify 100% (195/195) coverage for Forces & StoryChains across seed + expansion pack!
+        #expect(repo.dataset.visuals.verbPhysics.count == 12)
+        #expect(repo.dataset.visuals.forceBoards.count == 36)
+        let coveredForceIds = Set(repo.dataset.visuals.forceBoards.flatMap { $0.items.map(\.phraseId) })
+        let allPhraseIds = Set(repo.dataset.phrases.map(\.id))
+        #expect(coveredForceIds == allPhraseIds)
+        let coveredChainIds = Set(repo.dataset.chains.flatMap(\.nodeIds))
+        #expect(coveredChainIds == allPhraseIds)
+    }
+
+    @MainActor
+    @Test("VisualAtlasPack loads 6 seed verb physics, 6 scenes, 30 seed force boards, 12 storyboards, search, and drives 3 pure sprints")
+    func testVisualAtlasEndToEnd() throws {
+        let seed = try DataLoaderService.loadSeedPack(from: .speakingResources)
+        let visuals = try #require(seed.visuals)
+        #expect(visuals.verbPhysics.count == 6)
+        #expect(visuals.scenes.count == 6)
+        #expect(visuals.forceBoards.count == 30)
+        #expect(visuals.storyboards.count == 12)
+        let seedForceIds = Set(visuals.forceBoards.flatMap { $0.items.map(\.phraseId) })
+        #expect(seedForceIds.count == 163)
+
+        // Verify every scene and storyboard image asset is bundled and loadable
+        for scene in visuals.scenes {
+            #expect(VisualAssetLoader.assetExists(named: scene.imageName), "Missing scene asset: \(scene.imageName)")
+        }
+        for sb in visuals.storyboards {
+            #expect(sb.panels.count == 3)
+            for panel in sb.panels {
+                #expect(VisualAssetLoader.assetExists(named: panel.imageName), "Missing panel asset: \(panel.imageName)")
+            }
+        }
+
+        let dataset = DataLoaderService.merge(seed: seed, importedPacks: [])
+        #expect(dataset.visuals.scenes.count == 6)
+        #expect(!dataset.enCueByPhraseId.isEmpty)
+
+        // Verify backward-compatible AppSettings decoding when atlasThinkInEnglish is absent
+        let legacyJSON = Data(#"{"ttsRate": 1.0, "preferredVoiceId": null, "themeMode": "dark"}"#.utf8)
+        let decodedLegacy = try DataLoaderService.makeJSONDecoder().decode(AppSettings.self, from: legacyJSON)
+        #expect(decodedLegacy.atlasThinkInEnglish == true)
+        #expect(decodedLegacy.themeMode == .dark)
+
+        // Style 1: Scenes navigation & hotspot stepping
+        let store = VisualAtlasStore()
+        store.openScene("scene-commute-rush", in: dataset)
+        let activeScene = try #require(store.selectedScene(in: dataset))
+        #expect(activeScene.id == "scene-commute-rush")
+        let firstHotspotId = store.selectedHotspotId
+        store.stepHotspot(delta: 1, in: activeScene)
+        #expect(store.selectedHotspotId != firstHotspotId)
+
+        // Style 2: Forces verb physics filtering & stepping
+        store.togglePhysicsVerb(.make)
+        let makeBoards = store.filteredForceBoards(in: dataset)
+        #expect(!makeBoards.isEmpty)
+        let firstBoard = try #require(makeBoards.first)
+        let firstItem = try #require(firstBoard.items.first)
+        store.selectForceItem(boardId: firstBoard.id, phraseId: firstItem.phraseId)
+        let resolvedForce = try #require(store.resolvedForceSelection(in: dataset))
+        #expect(resolvedForce.phrase.id == firstItem.phraseId)
+        store.stepForceItem(delta: 1, in: dataset)
+        #expect(store.selectedForcePhraseId != firstItem.phraseId)
+        store.selectedPhysicsVerb = nil
+
+        // Style 3: Storyboards filtering, panel reveal, and shuffle
+        store.storyboardVerbFilter = .get
+        #expect(store.filteredStoryboards(in: dataset).count == 2)
+        store.storyboardVerbFilter = nil
+        #expect(store.filteredStoryboards(in: dataset).count == 12)
+        store.togglePanelReveal(0)
+        #expect(store.revealedPanelIndices.contains(0))
+
+        // Verify header masteryProgress across all 3 sub-tabs
+        let sampleMastered: Set<String> = Set(activeScene.hotspots.prefix(2).map(\.phraseId))
+        let scenesProgress = store.masteryProgress(for: .scenes, in: dataset, masteredIds: sampleMastered)
+        #expect(scenesProgress.total == 42)
+        #expect(scenesProgress.mastered == 2)
+        let forcesProgress = store.masteryProgress(for: .forces, in: dataset, masteredIds: sampleMastered)
+        #expect(forcesProgress.total == 163)
+        #expect(forcesProgress.mastered == 2)
+        let storyboardsProgress = store.masteryProgress(for: .storyboards, in: dataset, masteredIds: sampleMastered)
+        #expect(storyboardsProgress.total == 36)
+
+        // Verify 80/20 (Tier 1) filtering across Scenes, Forces, Storyboards, masteryProgress, and Sprints
+        store.tierFilter = 1
+        let t1SceneHotspots = store.visibleHotspots(in: activeScene, dataset: dataset)
+        #expect(!t1SceneHotspots.isEmpty)
+        #expect(t1SceneHotspots.allSatisfy { dataset.phraseMap[$0.phraseId]?.tier == 1 })
+        let t1ForceBoards = store.filteredForceBoards(in: dataset)
+        #expect(t1ForceBoards.count < visuals.forceBoards.count)
+        #expect(t1ForceBoards.allSatisfy { board in
+            board.items.contains { dataset.phraseMap[$0.phraseId]?.tier == 1 }
+        })
+        let t1Storyboards = store.filteredStoryboards(in: dataset)
+        #expect(t1Storyboards.count == 11)
+        let t1ForcesProgress = store.masteryProgress(for: .forces, in: dataset, masteredIds: [])
+        let expectedSeedTier1Count = dataset.phrases.filter { $0.tier == 1 }.count
+        #expect(t1ForcesProgress.total == expectedSeedTier1Count)
+        store.startSprint(for: .forces, in: dataset)
+        let t1ForceSprint = try #require(store.activeSprint)
+        #expect(t1ForceSprint.cards.allSatisfy { dataset.phraseMap[$0.primaryPhraseId]?.tier == 1 })
+        store.closeSprint()
+        store.tierFilter = nil
+
+        // Verify all 3 style-pure Visual Reflex Sprints generate matching card kinds
+        for tab in AtlasSubTab.allCases {
+            store.startSprint(for: tab, in: dataset)
+            let session = try #require(store.activeSprint)
+            #expect(session.subTab == tab)
+            #expect(!session.cards.isEmpty)
+            store.revealCurrentSprintCard()
+            #expect(store.activeSprint?.isRevealed == true)
+            store.gradeCurrentSprintCard(gotIt: true)
+            #expect(store.activeSprint?.gotItCount == 1)
+            store.closeSprint()
+        }
     }
 }

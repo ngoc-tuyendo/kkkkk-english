@@ -81,6 +81,19 @@ public final class NuanceAxesStore {
         }.count
     }
 
+    public func masteryProgress(
+        in dataset: MergedDataset,
+        masteredIds: Set<String>
+    ) -> (mastered: Int, total: Int) {
+        let uniquePhraseIds = Set(
+            dataset.axes
+                .flatMap { $0.stops.map(\.phraseId) }
+                .filter { dataset.phraseMap[$0] != nil }
+        )
+        let mastered = uniquePhraseIds.filter { masteredIds.contains($0) }.count
+        return (mastered, uniquePhraseIds.count)
+    }
+
     public func resolvedSelection(in dataset: MergedDataset) -> (axis: NuanceAxis, stopIndex: Int, stop: NuanceAxisStop, phrase: PhraseItem)? {
         guard let selected,
               let axis = dataset.axes.first(where: { $0.id == selected.axisId }),

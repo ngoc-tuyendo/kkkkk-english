@@ -152,41 +152,10 @@ public struct SpectrumTabView: View {
                     Button {
                         showMasteredSheet = true
                     } label: {
-                        HStack(spacing: 4) {
-                            Image(systemName: "checkmark.circle.fill")
-                                .font(.system(size: 11, weight: .bold))
-                                .foregroundStyle(AppTheme.success)
-                            Text("\(repository.masteredCountInDataset)/\(dataset.phrases.count)")
-                                .font(.system(size: 11.5, weight: .bold).monospacedDigit())
-                                .foregroundStyle(
-                                    repository.masteredCountInDataset > 0
-                                        ? DomainPalette.emerald.text
-                                        : AppTheme.textBody
-                                )
-                            Image(systemName: "chevron.right")
-                                .font(.system(size: 8.5, weight: .bold))
-                                .foregroundStyle(
-                                    repository.masteredCountInDataset > 0
-                                        ? DomainPalette.emerald.text.opacity(0.75)
-                                        : AppTheme.textSubtle
-                                )
-                        }
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 4)
-                        .background(
-                            Capsule().fill(
-                                repository.masteredCountInDataset > 0
-                                    ? DomainPalette.emerald.softBg
-                                    : AppTheme.subtleBg
-                            )
-                        )
-                        .overlay(
-                            Capsule().stroke(
-                                repository.masteredCountInDataset > 0
-                                    ? DomainPalette.emerald.border
-                                    : Color.clear,
-                                lineWidth: 1
-                            )
+                        HeaderProgressBadge(
+                            mastered: repository.masteredCountInDataset,
+                            total: dataset.phrases.count,
+                            showChevron: true
                         )
                     }
                     .buttonStyle(.plain)

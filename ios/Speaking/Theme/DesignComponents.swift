@@ -463,8 +463,11 @@ public struct CircularScoreGauge: View {
 
             VStack(spacing: 1) {
                 Text("\(Int(clamped.rounded()))%")
-                    .font(.system(size: size * 0.24, weight: .heavy).monospacedDigit())
+                    .font(.system(size: max(9, size * 0.24), weight: .heavy).monospacedDigit())
                     .foregroundStyle(AppTheme.textPrimary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .padding(.horizontal, lineWidth)
                 if let subtitle {
                     Text(subtitle)
                         .font(.system(size: 10, weight: .semibold))
@@ -476,6 +479,86 @@ public struct CircularScoreGauge: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(subtitle ?? "Score")
         .accessibilityValue("\(Int(clamped.rounded()))%")
+    }
+}
+
+public struct HeaderProgressBadge: View {
+    public let mastered: Int
+    public let total: Int
+    public var showChevron: Bool
+
+    public init(mastered: Int, total: Int, showChevron: Bool = false) {
+        self.mastered = mastered
+        self.total = total
+        self.showChevron = showChevron
+    }
+
+    private var percent: Double {
+        guard total > 0 else { return 0 }
+        return (Double(mastered) / Double(total)) * 100.0
+    }
+
+    public var body: some View {
+        HStack(spacing: 6) {
+            CircularScoreGauge(
+                percent: percent,
+                size: 34,
+                lineWidth: 3.5
+            )
+            HStack(spacing: 3) {
+                Text("\(mastered)/\(total)")
+                    .font(.system(size: 11, weight: .bold).monospacedDigit())
+                    .foregroundStyle(mastered > 0 ? AppTheme.textBody : AppTheme.textMuted)
+                    .lineLimit(1)
+                if showChevron {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 8.5, weight: .bold))
+                        .foregroundStyle(AppTheme.textSubtle)
+                }
+            }
+        }
+    }
+}
+
+public struct MasteredToggleButton: View {
+    public let isMastered: Bool
+    public let label: String
+    public var size: CGFloat
+    public let action: () -> Void
+
+    public init(
+        isMastered: Bool,
+        label: String? = nil,
+        size: CGFloat = 32,
+        action: @escaping () -> Void
+    ) {
+        self.isMastered = isMastered
+        self.label = label ?? (isMastered ? "Unmark mastered" : "Mark mastered")
+        self.size = size
+        self.action = action
+    }
+
+    public var body: some View {
+        Button(action: action) {
+            Image(systemName: isMastered ? "checkmark.circle.fill" : "checkmark.circle")
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(isMastered ? AppTheme.success : AppTheme.textMuted)
+                .frame(width: size, height: size)
+                .background(
+                    RoundedRectangle(cornerRadius: AppTheme.Radius.sm, style: .continuous)
+                        .fill(isMastered ? DomainPalette.emerald.softBg : AppTheme.subtleBg)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: AppTheme.Radius.sm, style: .continuous)
+                        .stroke(
+                            isMastered ? DomainPalette.emerald.border : AppTheme.border.opacity(0.7),
+                            lineWidth: 1
+                        )
+                )
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+        .help(label)
     }
 }
 

@@ -4225,6 +4225,646 @@
       ],
       "fullEn": "If you ask me, it's easy to take quiet evenings for granted, but remembering family comes first really makes a big difference.",
       "fullVi": "Theo mình thì người ta dễ coi những buổi tối bình yên là hiển nhiên, nhưng nhớ gia đình là ưu tiên số một thực sự tạo khác biệt lớn."
+    },
+    {
+      "id": "chain-go-alarm-morning",
+      "title": "Chuông reo sớm, dậy thay đồ và dọn giường gọn gàng",
+      "nodeIds": [
+        "go-off",
+        "get-ready",
+        "make-the-bed-dinner"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "went off",
+        "got ready",
+        "made the bed"
+      ],
+      "fullEn": "As soon as my alarm went off at six, I got ready quickly and made the bed before heading to the kitchen.",
+      "fullVi": "Vừa nghe chuông báo thức reo lúc sáu giờ, mình dậy chuẩn bị thật nhanh rồi dọn giường gọn gàng trước khi ra bếp."
+    },
+    {
+      "id": "chain-go-milk-rush",
+      "title": "Sữa bị hỏng đành nhịn cà phê sữa rồi đi làm ngay",
+      "nodeIds": [
+        "go-bad",
+        "have-no-choice",
+        "get-going"
+      ],
+      "links": [
+        "cause-effect",
+        "cause-result"
+      ],
+      "spans": [
+        "went bad",
+        "had no choice",
+        "get going"
+      ],
+      "fullEn": "The milk in the fridge went bad overnight, so I had no choice but to skip my latte and get going to work.",
+      "fullVi": "Hộp sữa trong tủ lạnh bị hỏng qua đêm nên mình đành chịu, bỏ ly cà phê sữa và lên đường đi làm luôn."
+    },
+    {
+      "id": "chain-get-taxi-airport",
+      "title": "Bắt taxi đi sân bay rồi bước xuống đúng giờ",
+      "nodeIds": [
+        "get-in",
+        "take-a-lot-of-time",
+        "go-home-away"
+      ],
+      "links": [
+        "cause-effect",
+        "contrast-shift"
+      ],
+      "spans": [
+        "got in",
+        "takes a lot of time",
+        "go away"
+      ],
+      "fullEn": "We got in the taxi before sunrise because packing takes a lot of time whenever we go away for the weekend.",
+      "fullVi": "Tụi mình lên taxi từ trước bình minh vì mỗi lần đi xa cuối tuần đều tốn khá nhiều thời gian chuẩn bị."
+    },
+    {
+      "id": "chain-get-station-door",
+      "title": "Xuống tàu, chạy tới văn phòng rồi được mời vào ngay",
+      "nodeIds": [
+        "get-off",
+        "come-in",
+        "have-a-look"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "got off",
+        "Come on in",
+        "have a look"
+      ],
+      "fullEn": "Once I got off the train and knocked on the studio door, she smiled and said, 'Come on in and have a look at the drawings!'",
+      "fullVi": "Vừa xuống tàu và gõ cửa studio, cô ấy cười bảo: 'Vào đi, xem qua mấy bản vẽ mới này!'"
+    },
+    {
+      "id": "chain-get-dropby-fun",
+      "title": "Xuống xe ghé chơi nhà bạn và có buổi tối thật vui",
+      "nodeIds": [
+        "get-out-of",
+        "come-by",
+        "have-a-good-time"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "got out of",
+        "came by",
+        "had a great time"
+      ],
+      "fullEn": "I got out of the cab early, came by my cousin's place for tea, and ended up having—actually we had a great time catching up.",
+      "fullVi": "Mình xuống taxi sớm ghé tạt qua nhà anh họ uống trà, ai ngờ tụi mình có một buổi trò chuyện cực kỳ vui."
+    },
+    {
+      "id": "chain-get-drive-swap",
+      "title": "Tới điểm dừng, đổi lái cho bạn rồi quay về nhà",
+      "nodeIds": [
+        "get-to-place",
+        "take-over",
+        "go-back"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "got to",
+        "took over",
+        "go back"
+      ],
+      "fullEn": "As soon as we got to the rest stop, my sister took over the driving so I could rest before we had to go back to the city.",
+      "fullVi": "Vừa tới trạm dừng nghỉ, chị mình đổi lái thay để mình chợp mắt một chút trước khi quay về thành phố."
+    },
+    {
+      "id": "chain-go-tired-rest",
+      "title": "Nhịn cà phê cả sáng nên mệt lử, chiều thả lỏng nghỉ ngơi",
+      "nodeIds": [
+        "go-without",
+        "get-tired-sick-worse",
+        "take-it-easy"
+      ],
+      "links": [
+        "cause-effect",
+        "problem-solution"
+      ],
+      "spans": [
+        "went without",
+        "got tired",
+        "take it easy"
+      ],
+      "fullEn": "I went without coffee all morning and got tired by two, so I decided to take it easy for the rest of the afternoon.",
+      "fullVi": "Sáng nay nhịn cà phê nên đến hai giờ chiều là mình mệt rã rời, đành thả lỏng nghỉ ngơi nốt buổi chiều."
+    },
+    {
+      "id": "chain-take-hobby-click",
+      "title": "Bắt đầu học guitar, chăm chỉ tập rồi bắt được nhịp",
+      "nodeIds": [
+        "take-up",
+        "have-a-go",
+        "get-the-hang-of"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "took up",
+        "had a go",
+        "got the hang of"
+      ],
+      "fullEn": "Last winter I took up cooking Thai food, had a go at green curry, and surprisingly got the hang of balancing the spices.",
+      "fullVi": "Mùa đông năm ngoái mình bắt đầu tập nấu món Thái, thử làm cà ri xanh và bất ngờ bắt được nhịp nêm nếm gia vị."
+    },
+    {
+      "id": "chain-get-podcast-habit",
+      "title": "Mê nghe podcast, giữ thói quen mỗi ngày rồi dùng cực hữu ích",
+      "nodeIds": [
+        "get-into",
+        "make-a-point",
+        "come-in-handy"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "got into",
+        "made a point of",
+        "came in handy"
+      ],
+      "fullEn": "Ever since I got into travel podcasts, I've made a point of repeating useful lines aloud, and they really came in handy in Tokyo.",
+      "fullVi": "Từ lúc mê nghe podcast du lịch, mình luôn giữ thói quen nhại lại câu hay mỗi ngày và sang Tokyo dùng cực kỳ hữu ích."
+    },
+    {
+      "id": "chain-get-inbox-notes",
+      "title": "Cuối cùng cũng rờ tới đống email, rà kỹ rồi ghi chú lại",
+      "nodeIds": [
+        "get-around-to",
+        "go-through-documents",
+        "take-notes"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "got around to",
+        "went through",
+        "took notes"
+      ],
+      "fullEn": "I finally got around to opening my messy inbox, went through every client email, and took notes on all the follow-ups.",
+      "fullVi": "Cuối cùng mình cũng chịu mở hộp thư bừa bộn ra, rà kỹ từng email khách hàng và ghi chú lại các việc cần xử lý."
+    },
+    {
+      "id": "chain-get-freelance-start",
+      "title": "Bắt tay làm tự do, nhận dự án đầu rồi tạo thu nhập ổn",
+      "nodeIds": [
+        "get-started",
+        "take-on",
+        "make-a-living"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "got started",
+        "took on",
+        "make a living"
+      ],
+      "fullEn": "After she got started on freelance design, she took on two small local shops and learned how to make a living doing what she loves.",
+      "fullVi": "Sau khi bắt tay vào thiết kế tự do, cô ấy nhận hai dự án quán nhỏ và dần tự kiếm sống bằng đúng đam mê."
+    },
+    {
+      "id": "chain-have-rough-kindness",
+      "title": "Ngày làm việc mệt nhoài nhưng bạn tận tình giúp vượt qua",
+      "nodeIds": [
+        "have-a-rough-day",
+        "go-out-of-ones-way",
+        "get-over"
+      ],
+      "links": [
+        "problem-solution",
+        "cause-result"
+      ],
+      "spans": [
+        "had a rough day",
+        "went out of her way",
+        "get over"
+      ],
+      "fullEn": "I had a rough day after bombing the interview, so my sister went out of her way to cook my favorite soup and help me get over it.",
+      "fullVi": "Hôm nay phỏng vấn trượt nên ngày tệ kinh khủng, chị mình đã cất công nấu món súp mình thích để giúp mình khuây khỏa."
+    },
+    {
+      "id": "chain-come-shop-checkout",
+      "title": "Giày mới ra mắt, hỏi cách thanh toán rồi chốt mua luôn",
+      "nodeIds": [
+        "come-out",
+        "go-v-ing",
+        "ill-take-it"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "came out",
+        "went shopping",
+        "I'll take it"
+      ],
+      "fullEn": "The new running shoes came out on Friday, so we went shopping downtown and the second I tried them on I said, 'I'll take it!'",
+      "fullVi": "Đôi giày chạy mới vừa ra mắt hôm thứ Sáu nên tụi mình đi mua sắm ngay, xỏ thử một cái là mình chốt lấy luôn!"
+    },
+    {
+      "id": "chain-take-repair-return",
+      "title": "Đem sửa áo khoác, hỏi thanh toán thẻ nhưng lỗi nên mang trả",
+      "nodeIds": [
+        "have-sth-done",
+        "do-you-take",
+        "come-close"
+      ],
+      "links": [
+        "cause-result",
+        "contrast-shift"
+      ],
+      "spans": [
+        "had my watch fixed",
+        "Do you take",
+        "came close to"
+      ],
+      "fullEn": "I had my watch fixed at a tiny shop, asked 'Do you take Apple Pay?' and honestly came close to forgetting my wallet on the counter.",
+      "fullVi": "Mình mang đồng hồ đi sửa ở tiệm nhỏ, hỏi 'Ở đây có nhận Apple Pay không?' rồi suýt chút nữa bỏ quên luôn ví trên quầy."
+    },
+    {
+      "id": "chain-take-return-decide",
+      "title": "Đem trả áo chật, chờ shop báo lại rồi chốt màu khác",
+      "nodeIds": [
+        "take-sth-back",
+        "get-back-to",
+        "make-up-ones-mind"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "took the jacket back",
+        "got back to",
+        "made up my mind"
+      ],
+      "fullEn": "I took the jacket back because the sleeves were tight, and once the clerk got back to me with new sizes, I quickly made up my mind.",
+      "fullVi": "Mình mang chiếc áo khoác ra trả vì tay áo hơi chật, đến khi nhân viên báo lại size mới thì mình chốt luôn."
+    },
+    {
+      "id": "chain-have-hunch-guess",
+      "title": "Có linh cảm quen quen, đoán thử rồi chợt nhớ ra ngay",
+      "nodeIds": [
+        "have-a-feeling",
+        "take-a-guess",
+        "come-to-mind"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "had a feeling",
+        "take a guess",
+        "came to mind"
+      ],
+      "fullEn": "I had a feeling I knew that song, so when he asked me to take a guess, our high school trip suddenly came to mind.",
+      "fullVi": "Mình có linh cảm bài hát đó rất quen, đến lúc cậu ấy bảo đoán thử thì chuyến đi thời cấp ba chợt ùa về trong đầu."
+    },
+    {
+      "id": "chain-have-menu-pick",
+      "title": "Đã nhắm sẵn quán ngon, gợi ý cả nhóm rồi chốt luôn",
+      "nodeIds": [
+        "have-sth-in-mind",
+        "make-a-suggestion",
+        "go-with-option"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "had a place in mind",
+        "made a suggestion",
+        "went with"
+      ],
+      "fullEn": "Since Leo already had a place in mind, he made a suggestion for ramen downtown and everyone happily went with that option.",
+      "fullVi": "Vì Leo đã nhắm sẵn một quán trong đầu nên cậu ấy gợi ý đi ăn ramen ở trung tâm và cả nhóm vui vẻ chốt luôn."
+    },
+    {
+      "id": "chain-have-mixed-core",
+      "title": "Cảm xúc lẫn lộn về job mới, cân nhắc kỹ rồi quy về cốt lõi",
+      "nodeIds": [
+        "have-mixed-feelings",
+        "take-into-consideration",
+        "come-down-to"
+      ],
+      "links": [
+        "problem-solution",
+        "cause-result"
+      ],
+      "spans": [
+        "had mixed feelings",
+        "took everything into consideration",
+        "came down to"
+      ],
+      "fullEn": "I had mixed feelings about moving abroad, but after I took everything into consideration, it really came down to long-term growth.",
+      "fullVi": "Mình thấy nửa vui nửa lo khi chuyển ra nước ngoài, nhưng cân nhắc mọi thứ xong thì cốt lõi vẫn là cơ hội phát triển lâu dài."
+    },
+    {
+      "id": "chain-come-tone-soften",
+      "title": "Sợ góp ý nghe hơi gắt nên rào trước để bạn đừng để bụng",
+      "nodeIds": [
+        "come-across-as",
+        "dont-get-me-wrong",
+        "dont-take-it-personally"
+      ],
+      "links": [
+        "problem-solution",
+        "cause-result"
+      ],
+      "spans": [
+        "come across as",
+        "Don't get me wrong",
+        "don't take it personally"
+      ],
+      "fullEn": "I didn't want to come across as harsh, so I said, 'Don't get me wrong, the design is sharp—just tighten the spacing and don't take it personally.'",
+      "fullVi": "Mình không muốn bị hiểu là góp ý gay gắt nên bảo: 'Đừng hiểu nhầm nhé, thiết kế đẹp lắm — chỉ chỉnh lại khoảng cách chút thôi và đừng để bụng nha.'"
+    },
+    {
+      "id": "chain-take-offense-mend",
+      "title": "Lúc đầu hơi phật lòng, hiểu góc nhìn của nhau rồi làm lành",
+      "nodeIds": [
+        "take-offense",
+        "see-where-youre-coming-from",
+        "make-up-with"
+      ],
+      "links": [
+        "contrast-shift",
+        "cause-result"
+      ],
+      "spans": [
+        "took offense",
+        "see where you're coming from",
+        "made up with"
+      ],
+      "fullEn": "At first he took offense at my comment, but once I said 'I see where you're coming from,' we talked calmly and made up with each other.",
+      "fullVi": "Ban đầu cậu ấy hơi phật lòng vì câu góp ý của mình, nhưng khi mình nói hiểu góc nhìn của cậu ấy thì cả hai bình tĩnh nói chuyện và làm lành."
+    },
+    {
+      "id": "chain-get-annoyed-viral",
+      "title": "Hơi bực vì lỗi nhỏ nhưng đừng xé to chuyện kẻo mọi thứ rối tung",
+      "nodeIds": [
+        "get-annoyed",
+        "make-a-big-deal",
+        "go-crazy"
+      ],
+      "links": [
+        "contrast-shift",
+        "cause-effect"
+      ],
+      "spans": [
+        "got annoyed",
+        "make a big deal out of",
+        "go crazy"
+      ],
+      "fullEn": "People got annoyed when the cafe ran out of oat milk, yet we didn't make a big deal out of it—and later their matcha cake made the crowd go crazy.",
+      "fullVi": "Khách hơi bực lúc quán hết sữa yến mạch nhưng tụi mình không làm quá lên — lát sau món bánh matcha ra lò khiến cả quán phát cuồng."
+    },
+    {
+      "id": "chain-go-noise-action",
+      "title": "Tiếng ồn kéo dài mãi, hết chịu nổi nên phải đứng ra xử lý",
+      "nodeIds": [
+        "go-on",
+        "have-had-enough",
+        "take-action"
+      ],
+      "links": [
+        "cause-effect",
+        "problem-solution"
+      ],
+      "spans": [
+        "went on",
+        "had had enough of",
+        "took action"
+      ],
+      "fullEn": "The hallway construction went on past midnight, so once the neighbors had had enough of the noise, we finally took action and called management.",
+      "fullVi": "Tiếng khoan ngoài hành lang kéo dài quá nửa đêm, đến lúc hàng xóm hết chịu nổi thì tụi mình quyết định gọi ban quản lý xử lý."
+    },
+    {
+      "id": "chain-go-promise-makeup",
+      "title": "Lỡ thất hứa, không viện cớ mà tìm cách đền bù tử tế",
+      "nodeIds": [
+        "go-back-on",
+        "make-an-excuse",
+        "take-care-of"
+      ],
+      "links": [
+        "contrast-shift",
+        "problem-solution"
+      ],
+      "spans": [
+        "went back on",
+        "make an excuse",
+        "took care of"
+      ],
+      "fullEn": "I hated that I went back on my promise to pick him up, so I didn't make an excuse—I immediately took care of his ride and dinner instead.",
+      "fullVi": "Mình rất áy náy vì lỡ thất hứa đón cậu ấy nên chẳng viện cớ gì cả mà chủ động lo ngay xe cộ và bữa tối bù lại."
+    },
+    {
+      "id": "chain-make-rumor-trust",
+      "title": "Tin đồn bịa đặt nhưng mình tin lời bạn hoàn toàn không liên quan",
+      "nodeIds": [
+        "make-sth-up",
+        "have-nothing-to-do-with",
+        "take-your-word-for-it"
+      ],
+      "links": [
+        "contrast-shift",
+        "cause-result"
+      ],
+      "spans": [
+        "made that rumor up",
+        "had nothing to do with",
+        "take your word for it"
+      ],
+      "fullEn": "Someone clearly made that rumor up, so when you told me you had nothing to do with it, I smiled and said, 'I'll take your word for it.'",
+      "fullVi": "Rõ ràng ai đó đã bịa ra tin đồn ấy nên khi bạn bảo mình chẳng liên quan gì, mình cười nói: 'Mình tin lời bạn hoàn toàn.'"
+    },
+    {
+      "id": "chain-have-link-price",
+      "title": "Giá thuê tăng hóa ra liên quan tới tuyến metro mới, nghe là hiểu liền",
+      "nodeIds": [
+        "go-up",
+        "have-something-to-do-with",
+        "get-it"
+      ],
+      "links": [
+        "cause-effect",
+        "cause-result"
+      ],
+      "spans": [
+        "went up",
+        "has something to do with",
+        "get it"
+      ],
+      "fullEn": "Rent in this street went up fast this year—my landlord says it has something to do with the new subway line, and honestly I get it.",
+      "fullVi": "Giá thuê nhà phố này năm nay tăng nhanh thật — chủ nhà bảo có liên quan tới tuyến tàu điện mới, nghe xong là mình hiểu ngay."
+    },
+    {
+      "id": "chain-come-background-friends",
+      "title": "Khác quê nhưng nhiều điểm chung nên kết bạn cực nhanh",
+      "nodeIds": [
+        "come-from",
+        "have-in-common",
+        "make-friends"
+      ],
+      "links": [
+        "contrast-shift",
+        "cause-result"
+      ],
+      "spans": [
+        "come from",
+        "have so much in common",
+        "made friends"
+      ],
+      "fullEn": "Even though we come from different cities, we have so much in common that we made friends within ten minutes of meeting.",
+      "fullVi": "Dù xuất thân từ hai thành phố khác nhau nhưng tụi mình có quá nhiều điểm chung nên chỉ mười phút đã kết bạn thân thiết."
+    },
+    {
+      "id": "chain-get-reconnect-meet",
+      "title": "Nhắn tin hỏi thăm bạn cũ rồi hẹn cuối tuần tụ tập",
+      "nodeIds": [
+        "get-in-touch-with",
+        "hows-it-going",
+        "have-sb-over"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "got in touch with",
+        "How's it going",
+        "have you over"
+      ],
+      "fullEn": "I got in touch with my college roommate with a quick 'How's it going?' and invited him, saying I'd love to have you over for coffee soon.",
+      "fullVi": "Mình chủ động nhắn tin hỏi thăm bạn cùng phòng đại học rồi mời cậu ấy hôm nào sang nhà uống cà phê."
+    },
+    {
+      "id": "chain-come-join-toast",
+      "title": "Rủ bạn đi cùng buổi tụ tập rồi nâng ly chúc mừng",
+      "nodeIds": [
+        "come-along",
+        "get-together",
+        "make-a-toast"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "come along",
+        "got together",
+        "made a toast"
+      ],
+      "fullEn": "I'm so glad Maya decided to come along when our old team got together on Friday and made a toast to her new job.",
+      "fullVi": "Mừng quá vì Maya đồng ý đi cùng lúc nhóm cũ tụ tập hôm thứ Sáu và cùng nâng ly chúc mừng công việc mới của cô ấy."
+    },
+    {
+      "id": "chain-have-trip-joy",
+      "title": "Có dịp du lịch biển, tận hưởng hết mình và thấy ấm áp",
+      "nodeIds": [
+        "have-a-chance",
+        "make-the-most-of",
+        "go-with-the-flow"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "had a chance",
+        "make the most of",
+        "go with the flow"
+      ],
+      "fullEn": "Once we finally had a chance to visit the coast, we chose to make the most of every sunny hour and just go with the flow.",
+      "fullVi": "Cuối cùng cũng có dịp ra biển, tụi mình quyết định tận hưởng trọn vẹn từng giờ nắng đẹp và cứ thả lỏng thuận theo tự nhiên."
+    },
+    {
+      "id": "chain-come-warm-farewell",
+      "title": "Nghĩ lại thấy ấm lòng vì chủ nhà chu đáo trước lúc chào tạm biệt",
+      "nodeIds": [
+        "come-to-think-of-it",
+        "make-sb-feel",
+        "take-care"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "Come to think of it",
+        "made me feel",
+        "Take care"
+      ],
+      "fullEn": "Come to think of it, our host really made me feel welcome all week, and she even waved at the gate shouting, 'Take care!'",
+      "fullVi": "Nghĩ lại thấy chị chủ nhà thực sự khiến mình cảm thấy rất được chào đón suốt cả tuần, lúc về còn vẫy tay dặn bảo trọng nữa."
+    },
+    {
+      "id": "chain-come-encourage-treat",
+      "title": "Cổ vũ bạn chọn món thoải mái để mình mời bù lần trước",
+      "nodeIds": [
+        "come-on",
+        "go-ahead",
+        "make-it-up-to"
+      ],
+      "links": [
+        "cause-result",
+        "cause-result"
+      ],
+      "spans": [
+        "Come on",
+        "go ahead",
+        "make it up to"
+      ],
+      "fullEn": "I smiled and said, 'Come on, go ahead and order dessert too—I really want to make it up to you for missing your birthday!'",
+      "fullVi": "Mình cười bảo: 'Thôi nào, cứ tự nhiên gọi thêm tráng miệng đi — mình thật lòng muốn bù đắp cho cậu vì lỡ sinh nhật lần trước!'"
+    },
+    {
+      "id": "chain-have-time-getaway",
+      "title": "Cuối tuần rảnh rỗi cùng đi chơi xa và tận hưởng trọn vẹn",
+      "nodeIds": [
+        "have-time",
+        "go-v-ing",
+        "take-care-of"
+      ],
+      "links": [
+        "condition-outcome",
+        "cause-result"
+      ],
+      "spans": [
+        "have time",
+        "go hiking",
+        "take care of"
+      ],
+      "fullEn": "If we have time this Sunday morning, let's go hiking in the hills and I'll take care of bringing sandwiches and water.",
+      "fullVi": "Nếu sáng Chủ Nhật này tụi mình rảnh thì đi leo núi nhé, mình sẽ lo phần mang bánh mì và nước uống."
     }
   ],
   "axes": [
@@ -6536,6 +7176,2166 @@
         "slotX": "measurement drift",
         "slotY": "standard baselines",
         "condition": "noisy field"
+      }
+    ]
+  },
+  "visuals": {
+    "verbPhysics": [
+      {
+        "verb": "GET",
+        "archetypeEn": "Reach & Shift",
+        "archetypeVi": "Chuyển trạng thái & Chạm đích",
+        "mentalRuleEn": "Not there yet -> cross the line into a new state, place, or skill.",
+        "mentalRuleVi": "Từ chưa có / chưa tới -> chạm đích hoặc chuyển sang trạng thái mới.",
+        "motionKind": "reach-shift",
+        "featuredPhraseIds": [
+          "get-home",
+          "get-over",
+          "get-the-hang-of",
+          "get-sth-done"
+        ]
+      },
+      {
+        "verb": "TAKE",
+        "archetypeEn": "Grab & Draw",
+        "archetypeVi": "Nắm lấy & Rút từ kho sẵn có",
+        "mentalRuleEn": "Reach out and grab, accept, or draw from an existing pool of time or energy.",
+        "mentalRuleVi": "Đưa tay nắm lấy, tiếp nhận hoặc tiêu hao từ nguồn sẵn có.",
+        "motionKind": "grab-draw",
+        "featuredPhraseIds": [
+          "take-a-break",
+          "it-takes-time",
+          "take-a-chance",
+          "take-notes"
+        ]
+      },
+      {
+        "verb": "MAKE",
+        "archetypeEn": "Forge from Zero",
+        "archetypeVi": "Tạo mới từ số 0 bằng chủ ý",
+        "mentalRuleEn": "Nothing existed yet -> apply willpower and effort to carve or build something new.",
+        "mentalRuleVi": "Chưa hề có sẵn -> dùng ý chí và lực để tự tạo ra cái mới.",
+        "motionKind": "forge-new",
+        "featuredPhraseIds": [
+          "make-time",
+          "make-up-ones-mind",
+          "make-it",
+          "make-it-up-to"
+        ]
+      },
+      {
+        "verb": "HAVE",
+        "archetypeEn": "Hold Inside",
+        "archetypeVi": "Đang nằm sẵn trong khung trải nghiệm",
+        "mentalRuleEn": "Already sitting inside your container — time, feelings, moments, or people you host.",
+        "mentalRuleVi": "Đã có sẵn trong tay hoặc đang trực tiếp trải qua trong khung thời gian đó.",
+        "motionKind": "hold-inside",
+        "featuredPhraseIds": [
+          "have-time",
+          "have-sb-over",
+          "have-second-thoughts",
+          "have-sbs-back"
+        ]
+      },
+      {
+        "verb": "GO",
+        "archetypeEn": "Move Away & Flow",
+        "archetypeVi": "Rời khỏi tâm & Tiến đi / Biến đổi",
+        "mentalRuleEn": "Move outward away from home base, keep flowing forward, or drift off course.",
+        "mentalRuleVi": "Di chuyển rời xa vị trí người nói, đi tiếp tới trước hoặc trượt hướng.",
+        "motionKind": "move-away",
+        "featuredPhraseIds": [
+          "go-out",
+          "go-over",
+          "go-for",
+          "go-through-tough-time"
+        ]
+      },
+      {
+        "verb": "COME",
+        "archetypeEn": "Move Toward Me",
+        "archetypeVi": "Tiến lại gần tôi & Lộ diện",
+        "mentalRuleEn": "Approach the speaker's center, emerge into view, or arrive unexpectedly.",
+        "mentalRuleVi": "Tiến về phía người nói, bỗng nảy ra hoặc lộ diện trước mắt.",
+        "motionKind": "move-toward",
+        "featuredPhraseIds": [
+          "come-over",
+          "come-up-with",
+          "come-up",
+          "come-through"
+        ]
+      }
+    ],
+    "scenes": [
+      {
+        "id": "scene-home-morning",
+        "title": "Home & Morning",
+        "subtitleEn": "Waking up, tidying the apartment, and heading out the door",
+        "subtitleVi": "Thức dậy, chuẩn bị buổi sáng, dọn nhà và ra khỏi cửa",
+        "imageName": "scene_home_morning",
+        "palette": "orange",
+        "hotspots": [
+          {
+            "id": "hs-hm-ready",
+            "phraseId": "get-ready",
+            "x": 0.24,
+            "y": 0.34,
+            "enCue": "Slipping on a jacket to be dressed"
+          },
+          {
+            "id": "hs-hm-bed",
+            "phraseId": "make-the-bed-dinner",
+            "x": 0.24,
+            "y": 0.68,
+            "enCue": "Smoothing the duvet neat and tidy"
+          },
+          {
+            "id": "hs-hm-going",
+            "phraseId": "get-going",
+            "x": 0.46,
+            "y": 0.57,
+            "enCue": "Keys in hand, time to head out"
+          },
+          {
+            "id": "hs-hm-meal",
+            "phraseId": "have-a-meal-drink",
+            "x": 0.57,
+            "y": 0.36,
+            "enCue": "Sitting down for warm coffee and pancakes"
+          },
+          {
+            "id": "hs-hm-bad",
+            "phraseId": "go-bad",
+            "x": 0.78,
+            "y": 0.35,
+            "enCue": "Spoiled milk smelling sour by the fridge"
+          },
+          {
+            "id": "hs-hm-rid",
+            "phraseId": "get-rid-of",
+            "x": 0.68,
+            "y": 0.64,
+            "enCue": "Clearing out old clutter you never use"
+          },
+          {
+            "id": "hs-hm-trash",
+            "phraseId": "take-out-trash",
+            "x": 0.83,
+            "y": 0.66,
+            "enCue": "Carrying the tied garbage bag outside"
+          }
+        ]
+      },
+      {
+        "id": "scene-commute-rush",
+        "title": "Commute & Rush",
+        "subtitleEn": "Boarding transit, traffic jams, detours, and reaching home",
+        "subtitleVi": "Lên xe buýt, bắt taxi, kẹt xe, lạc đường và về tới nhà",
+        "imageName": "scene_commute_rush",
+        "palette": "blue",
+        "hotspots": [
+          {
+            "id": "hs-cr-on",
+            "phraseId": "get-on",
+            "x": 0.21,
+            "y": 0.28,
+            "enCue": "Stepping up onto a big walk-in bus"
+          },
+          {
+            "id": "hs-cr-in",
+            "phraseId": "get-in",
+            "x": 0.23,
+            "y": 0.78,
+            "enCue": "Ducking into the tight seat of a cab"
+          },
+          {
+            "id": "hs-cr-hail",
+            "phraseId": "take-transport-photo",
+            "x": 0.5,
+            "y": 0.81,
+            "enCue": "Waving down a taxi for the ride"
+          },
+          {
+            "id": "hs-cr-traffic",
+            "phraseId": "get-stuck-in-traffic",
+            "x": 0.45,
+            "y": 0.57,
+            "enCue": "Cars frozen bumper to bumper"
+          },
+          {
+            "id": "hs-cr-lost",
+            "phraseId": "get-lost",
+            "x": 0.5,
+            "y": 0.28,
+            "enCue": "Unfolded map, no clue which turn"
+          },
+          {
+            "id": "hs-cr-makeit",
+            "phraseId": "make-it",
+            "x": 0.81,
+            "y": 0.3,
+            "enCue": "Reaching the airport gate just in time"
+          },
+          {
+            "id": "hs-cr-home",
+            "phraseId": "get-home",
+            "x": 0.83,
+            "y": 0.7,
+            "enCue": "Finally unlocking your own front door"
+          }
+        ]
+      },
+      {
+        "id": "scene-desk-decisions",
+        "title": "Desk & Decisions",
+        "subtitleEn": "From putting tasks off to reviewing details and locking choices",
+        "subtitleVi": "Từ trì hoãn, khởi động, soát kỹ chi tiết đến chốt quyết định",
+        "imageName": "scene_desk_decisions",
+        "palette": "violet",
+        "hotspots": [
+          {
+            "id": "hs-dd-around",
+            "phraseId": "get-around-to",
+            "x": 0.16,
+            "y": 0.25,
+            "enCue": "Dusty folder waiting for you to circle back"
+          },
+          {
+            "id": "hs-dd-started",
+            "phraseId": "get-started",
+            "x": 0.28,
+            "y": 0.44,
+            "enCue": "Rolling up sleeves to kick off the task"
+          },
+          {
+            "id": "hs-dd-notes",
+            "phraseId": "take-notes",
+            "x": 0.19,
+            "y": 0.84,
+            "enCue": "Jotting key highlights in a notebook"
+          },
+          {
+            "id": "hs-dd-over",
+            "phraseId": "go-over",
+            "x": 0.52,
+            "y": 0.55,
+            "enCue": "Checking every detail under a magnifier"
+          },
+          {
+            "id": "hs-dd-second",
+            "phraseId": "have-second-thoughts",
+            "x": 0.6,
+            "y": 0.23,
+            "enCue": "Pausing to doubt your earlier choice"
+          },
+          {
+            "id": "hs-dd-mind",
+            "phraseId": "make-up-ones-mind",
+            "x": 0.84,
+            "y": 0.32,
+            "enCue": "Planting the flag on one final path"
+          },
+          {
+            "id": "hs-dd-done",
+            "phraseId": "get-sth-done",
+            "x": 0.87,
+            "y": 0.74,
+            "enCue": "Wrapped up, checked off, completely finished"
+          }
+        ]
+      },
+      {
+        "id": "scene-calendar-energy",
+        "title": "Calendar & Energy",
+        "subtitleEn": "Free time vs carving time, overload, rest, and bouncing back",
+        "subtitleVi": "Thời gian rảnh vs tự tạo khe lịch, quá tải, nghỉ ngơi và hồi phục",
+        "imageName": "scene_calendar_energy",
+        "palette": "teal",
+        "hotspots": [
+          {
+            "id": "hs-ce-havetime",
+            "phraseId": "have-time",
+            "x": 0.21,
+            "y": 0.3,
+            "enCue": "Wide open empty squares already on your calendar"
+          },
+          {
+            "id": "hs-ce-maketime",
+            "phraseId": "make-time",
+            "x": 0.49,
+            "y": 0.31,
+            "enCue": "Prying packed blocks apart to carve a slot"
+          },
+          {
+            "id": "hs-ce-taketime",
+            "phraseId": "it-takes-time",
+            "x": 0.35,
+            "y": 0.44,
+            "enCue": "Golden sand steadily draining to finish"
+          },
+          {
+            "id": "hs-ce-plate",
+            "phraseId": "have-a-lot-on-ones-plate",
+            "x": 0.21,
+            "y": 0.7,
+            "enCue": "Balancing a wobbling mountain of tasks"
+          },
+          {
+            "id": "hs-ce-cold",
+            "phraseId": "come-down-with",
+            "x": 0.53,
+            "y": 0.72,
+            "enCue": "Blanket, tea, and tissues as a cold hits"
+          },
+          {
+            "id": "hs-ce-break",
+            "phraseId": "take-a-break",
+            "x": 0.78,
+            "y": 0.28,
+            "enCue": "Stepping onto the balcony to pause and breathe"
+          },
+          {
+            "id": "hs-ce-better",
+            "phraseId": "get-better",
+            "x": 0.85,
+            "y": 0.73,
+            "enCue": "Fresh energy returning in warm morning sun"
+          }
+        ]
+      },
+      {
+        "id": "scene-doorstep-hangout",
+        "title": "Doorstep & Hangout",
+        "subtitleEn": "Guest vs host perspective, welcoming friends, and going out",
+        "subtitleVi": "Chiều chủ – khách tại cửa nhà, đón bạn ghé chơi và ra phố hẹn hò",
+        "imageName": "scene_doorstep_hangout",
+        "palette": "rose",
+        "hotspots": [
+          {
+            "id": "hs-dh-athome",
+            "phraseId": "make-yourself-at-home",
+            "x": 0.18,
+            "y": 0.45,
+            "enCue": "Kicking back barefoot on a friend's cozy sofa"
+          },
+          {
+            "id": "hs-dh-comeover",
+            "phraseId": "come-over",
+            "x": 0.39,
+            "y": 0.63,
+            "enCue": "Walking toward a friend's glowing front door"
+          },
+          {
+            "id": "hs-dh-haveover",
+            "phraseId": "have-sb-over",
+            "x": 0.56,
+            "y": 0.6,
+            "enCue": "Host opening arms wide to welcome guests inside"
+          },
+          {
+            "id": "hs-dh-shoes",
+            "phraseId": "take-off-clothes",
+            "x": 0.62,
+            "y": 0.74,
+            "enCue": "Slipping sneakers onto the entryway rack"
+          },
+          {
+            "id": "hs-dh-goodtime",
+            "phraseId": "have-a-good-time",
+            "x": 0.66,
+            "y": 0.31,
+            "enCue": "Laughing under warm glowing balcony lanterns"
+          },
+          {
+            "id": "hs-dh-goout",
+            "phraseId": "go-out",
+            "x": 0.88,
+            "y": 0.34,
+            "enCue": "Heading out under twinkling city street lights"
+          },
+          {
+            "id": "hs-dh-together",
+            "phraseId": "get-together",
+            "x": 0.79,
+            "y": 0.7,
+            "enCue": "Friends meeting up and clinking coffee cups"
+          }
+        ]
+      },
+      {
+        "id": "scene-friction-repair",
+        "title": "Friction & Repair",
+        "subtitleEn": "When surprises strike, pushing through storms, and making amends",
+        "subtitleVi": "Khi sự cố ập tới, vượt bão, sát cánh và hàn gắn lại niềm tin",
+        "imageName": "scene_friction_repair",
+        "palette": "emerald",
+        "hotspots": [
+          {
+            "id": "hs-fr-comeup",
+            "phraseId": "come-up",
+            "x": 0.14,
+            "y": 0.41,
+            "enCue": "An unexpected bolt interrupting your smooth path"
+          },
+          {
+            "id": "hs-fr-wrong",
+            "phraseId": "go-wrong",
+            "x": 0.22,
+            "y": 0.84,
+            "enCue": "Snapped bike chain and spilled coffee mishap"
+          },
+          {
+            "id": "hs-fr-tough",
+            "phraseId": "go-through-tough-time",
+            "x": 0.33,
+            "y": 0.49,
+            "enCue": "Trudging steadily across a stormy rainy bridge"
+          },
+          {
+            "id": "hs-fr-through",
+            "phraseId": "get-through",
+            "x": 0.61,
+            "y": 0.64,
+            "enCue": "Stepping out of the dark tunnel into sunshine"
+          },
+          {
+            "id": "hs-fr-back",
+            "phraseId": "have-sbs-back",
+            "x": 0.63,
+            "y": 0.25,
+            "enCue": "Loyal friend shielding you with an umbrella behind"
+          },
+          {
+            "id": "hs-fr-makeup",
+            "phraseId": "make-it-up-to",
+            "x": 0.77,
+            "y": 0.76,
+            "enCue": "Bringing a thoughtful cake box to make amends"
+          },
+          {
+            "id": "hs-fr-along",
+            "phraseId": "get-along-with",
+            "x": 0.86,
+            "y": 0.23,
+            "enCue": "Laughing and high-fiving in easy harmony"
+          }
+        ]
+      }
+    ],
+    "forceBoards": [
+      {
+        "id": "fb-space-vehicles",
+        "title": "Space & Vehicles",
+        "subtitleEn": "Surface deck (ON) vs enclosed box (IN) vs direct home beacon",
+        "subtitleVi": "Mặt sàn rộng (ON) vs hộp kín (IN) vs đích đến & về nhà",
+        "leftAnchorEn": "Board / Enter",
+        "rightAnchorEn": "Arrive Home",
+        "items": [
+          {
+            "phraseId": "get-on",
+            "diagramKind": "step-onto-deck",
+            "shortLabelEn": "Step onto deck",
+            "enCue": "Climb onto a walk-in bus, train, or plane",
+            "microContrastEn": "Flat open floor you can stand on -> ON."
+          },
+          {
+            "phraseId": "get-off",
+            "diagramKind": "step-off-deck",
+            "shortLabelEn": "Step off deck",
+            "enCue": "Step down from a bus or train onto the platform",
+            "microContrastEn": "Leave a flat transit deck -> OFF."
+          },
+          {
+            "phraseId": "get-in",
+            "diagramKind": "enter-box",
+            "shortLabelEn": "Slide into box",
+            "enCue": "Duck inside a tight car or taxi seat",
+            "microContrastEn": "Enclosed low cabin you bend into -> IN."
+          },
+          {
+            "phraseId": "get-out-of",
+            "diagramKind": "exit-box",
+            "shortLabelEn": "Exit closed box",
+            "enCue": "Climb out of a car or taxi cabin",
+            "microContrastEn": "Step out of an enclosed box -> OUT OF."
+          },
+          {
+            "phraseId": "get-to-place",
+            "diagramKind": "pin-destination",
+            "shortLabelEn": "Reach map pin",
+            "enCue": "Arrive at a specific place like work or airport",
+            "microContrastEn": "Named destination takes TO (get to work)."
+          },
+          {
+            "phraseId": "get-home",
+            "diagramKind": "direct-home-beacon",
+            "shortLabelEn": "Direct home lock",
+            "enCue": "Reach your own home — zero preposition needed",
+            "microContrastEn": "Home pulls directly -> never add 'to'."
+          }
+        ]
+      },
+      {
+        "id": "fb-time-physics",
+        "title": "Time Physics",
+        "subtitleEn": "Open container (HAVE) vs draining sand (TAKE) vs carved slot (MAKE)",
+        "subtitleVi": "Có sẵn (HAVE) vs tốn lượng (TAKE) vs tự tách khe (MAKE)",
+        "leftAnchorEn": "Passive / Free",
+        "rightAnchorEn": "Active / Carved",
+        "items": [
+          {
+            "phraseId": "have-time",
+            "diagramKind": "open-slot",
+            "shortLabelEn": "Open calendar cell",
+            "enCue": "Free gap already waiting in your schedule",
+            "microContrastEn": "Zero effort — the empty slot is already there."
+          },
+          {
+            "phraseId": "it-takes-time",
+            "diagramKind": "flowing-hourglass",
+            "shortLabelEn": "Draining hourglass",
+            "enCue": "Activity consumes a stretch of minutes or hours",
+            "microContrastEn": "The task pulls time away from your clock."
+          },
+          {
+            "phraseId": "make-time",
+            "diagramKind": "carve-packed-slot",
+            "shortLabelEn": "Carve packed wall",
+            "enCue": "Push busy blocks aside to create a gap",
+            "microContrastEn": "You weren't free — you forced a slot open."
+          },
+          {
+            "phraseId": "take-your-time",
+            "diagramKind": "calm-slow-wave",
+            "shortLabelEn": "Unhurried slow wave",
+            "enCue": "No rush at all — move at an easy pace",
+            "microContrastEn": "Draw as much calm time as you need."
+          }
+        ]
+      },
+      {
+        "id": "fb-obstacles-momentum",
+        "title": "Obstacles & Paths",
+        "subtitleEn": "How you meet sudden blockers, tunnels, barriers, and delayed tasks",
+        "subtitleVi": "Chạm vật cản, kẹt cứng, xuyên hầm, vượt rào và vòng lại làm nốt",
+        "leftAnchorEn": "Blocked / Hit",
+        "rightAnchorEn": "Cleared / Done",
+        "items": [
+          {
+            "phraseId": "come-up",
+            "diagramKind": "sudden-spike",
+            "shortLabelEn": "Sudden pop spike",
+            "enCue": "An urgent surprise pops right into your path",
+            "microContrastEn": "Appears upward out of nowhere into your day."
+          },
+          {
+            "phraseId": "get-stuck-in-traffic",
+            "diagramKind": "jammed-gears",
+            "shortLabelEn": "Jammed motion",
+            "enCue": "Forward movement completely locked in place",
+            "microContrastEn": "Zero forward progress until traffic breaks."
+          },
+          {
+            "phraseId": "go-through-tough-time",
+            "diagramKind": "dark-tunnel-walk",
+            "shortLabelEn": "Inside dark tunnel",
+            "enCue": "Enduring the middle of a difficult stretch",
+            "microContrastEn": "Focus is on experiencing the hard journey inside."
+          },
+          {
+            "phraseId": "get-over",
+            "diagramKind": "hop-over-wall",
+            "shortLabelEn": "Arc over barrier",
+            "enCue": "Recover past an illness, setback, or heartbreak",
+            "microContrastEn": "Clear the emotional or physical wall behind you."
+          },
+          {
+            "phraseId": "get-through",
+            "diagramKind": "break-into-light",
+            "shortLabelEn": "Break out to light",
+            "enCue": "Survive a tough week and emerge on the far side",
+            "microContrastEn": "Focus is on successfully reaching the bright exit."
+          },
+          {
+            "phraseId": "get-around-to",
+            "diagramKind": "orbit-back-to-corner",
+            "shortLabelEn": "Orbit back to task",
+            "enCue": "Finally circle back to a neglected small task",
+            "microContrastEn": "Takes +V-ing; looping back after delays."
+          }
+        ]
+      },
+      {
+        "id": "fb-look-depth",
+        "title": "Look & Review Depth",
+        "subtitleEn": "From a 1-second glance to scanning every line and deep file stack",
+        "subtitleVi": "Từ liếc nhanh 1 giây đến kính lúp, ghi chú và rà xuyên cả xấp",
+        "leftAnchorEn": "Quick Glance",
+        "rightAnchorEn": "Deep Scan",
+        "items": [
+          {
+            "phraseId": "have-a-look",
+            "diagramKind": "quick-glance-ray",
+            "shortLabelEn": "Light glance ray",
+            "enCue": "Casual quick peek without heavy commitment",
+            "microContrastEn": "Lightest touch — just cast an eye over it."
+          },
+          {
+            "phraseId": "take-a-look",
+            "diagramKind": "focused-lens",
+            "shortLabelEn": "Focused lens",
+            "enCue": "Deliberately inspect something to check or diagnose",
+            "microContrastEn": "More intentional focus than 'have a look'."
+          },
+          {
+            "phraseId": "take-notes",
+            "diagramKind": "capture-pins",
+            "shortLabelEn": "Pin key points",
+            "enCue": "Pull key facts out onto paper while listening",
+            "microContrastEn": "Extract & keep insights so they don't slip away."
+          },
+          {
+            "phraseId": "go-over",
+            "diagramKind": "line-scan-beam",
+            "shortLabelEn": "Line-by-line beam",
+            "enCue": "Review a plan or report carefully from top to bottom",
+            "microContrastEn": "Sweeps methodically over every detail."
+          },
+          {
+            "phraseId": "go-through-documents",
+            "diagramKind": "stack-x-ray",
+            "shortLabelEn": "Pierce whole stack",
+            "enCue": "Process every item inside a pile of emails or docs",
+            "microContrastEn": "Moves sequentially from first sheet to last."
+          }
+        ]
+      },
+      {
+        "id": "fb-idea-decision",
+        "title": "Idea -> Decision Pipeline",
+        "subtitleEn": "From total fog to a hunch, spark, U-turn doubt, lock, and launch",
+        "subtitleVi": "Từ mù mờ -> linh cảm -> lóe ý -> chùn bước -> chốt -> triển khai",
+        "leftAnchorEn": "Fog / Unsure",
+        "rightAnchorEn": "Locked / Go",
+        "items": [
+          {
+            "phraseId": "have-no-idea",
+            "diagramKind": "blank-fog",
+            "shortLabelEn": "Blank mist",
+            "enCue": "Zero signal in your mind — completely clueless",
+            "microContrastEn": "Empty mental screen, no guess yet."
+          },
+          {
+            "phraseId": "have-a-feeling",
+            "diagramKind": "radar-ripple",
+            "shortLabelEn": "Soft intuition pulse",
+            "enCue": "Quiet gut hunch before you have hard proof",
+            "microContrastEn": "Faint signal sensed inside, not confirmed."
+          },
+          {
+            "phraseId": "come-up-with",
+            "diagramKind": "rising-spark",
+            "shortLabelEn": "Rising idea spark",
+            "enCue": "Invent or surface a fresh plan or solution",
+            "microContrastEn": "New thought rises up into clear view."
+          },
+          {
+            "phraseId": "have-second-thoughts",
+            "diagramKind": "u-turn-fork",
+            "shortLabelEn": "Hesitating U-turn",
+            "enCue": "Starting to doubt a choice you already leaned toward",
+            "microContrastEn": "Pulls back right at the decision fork."
+          },
+          {
+            "phraseId": "make-up-ones-mind",
+            "diagramKind": "converging-lock",
+            "shortLabelEn": "Converging lock",
+            "enCue": "End all hesitation and snap firmly onto one option",
+            "microContrastEn": "Closes the debate inside your own head."
+          },
+          {
+            "phraseId": "go-ahead-with",
+            "diagramKind": "launch-arrow",
+            "shortLabelEn": "Green launch vector",
+            "enCue": "Move forward and put the approved plan in motion",
+            "microContrastEn": "Decision turns into outward forward action."
+          }
+        ]
+      },
+      {
+        "id": "fb-perspective-vectors",
+        "title": "Perspective Vectors",
+        "subtitleEn": "Camera viewpoint: moving toward my door vs hosting vs heading out",
+        "subtitleVi": "Chiều không gian từ góc nhìn người nói: ghé tới, đón tại nhà, ra phố",
+        "leftAnchorEn": "Toward Me",
+        "rightAnchorEn": "Out Into World",
+        "items": [
+          {
+            "phraseId": "come-over",
+            "diagramKind": "arrow-into-home",
+            "shortLabelEn": "Arrow into my home",
+            "enCue": "Guest travels over toward where the speaker lives",
+            "microContrastEn": "Motion points INWARD toward the speaker."
+          },
+          {
+            "phraseId": "have-sb-over",
+            "diagramKind": "home-welcome-ring",
+            "shortLabelEn": "Host welcome halo",
+            "enCue": "You hold and host friends inside your own home",
+            "microContrastEn": "Host's perspective — guests are inside your space."
+          },
+          {
+            "phraseId": "go-out",
+            "diagramKind": "double-exit-home",
+            "shortLabelEn": "Step out together",
+            "enCue": "Leave home to socialize for dinner or drinks",
+            "microContrastEn": "Motion points OUTWARD away from home."
+          },
+          {
+            "phraseId": "take-sb-out",
+            "diagramKind": "leading-arc-out",
+            "shortLabelEn": "Lead & treat out",
+            "enCue": "Invite and treat someone to dinner or coffee out",
+            "microContrastEn": "You actively bring them out and usually host/pay."
+          },
+          {
+            "phraseId": "get-back-to",
+            "diagramKind": "ping-pong-wave",
+            "shortLabelEn": "Reply signal loop",
+            "enCue": "Follow up later with an answer or message",
+            "microContrastEn": "Sends the conversational ball back to them."
+          }
+        ]
+      },
+      {
+        "id": "fb-agency-effort",
+        "title": "Agency & Effort",
+        "subtitleEn": "Outsourcing to others vs finishing yourself vs going the extra mile",
+        "subtitleVi": "Thuê ngoài làm hộ vs tự làm xong vs dốc sức đi đường vòng vì người khác",
+        "leftAnchorEn": "Delegated",
+        "rightAnchorEn": "Max Effort",
+        "items": [
+          {
+            "phraseId": "have-sth-done",
+            "diagramKind": "delegated-gear",
+            "shortLabelEn": "Handoff service gear",
+            "enCue": "Pay or arrange for a pro to fix or cut it for you",
+            "microContrastEn": "Someone else performs the hands-on work."
+          },
+          {
+            "phraseId": "get-sth-done",
+            "diagramKind": "finish-tape-cross",
+            "shortLabelEn": "Cross finish tape",
+            "enCue": "Push through until the task is completely finished",
+            "microContrastEn": "Focuses on achieving the completed outcome."
+          },
+          {
+            "phraseId": "make-an-effort",
+            "diagramKind": "uphill-push",
+            "shortLabelEn": "Uphill push vector",
+            "enCue": "Put real intentional energy into improving or trying",
+            "microContrastEn": "Visible active exertion against gravity."
+          },
+          {
+            "phraseId": "go-out-of-ones-way",
+            "diagramKind": "generous-detour",
+            "shortLabelEn": "Generous wide detour",
+            "enCue": "Take extra trouble off your path just to help",
+            "microContrastEn": "Deliberate extra curve far beyond obligation."
+          }
+        ]
+      },
+      {
+        "id": "fb-opportunity-risk",
+        "title": "Opportunity & Risk",
+        "subtitleEn": "From a quiet opening to testing the water, leaping, and going all-in",
+        "subtitleVi": "Từ dịp sẵn có -> thử nhẹ -> dám liều nhảy qua -> lao thẳng tới đích",
+        "leftAnchorEn": "Safe Opening",
+        "rightAnchorEn": "Bold Leap",
+        "items": [
+          {
+            "phraseId": "have-a-chance",
+            "diagramKind": "open-window",
+            "shortLabelEn": "Open opportunity",
+            "enCue": "A favorable window happens to be available to you",
+            "microContrastEn": "Passive — the door is simply open right now."
+          },
+          {
+            "phraseId": "have-a-go",
+            "diagramKind": "gentle-dip",
+            "shortLabelEn": "Light playful try",
+            "enCue": "Give something a casual low-stakes attempt",
+            "microContrastEn": "Friendly experiment without heavy risk."
+          },
+          {
+            "phraseId": "take-a-chance",
+            "diagramKind": "leap-gap",
+            "shortLabelEn": "Leap across gap",
+            "enCue": "Accept uncertainty and jump despite possible failure",
+            "microContrastEn": "Consciously embraces real risk for reward."
+          },
+          {
+            "phraseId": "go-for",
+            "diagramKind": "rocket-target",
+            "shortLabelEn": "Full-speed launch",
+            "enCue": "Commit wholeheartedly and chase the goal",
+            "microContrastEn": "Maximum momentum straight toward the target."
+          }
+        ]
+      },
+      {
+        "id": "fb-health-energy",
+        "title": "Energy & Recovery Wave",
+        "subtitleEn": "Catching a cold, heavy days, pausing, pacing, and rising back up",
+        "subtitleVi": "Chớm ốm -> ngày kiệt sức -> bấm tạm dừng -> thả lỏng -> hồi phục",
+        "leftAnchorEn": "Drained / Ill",
+        "rightAnchorEn": "Recovered",
+        "items": [
+          {
+            "phraseId": "come-down-with",
+            "diagramKind": "dipping-wave",
+            "shortLabelEn": "Energy dipping down",
+            "enCue": "Early symptoms pulling your body downward into flu",
+            "microContrastEn": "Downward onset of a minor illness."
+          },
+          {
+            "phraseId": "have-a-rough-day",
+            "diagramKind": "heavy-jagged-load",
+            "shortLabelEn": "Jagged heavy load",
+            "enCue": "Carrying nonstop friction and exhaustion all day",
+            "microContrastEn": "Describes the tough experience you endured."
+          },
+          {
+            "phraseId": "take-a-break",
+            "diagramKind": "pause-bars",
+            "shortLabelEn": "Clean pause bars",
+            "enCue": "Step away briefly from work to recharge",
+            "microContrastEn": "Deliberate short stop in the middle of action."
+          },
+          {
+            "phraseId": "take-it-easy",
+            "diagramKind": "gentle-flat-wave",
+            "shortLabelEn": "Calm smooth wave",
+            "enCue": "Lower the pressure and stay gentle with yourself",
+            "microContrastEn": "Softens intensity rather than stopping completely."
+          },
+          {
+            "phraseId": "get-better",
+            "diagramKind": "rising-recovery",
+            "shortLabelEn": "Rising curve up",
+            "enCue": "Health and vitality climbing cleanly back to full",
+            "microContrastEn": "State shifts upward from sick to well."
+          }
+        ]
+      },
+      {
+        "id": "fb-mistake-repair",
+        "title": "Mistake & Repair",
+        "subtitleEn": "Derailing, slipping up, shielding with excuses, and repairing trust",
+        "subtitleVi": "Trật ray -> phạm lỗi -> dựng khiên viện cớ -> bù đắp lỗi / đền bù cho người",
+        "leftAnchorEn": "Slip / Dodge",
+        "rightAnchorEn": "Full Repair",
+        "items": [
+          {
+            "phraseId": "go-wrong",
+            "diagramKind": "derailed-track",
+            "shortLabelEn": "Derailed track",
+            "enCue": "A plan or machine unexpectedly breaks off track",
+            "microContrastEn": "Neutral — things malfunctioned without blaming intent."
+          },
+          {
+            "phraseId": "make-a-mistake",
+            "diagramKind": "crack-line",
+            "shortLabelEn": "Slip crack line",
+            "enCue": "Create an unintended error by your own action",
+            "microContrastEn": "English always says MAKE (never 'do') a mistake."
+          },
+          {
+            "phraseId": "make-an-excuse",
+            "diagramKind": "deflect-shield",
+            "shortLabelEn": "Deflecting shield",
+            "enCue": "Invent a weak reason to dodge blame or duty",
+            "microContrastEn": "Pushes responsibility away instead of fixing."
+          },
+          {
+            "phraseId": "make-up-for",
+            "diagramKind": "fill-missing-piece",
+            "shortLabelEn": "Fill missing gap",
+            "enCue": "Compensate for lost time or a specific mistake (sth)",
+            "microContrastEn": "Target is a THING (make up for lost time)."
+          },
+          {
+            "phraseId": "make-it-up-to",
+            "diagramKind": "bridge-to-person",
+            "shortLabelEn": "Warm bridge to person",
+            "enCue": "Do something kind to repair feelings with someone (sb)",
+            "microContrastEn": "Target is a PERSON (make it up to you)."
+          }
+        ]
+      },
+      {
+        "id": "fb-skill-mastery",
+        "title": "Skill & Habit Curve",
+        "subtitleEn": "Planting a hobby -> magnetic pull -> syncing rhythm -> mastery climb",
+        "subtitleVi": "Bắt đầu bộ môn -> bị cuốn vào -> quen nếp -> bắt được nhịp -> lên tay",
+        "leftAnchorEn": "Day 1 Start",
+        "rightAnchorEn": "True Mastery",
+        "items": [
+          {
+            "phraseId": "take-up",
+            "diagramKind": "plant-seed",
+            "shortLabelEn": "Plant new hobby",
+            "enCue": "Start a brand-new regular sport or hobby",
+            "microContrastEn": "Picks up a new activity for the first time."
+          },
+          {
+            "phraseId": "get-into",
+            "diagramKind": "magnetic-pull",
+            "shortLabelEn": "Magnetic draw in",
+            "enCue": "Become genuinely hooked and excited by a topic",
+            "microContrastEn": "Emotional fascination pulling you deeper."
+          },
+          {
+            "phraseId": "get-used-to",
+            "diagramKind": "align-waves",
+            "shortLabelEn": "Syncing rhythms",
+            "enCue": "Adapt until something unfamiliar feels normal",
+            "microContrastEn": "Trap: takes +V-ing / noun (get used to waking)."
+          },
+          {
+            "phraseId": "get-the-hang-of",
+            "diagramKind": "click-balance",
+            "shortLabelEn": "Balance clicks in",
+            "enCue": "Catch the intuitive knack of how a skill works",
+            "microContrastEn": "The exact 'aha!' moment your hands feel it."
+          },
+          {
+            "phraseId": "get-better-at",
+            "diagramKind": "ascending-steps",
+            "shortLabelEn": "Ascending skill steps",
+            "enCue": "Measurably improve step by step through practice",
+            "microContrastEn": "Trap: takes +V-ing (get better at speaking)."
+          }
+        ]
+      },
+      {
+        "id": "fb-back-quartet",
+        "title": "The BACK Quartet",
+        "subtitleEn": "Four different vectors sharing one tiny word: BACK",
+        "subtitleVi": "Cùng 1 chữ BACK nhưng 4 chiều vật lý hoàn toàn khác biệt",
+        "leftAnchorEn": "Send / Retreat",
+        "rightAnchorEn": "Return / Reply",
+        "items": [
+          {
+            "phraseId": "take-sth-back",
+            "diagramKind": "reverse-item-return",
+            "shortLabelEn": "Carry item back",
+            "enCue": "Return a faulty item to the shop — or retract words",
+            "microContrastEn": "Carries an object (or statement) in reverse."
+          },
+          {
+            "phraseId": "go-back",
+            "diagramKind": "retreat-away",
+            "shortLabelEn": "Head back away",
+            "enCue": "Return to a previous place away from here",
+            "microContrastEn": "Moves AWAY from where the speaker is now."
+          },
+          {
+            "phraseId": "come-back",
+            "diagramKind": "return-to-center",
+            "shortLabelEn": "Return to home base",
+            "enCue": "Arrive back toward the speaker's location",
+            "microContrastEn": "Moves TOWARD the speaker's center."
+          },
+          {
+            "phraseId": "get-back-to",
+            "diagramKind": "ping-pong-wave",
+            "shortLabelEn": "Follow-up reply",
+            "enCue": "Respond to someone's message once you have info",
+            "microContrastEn": "Communication boomerang, not physical travel."
+          }
+        ]
+      },
+      {
+        "id": "fb-morning-home",
+        "title": "Morning & Home Rhythm",
+        "subtitleEn": "Getting dressed, making meals, and clearing home clutter",
+        "subtitleVi": "Thay đồ, nấu dọn bữa sáng và xử lý đồ hỏng / rác trong nhà",
+        "leftAnchorEn": "Prepare & Build",
+        "rightAnchorEn": "Clear Out",
+        "items": [
+          {
+            "phraseId": "get-ready",
+            "diagramKind": "drape-layer-on",
+            "shortLabelEn": "Suit up ready",
+            "enCue": "Put clothes and gear on to be ready to leave",
+            "microContrastEn": "More natural than 'wear clothes' for getting dressed."
+          },
+          {
+            "phraseId": "make-the-bed-dinner",
+            "diagramKind": "snap-pieces-together",
+            "shortLabelEn": "Assemble tidy home",
+            "enCue": "Smooth sheets neat or cook a warm meal from scratch",
+            "microContrastEn": "MAKE builds order or food where none existed."
+          },
+          {
+            "phraseId": "have-a-meal-drink",
+            "diagramKind": "open-slot",
+            "shortLabelEn": "Enjoy meal inside",
+            "enCue": "Sit down and enjoy breakfast, lunch, or coffee",
+            "microContrastEn": "HAVE frames meals as relaxed experiences."
+          },
+          {
+            "phraseId": "make-a-mess",
+            "diagramKind": "crack-line",
+            "shortLabelEn": "Scatter chaos",
+            "enCue": "Turn a tidy kitchen or desk into total clutter",
+            "microContrastEn": "Active creation of disorder — always MAKE."
+          },
+          {
+            "phraseId": "go-bad",
+            "diagramKind": "dipping-wave",
+            "shortLabelEn": "Spoil downward",
+            "enCue": "Milk or fresh food turns sour and inedible",
+            "microContrastEn": "GO marks natural drift into a worse state."
+          },
+          {
+            "phraseId": "get-rid-of",
+            "diagramKind": "tuck-into-drawer",
+            "shortLabelEn": "Clear away forever",
+            "enCue": "Throw out or donate clutter you no longer want",
+            "microContrastEn": "Focus is freeing yourself from the unwanted item."
+          },
+          {
+            "phraseId": "take-out-trash",
+            "diagramKind": "double-exit-home",
+            "shortLabelEn": "Carry bag outside",
+            "enCue": "Lift the tied garbage bag out of the house",
+            "microContrastEn": "Physically grabs and moves trash OUT the door."
+          }
+        ]
+      },
+      {
+        "id": "fb-daily-transit",
+        "title": "Daily Departure & Motion",
+        "subtitleEn": "Alarms ringing, heading out, navigating, and arriving on time",
+        "subtitleVi": "Chuông reo, xuất phát, bắt xe, lạc hướng và kịp giờ",
+        "leftAnchorEn": "Alarm & Start",
+        "rightAnchorEn": "Make It & Unwind",
+        "items": [
+          {
+            "phraseId": "go-off",
+            "diagramKind": "switch-flip-on",
+            "shortLabelEn": "Trigger sudden burst",
+            "enCue": "Alarm clock suddenly rings or lights snap out",
+            "microContrastEn": "Sudden trigger from silent standby into action."
+          },
+          {
+            "phraseId": "get-going",
+            "diagramKind": "launch-arrow",
+            "shortLabelEn": "Set off now",
+            "enCue": "Wrap up chatting and start moving out the door",
+            "microContrastEn": "Shifts you from staying still into motion."
+          },
+          {
+            "phraseId": "take-transport-photo",
+            "diagramKind": "swoop-grab-go",
+            "shortLabelEn": "Grab ride or snap",
+            "enCue": "Catch a bus/taxi or capture a quick photo",
+            "microContrastEn": "TAKE picks up an available service or snapshot."
+          },
+          {
+            "phraseId": "get-lost",
+            "diagramKind": "crossroads-compass",
+            "shortLabelEn": "Lose direction",
+            "enCue": "Can't tell which turn leads back on track",
+            "microContrastEn": "Passive shift into confusion — don't shout 'Get lost!'."
+          },
+          {
+            "phraseId": "make-it",
+            "diagramKind": "finish-tape-cross",
+            "shortLabelEn": "Beat the clock",
+            "enCue": "Succeed in arriving on time despite tight odds",
+            "microContrastEn": "MAKE highlights effort conquering the deadline."
+          },
+          {
+            "phraseId": "take-off-clothes",
+            "diagramKind": "place-down-pad",
+            "shortLabelEn": "Peel layer off",
+            "enCue": "Remove jacket or slip shoes off by the door",
+            "microContrastEn": "Opposite of PUT ON — pulls a layer away."
+          }
+        ]
+      },
+      {
+        "id": "fb-work-execution",
+        "title": "Work Execution & Momentum",
+        "subtitleEn": "Kicking off, jumping right in, struggling, and seeing results",
+        "subtitleVi": "Khởi động, lao vào làm ngay, vật lộn và chạm thành quả",
+        "leftAnchorEn": "Kick Off",
+        "rightAnchorEn": "Realize Goal",
+        "items": [
+          {
+            "phraseId": "get-started",
+            "diagramKind": "launch-arrow",
+            "shortLabelEn": "Cross start line",
+            "enCue": "Break inertia and begin working on a task",
+            "microContrastEn": "Focuses on transitioning from idle to active."
+          },
+          {
+            "phraseId": "get-right-on-it",
+            "diagramKind": "rocket-target",
+            "shortLabelEn": "Instant zero-delay",
+            "enCue": "Drop everything and start fixing it immediately",
+            "microContrastEn": "Immediate urgent response right after a request."
+          },
+          {
+            "phraseId": "take-action",
+            "diagramKind": "leap-gap",
+            "shortLabelEn": "Decisive move",
+            "enCue": "Stop talking and actually do something concrete",
+            "microContrastEn": "Stronger and broader than just starting a chore."
+          },
+          {
+            "phraseId": "have-a-hard-time",
+            "diagramKind": "uphill-push",
+            "shortLabelEn": "Rough friction",
+            "enCue": "Struggle noticeably while trying to do something",
+            "microContrastEn": "Trap: takes +V-ing (hard time sleeping)."
+          },
+          {
+            "phraseId": "make-progress",
+            "diagramKind": "ascending-steps",
+            "shortLabelEn": "Build visible gains",
+            "enCue": "Move measurably forward closer to your goal",
+            "microContrastEn": "Always MAKE (never 'do') progress."
+          },
+          {
+            "phraseId": "come-true",
+            "diagramKind": "horizon-look-ahead",
+            "shortLabelEn": "Dream arrives real",
+            "enCue": "A long-held hope finally happens in real life",
+            "microContrastEn": "Reality arrives toward your wish — COME."
+          }
+        ]
+      },
+      {
+        "id": "fb-schedule-priority",
+        "title": "Load, Plans & Priorities",
+        "subtitleEn": "Heavy workload vs intentional planning vs flowing smoothly",
+        "subtitleVi": "Quá tải công việc vs lập kế hoạch, giữ nguyên tắc và thuận dòng",
+        "leftAnchorEn": "Overloaded",
+        "rightAnchorEn": "Intentional / Calm",
+        "items": [
+          {
+            "phraseId": "have-a-lot-on-ones-plate",
+            "diagramKind": "heavy-jagged-load",
+            "shortLabelEn": "Stacked heavy plate",
+            "enCue": "Juggling too many responsibilities at once",
+            "microContrastEn": "Container imagery — your plate is completely full."
+          },
+          {
+            "phraseId": "take-a-lot-of-time",
+            "diagramKind": "flowing-hourglass",
+            "shortLabelEn": "Heavy time drain",
+            "enCue": "Demands huge amounts of hours and effort",
+            "microContrastEn": "Emphasizes the heavy cost pulled from you."
+          },
+          {
+            "phraseId": "make-plans",
+            "diagramKind": "push-later-clock",
+            "shortLabelEn": "Arrange ahead",
+            "enCue": "Schedule a trip, dinner, or reservation in advance",
+            "microContrastEn": "Actively creates future structure from scratch."
+          },
+          {
+            "phraseId": "make-a-point",
+            "diagramKind": "locked-vault-dot",
+            "shortLabelEn": "Deliberate rule",
+            "enCue": "Always make sure to keep one intentional habit",
+            "microContrastEn": "Trap: make a point OF + V-ing."
+          },
+          {
+            "phraseId": "come-first",
+            "diagramKind": "lift-from-cluster",
+            "shortLabelEn": "Top #1 priority",
+            "enCue": "Ranks above every other demand in your life",
+            "microContrastEn": "Stands right at the front of your mental queue."
+          },
+          {
+            "phraseId": "go-with-the-flow",
+            "diagramKind": "calm-slow-wave",
+            "shortLabelEn": "Ride natural current",
+            "enCue": "Stay flexible and adapt calmly without forcing",
+            "microContrastEn": "Opposite of rigid planning — relax into motion."
+          }
+        ]
+      },
+      {
+        "id": "fb-choice-control",
+        "title": "Choice, Control & Selection",
+        "subtitleEn": "Being cornered vs holding an idea vs locking in the winning option",
+        "subtitleVi": "Bị động hết đường chọn vs nhắm sẵn ý vs chốt phương án",
+        "leftAnchorEn": "Cornered / Spark",
+        "rightAnchorEn": "Locked Decision",
+        "items": [
+          {
+            "phraseId": "have-no-choice",
+            "diagramKind": "bend-yield-wall",
+            "shortLabelEn": "Single forced path",
+            "enCue": "Every other option is closed — only one way left",
+            "microContrastEn": "Passive situation where circumstances decide."
+          },
+          {
+            "phraseId": "come-to-mind",
+            "diagramKind": "rising-spark",
+            "shortLabelEn": "Pop into awareness",
+            "enCue": "A memory or example surfaces spontaneously",
+            "microContrastEn": "Effortless arrival — unlike active 'come up with'."
+          },
+          {
+            "phraseId": "have-sth-in-mind",
+            "diagramKind": "spotlight-frame",
+            "shortLabelEn": "Holding quiet pick",
+            "enCue": "Already picturing a specific option inside your head",
+            "microContrastEn": "Already inside your mind before speaking it."
+          },
+          {
+            "phraseId": "make-a-decision",
+            "diagramKind": "converging-lock",
+            "shortLabelEn": "Forge clear choice",
+            "enCue": "Actively choose one course of action over others",
+            "microContrastEn": "Always MAKE (never 'do') a decision."
+          },
+          {
+            "phraseId": "go-with-option",
+            "diagramKind": "lift-from-cluster",
+            "shortLabelEn": "Pick & move with",
+            "enCue": "Select one menu item or proposal to proceed with",
+            "microContrastEn": "Natural everyday choice when ordering or deciding."
+          },
+          {
+            "phraseId": "come-to-a-decision",
+            "diagramKind": "magnet-bond-two",
+            "shortLabelEn": "Reach group accord",
+            "enCue": "Arrive at shared agreement after long discussion",
+            "microContrastEn": "Highlights the journey arriving at consensus."
+          }
+        ]
+      },
+      {
+        "id": "fb-uncertainty-weighing",
+        "title": "Weighing & Double-Checking",
+        "subtitleEn": "Guessing, split feelings, weighing factors, and verifying certainty",
+        "subtitleVi": "Đoán chừng, cảm xúc lẫn lộn, cân nhắc yếu tố và kiểm tra chắc ăn",
+        "leftAnchorEn": "Uncertain Guess",
+        "rightAnchorEn": "Verified Sure",
+        "items": [
+          {
+            "phraseId": "take-a-guess",
+            "diagramKind": "crossroads-compass",
+            "shortLabelEn": "Quick estimate",
+            "enCue": "Offer an educated guess when you aren't 100% sure",
+            "microContrastEn": "Softer, conversational way to speculate."
+          },
+          {
+            "phraseId": "have-mixed-feelings",
+            "diagramKind": "split-scales-tilt",
+            "shortLabelEn": "Pulled two ways",
+            "enCue": "Part excited and part worried at the exact same time",
+            "microContrastEn": "Both positive and negative emotions live inside."
+          },
+          {
+            "phraseId": "take-into-account",
+            "diagramKind": "capture-pins",
+            "shortLabelEn": "Factor into math",
+            "enCue": "Include an important variable before deciding",
+            "microContrastEn": "Pulls an external fact INTO your evaluation."
+          },
+          {
+            "phraseId": "take-into-consideration",
+            "diagramKind": "focused-lens",
+            "shortLabelEn": "Polite serious weigh",
+            "enCue": "Politely promise to weigh someone's feedback",
+            "microContrastEn": "Slightly more formal than 'take into account'."
+          },
+          {
+            "phraseId": "make-sure",
+            "diagramKind": "locked-vault-dot",
+            "shortLabelEn": "Lock 100% certain",
+            "enCue": "Double-check so nothing slips through the cracks",
+            "microContrastEn": "Active verification that guarantees certainty."
+          }
+        ]
+      },
+      {
+        "id": "fb-shopping-value",
+        "title": "Shopping, Finds & Utility",
+        "subtitleEn": "New launches, lucky discoveries, handy tools, and checkout",
+        "subtitleVi": "Ra mắt sản phẩm, bắt gặp tình cờ, hữu ích và chốt mua",
+        "leftAnchorEn": "Launch & Spot",
+        "rightAnchorEn": "Buy & Earn",
+        "items": [
+          {
+            "phraseId": "come-out",
+            "diagramKind": "twist-reveal-flip",
+            "shortLabelEn": "Step into public",
+            "enCue": "A new movie, book, or phone model launches",
+            "microContrastEn": "Emerges OUT into public view."
+          },
+          {
+            "phraseId": "come-across",
+            "diagramKind": "search-radar-sweep",
+            "shortLabelEn": "Stumble upon find",
+            "enCue": "Discover a great shop or article by pure chance",
+            "microContrastEn": "Unplanned encounter — not actively hunting."
+          },
+          {
+            "phraseId": "come-in-handy",
+            "diagramKind": "snap-pieces-together",
+            "shortLabelEn": "Turn out useful",
+            "enCue": "An extra tool proves unexpectedly helpful later",
+            "microContrastEn": "Value arrives right when you need it."
+          },
+          {
+            "phraseId": "do-you-take",
+            "diagramKind": "lend-helping-arc",
+            "shortLabelEn": "Accept payment?",
+            "enCue": "Ask a shop if they accept cards or Apple Pay",
+            "microContrastEn": "Native checkout question — never 'receive card?'."
+          },
+          {
+            "phraseId": "ill-take-it",
+            "diagramKind": "swoop-grab-go",
+            "shortLabelEn": "Grab & buy now",
+            "enCue": "Decide on the spot to purchase the item",
+            "microContrastEn": "More natural at a store than 'I will buy it'."
+          },
+          {
+            "phraseId": "make-a-living",
+            "diagramKind": "ascending-steps",
+            "shortLabelEn": "Build livelihood",
+            "enCue": "Earn steady income doing work to support life",
+            "microContrastEn": "Frames earning money as sustaining your life."
+          }
+        ]
+      },
+      {
+        "id": "fb-impact-attitude",
+        "title": "Value, Impact & Mindset",
+        "subtitleEn": "Taking things for granted vs squeezing full value and creating impact",
+        "subtitleVi": "Coi nhẹ / bịa chuyện vs tận dụng tối đa và tạo sức ảnh hưởng lớn",
+        "leftAnchorEn": "Undervalue",
+        "rightAnchorEn": "High Impact",
+        "items": [
+          {
+            "phraseId": "take-for-granted",
+            "diagramKind": "blank-fog",
+            "shortLabelEn": "Overlook value",
+            "enCue": "Stop appreciating good people because they're always there",
+            "microContrastEn": "Treats a gift as automatic background."
+          },
+          {
+            "phraseId": "make-sth-up",
+            "diagramKind": "deflect-shield",
+            "shortLabelEn": "Invent fiction",
+            "enCue": "Fabricate a story or excuse from pure imagination",
+            "microContrastEn": "Unlike 'make up with' (reconcile) or 'make up for'."
+          },
+          {
+            "phraseId": "take-advantage-of",
+            "diagramKind": "swoop-grab-go",
+            "shortLabelEn": "Seize open benefit",
+            "enCue": "Smartly use a rare deal, chance, or sunny day",
+            "microContrastEn": "Positive for deals; negative when exploiting people."
+          },
+          {
+            "phraseId": "make-the-most-of",
+            "diagramKind": "ripple-impact-rings",
+            "shortLabelEn": "Squeeze 100% joy",
+            "enCue": "Enjoy every last drop of limited vacation time",
+            "microContrastEn": "Active energy maximizing what you have."
+          },
+          {
+            "phraseId": "make-a-difference",
+            "diagramKind": "rising-spark",
+            "shortLabelEn": "Shift the needle",
+            "enCue": "Small consistent action noticeably improves results",
+            "microContrastEn": "Creates real positive change from zero."
+          },
+          {
+            "phraseId": "have-a-big-impact",
+            "diagramKind": "ripple-impact-rings",
+            "shortLabelEn": "Deep ripple wave",
+            "enCue": "Carries lasting profound effect on someone's life",
+            "microContrastEn": "Describes the wide shockwave of an influence."
+          }
+        ]
+      },
+      {
+        "id": "fb-responsibility-ownership",
+        "title": "Ownership, Care & Backing",
+        "subtitleEn": "Picking up duties, stepping in, caring, and delivering in crunch time",
+        "subtitleVi": "Nhận việc, tiếp quản, lo chu toàn, đứng ra gánh và chống lưng",
+        "leftAnchorEn": "Step Up",
+        "rightAnchorEn": "Deliver & Protect",
+        "items": [
+          {
+            "phraseId": "take-on",
+            "diagramKind": "uphill-push",
+            "shortLabelEn": "Lift extra load",
+            "enCue": "Agree to accept a big new project or challenge",
+            "microContrastEn": "Adds weight ONTO your own shoulders."
+          },
+          {
+            "phraseId": "take-over",
+            "diagramKind": "delegated-gear",
+            "shortLabelEn": "Switch into driver",
+            "enCue": "Step in to control driving or lead a task next",
+            "microContrastEn": "Smooth handoff of control from another person."
+          },
+          {
+            "phraseId": "take-care-of",
+            "diagramKind": "watchful-eye-arc",
+            "shortLabelEn": "Handle & protect",
+            "enCue": "Look after a pet or handle every detail smoothly",
+            "microContrastEn": "Covers both nurturing people and handling logistics."
+          },
+          {
+            "phraseId": "take-responsibility",
+            "diagramKind": "locked-vault-dot",
+            "shortLabelEn": "Own the outcome",
+            "enCue": "Stand up honestly and own what went wrong",
+            "microContrastEn": "Opposite of 'make an excuse'."
+          },
+          {
+            "phraseId": "come-through",
+            "diagramKind": "break-into-light",
+            "shortLabelEn": "Deliver clutch win",
+            "enCue": "Pull off a crucial promise right when people count on you",
+            "microContrastEn": "Arrives reliably through pressure at crunch time."
+          },
+          {
+            "phraseId": "have-sbs-back",
+            "diagramKind": "lend-helping-arc",
+            "shortLabelEn": "Shield from behind",
+            "enCue": "Stand loyally behind a friend whenever trouble hits",
+            "microContrastEn": "Warm unwavering support already in place."
+          }
+        ]
+      },
+      {
+        "id": "fb-trust-integrity",
+        "title": "Trust, Links & Reconciliation",
+        "subtitleEn": "Breaking promises vs trusting words, relevance, and making peace",
+        "subtitleVi": "Nuốt lời vs tin lời, mức độ liên quan và làm lành sau rạn nứt",
+        "leftAnchorEn": "Break / Unrelated",
+        "rightAnchorEn": "Trust & Mend",
+        "items": [
+          {
+            "phraseId": "go-back-on",
+            "diagramKind": "release-drop-flag",
+            "shortLabelEn": "Reverse broken vow",
+            "enCue": "Break a promise or pull back your earlier word",
+            "microContrastEn": "Walks BACK away from a commitment made."
+          },
+          {
+            "phraseId": "have-nothing-to-do-with",
+            "diagramKind": "deflect-shield",
+            "shortLabelEn": "Zero connection",
+            "enCue": "Completely unrelated — zero overlap between two things",
+            "microContrastEn": "Hard boundary separating two separate matters."
+          },
+          {
+            "phraseId": "have-something-to-do-with",
+            "diagramKind": "magnet-bond-two",
+            "shortLabelEn": "Hidden link tied",
+            "enCue": "Suspect a real connection links two events",
+            "microContrastEn": "Suggests an invisible thread connects them."
+          },
+          {
+            "phraseId": "take-your-word-for-it",
+            "diagramKind": "lend-helping-arc",
+            "shortLabelEn": "Accept on trust",
+            "enCue": "Believe someone directly without demanding proof",
+            "microContrastEn": "Takes their spoken promise at full value."
+          },
+          {
+            "phraseId": "make-up-with",
+            "diagramKind": "bridge-to-person",
+            "shortLabelEn": "Mend broken bond",
+            "enCue": "Forgive each other and become warm friends again",
+            "microContrastEn": "Mutual peace WITH someone after an argument."
+          }
+        ]
+      },
+      {
+        "id": "fb-clarity-argument",
+        "title": "Framing & Crystal Clarity",
+        "subtitleEn": "Setting the topic, offering ideas, clarifying, and boiling to the core",
+        "subtitleVi": "Mở khung chủ đề, góp ý, làm rõ ràng, hợp lý và quy về cốt lõi",
+        "leftAnchorEn": "Frame Topic",
+        "rightAnchorEn": "Core Truth",
+        "items": [
+          {
+            "phraseId": "when-it-comes-to",
+            "diagramKind": "spotlight-frame",
+            "shortLabelEn": "Zoom onto topic",
+            "enCue": "Shift focus cleanly onto one specific subject",
+            "microContrastEn": "Trap: takes +Noun or +V-ing (not bare V)."
+          },
+          {
+            "phraseId": "come-to-think-of-it",
+            "diagramKind": "rising-spark",
+            "shortLabelEn": "Sudden recall spark",
+            "enCue": "Wait — thinking back now, I just remembered!",
+            "microContrastEn": "Natural fixed opener for a fresh realization."
+          },
+          {
+            "phraseId": "make-a-suggestion",
+            "diagramKind": "lend-helping-arc",
+            "shortLabelEn": "Offer fresh idea",
+            "enCue": "Put forward a constructive idea for the group",
+            "microContrastEn": "Always MAKE a comment or suggestion."
+          },
+          {
+            "phraseId": "make-it-clear",
+            "diagramKind": "line-scan-beam",
+            "shortLabelEn": "Remove all fog",
+            "enCue": "State expectations plainly with zero ambiguity",
+            "microContrastEn": "Actively wipes away guesswork."
+          },
+          {
+            "phraseId": "make-sense",
+            "diagramKind": "click-balance",
+            "shortLabelEn": "Logic clicks clean",
+            "enCue": "Everything fits together clearly and logically",
+            "microContrastEn": "When pieces click cleanly in the listener's head."
+          },
+          {
+            "phraseId": "come-down-to",
+            "diagramKind": "converging-lock",
+            "shortLabelEn": "Funnel to essence",
+            "enCue": "Strip away noise until one core reason remains",
+            "microContrastEn": "Everything narrows DOWN TO one decisive factor."
+          }
+        ]
+      },
+      {
+        "id": "fb-understanding-empathy",
+        "title": "Empathy & Avoiding Misread",
+        "subtitleEn": "Catching meaning, softening bluntness, and seeing their angle",
+        "subtitleVi": "Hiểu ý, rào trước tránh hiểu nhầm, tạo ấn tượng và đồng cảm",
+        "leftAnchorEn": "Clarify Intent",
+        "rightAnchorEn": "True Empathy",
+        "items": [
+          {
+            "phraseId": "get-it",
+            "diagramKind": "absorb-air-sparks",
+            "shortLabelEn": "Catch the signal",
+            "enCue": "Instant lightbulb click — I understand the joke or point",
+            "microContrastEn": "Crisp, natural spoken version of 'I understand'."
+          },
+          {
+            "phraseId": "dont-get-me-wrong",
+            "diagramKind": "u-turn-fork",
+            "shortLabelEn": "Prevent wrong turn",
+            "enCue": "Soften a critique so they don't misread your tone",
+            "microContrastEn": "Cushion placed right before honest feedback."
+          },
+          {
+            "phraseId": "come-across-as",
+            "diagramKind": "spotlight-frame",
+            "shortLabelEn": "Outer impression",
+            "enCue": "How your tone or vibe appears to other people",
+            "microContrastEn": "Describes the signal arriving at the listener."
+          },
+          {
+            "phraseId": "have-a-point",
+            "diagramKind": "click-balance",
+            "shortLabelEn": "Valid logic inside",
+            "enCue": "Acknowledge the other person's argument is fair",
+            "microContrastEn": "Concedes merit without losing grace."
+          },
+          {
+            "phraseId": "see-where-youre-coming-from",
+            "diagramKind": "watchful-eye-arc",
+            "shortLabelEn": "Trace their angle",
+            "enCue": "Show you genuinely understand their perspective",
+            "microContrastEn": "Warm empathy even if you still disagree."
+          },
+          {
+            "phraseId": "dont-take-it-personally",
+            "diagramKind": "deflect-shield",
+            "shortLabelEn": "Keep critique light",
+            "enCue": "Reassure them feedback is about work, not them",
+            "microContrastEn": "Separates objective work from personal ego."
+          }
+        ]
+      },
+      {
+        "id": "fb-emotion-overload",
+        "title": "Sparks, Friction & Boiling Over",
+        "subtitleEn": "From small irritation and taking offense to blanking out or snapping",
+        "subtitleVi": "Từ chớm bực, phật lòng, làm quá đến trống rỗng, bùng nổ và hết chịu nổi",
+        "leftAnchorEn": "Sparked",
+        "rightAnchorEn": "At the Limit",
+        "items": [
+          {
+            "phraseId": "get-annoyed",
+            "diagramKind": "burst-spike-wave",
+            "shortLabelEn": "Emotion shift spike",
+            "enCue": "Mood flips into feeling irritated or excited",
+            "microContrastEn": "GET captures the moment the emotion kicks in."
+          },
+          {
+            "phraseId": "take-offense",
+            "diagramKind": "sudden-spike",
+            "shortLabelEn": "Absorb sting",
+            "enCue": "Feel hurt or insulted by someone's remark",
+            "microContrastEn": "Pulls a remark inward as a personal slight."
+          },
+          {
+            "phraseId": "make-a-big-deal",
+            "diagramKind": "dial-boost-up",
+            "shortLabelEn": "Inflate tiny issue",
+            "enCue": "Blow a small slip way out of proportion",
+            "microContrastEn": "Active exaggeration turning molehills into mountains."
+          },
+          {
+            "phraseId": "go-blank",
+            "diagramKind": "switch-flip-off",
+            "shortLabelEn": "Screen drops blank",
+            "enCue": "Mind suddenly empties mid-sentence under pressure",
+            "microContrastEn": "Abrupt drop into empty silence."
+          },
+          {
+            "phraseId": "go-crazy",
+            "diagramKind": "burst-spike-wave",
+            "shortLabelEn": "Explode wild/viral",
+            "enCue": "Crowd erupts with excitement or a video goes viral",
+            "microContrastEn": "Energy shoots wildly past normal bounds."
+          },
+          {
+            "phraseId": "have-had-enough",
+            "diagramKind": "endure-heavy-waves",
+            "shortLabelEn": "Tank completely full",
+            "enCue": "Reached absolute limit of patience — done tolerating",
+            "microContrastEn": "Uses present perfect ('have had') for full saturation."
+          }
+        ]
+      },
+      {
+        "id": "fb-rest-limits",
+        "title": "Depletion, Endurance & Full Rest",
+        "subtitleEn": "Feeling worn down, doing without, keeping going, or taking a full day",
+        "subtitleVi": "Mệt dần, nhịn thiếu, kéo dài và xin nghỉ hẳn một ngày hồi sức",
+        "leftAnchorEn": "Wearing Down",
+        "rightAnchorEn": "Full Day Off",
+        "items": [
+          {
+            "phraseId": "get-tired-sick-worse",
+            "diagramKind": "dipping-wave",
+            "shortLabelEn": "Slide downward",
+            "enCue": "Energy or health shifts steadily for the worse",
+            "microContrastEn": "GET + adjective shows gradual change of state."
+          },
+          {
+            "phraseId": "go-without",
+            "diagramKind": "endure-heavy-waves",
+            "shortLabelEn": "Pass through empty",
+            "enCue": "Manage to get by lacking coffee, sleep, or Wi-Fi",
+            "microContrastEn": "Continues moving forward WITHOUT a usual comfort."
+          },
+          {
+            "phraseId": "go-on",
+            "diagramKind": "pace-sync-runners",
+            "shortLabelEn": "Keep rolling on",
+            "enCue": "Continue talking endlessly or keep a streak moving",
+            "microContrastEn": "Trap: takes +V-ing (go on talking)."
+          },
+          {
+            "phraseId": "take-a-day-off",
+            "diagramKind": "pause-bars",
+            "shortLabelEn": "Pull full rest day",
+            "enCue": "Step away from work for a complete recharge day",
+            "microContrastEn": "Bigger reset than a 10-minute 'take a break'."
+          }
+        ]
+      },
+      {
+        "id": "fb-social-connection",
+        "title": "Friendship & Chemistry",
+        "subtitleEn": "Backgrounds, making friends, shared sparks, chatting, and clicking",
+        "subtitleVi": "Xuất thân, kết bạn, điểm chung, trò chuyện, tụ tập và hợp cạ",
+        "leftAnchorEn": "First Hello",
+        "rightAnchorEn": "Great Chemistry",
+        "items": [
+          {
+            "phraseId": "come-from",
+            "diagramKind": "return-to-center",
+            "shortLabelEn": "Origin root line",
+            "enCue": "Where someone grew up or what background shaped them",
+            "microContrastEn": "Traces a person's roots forward to who they are."
+          },
+          {
+            "phraseId": "make-friends",
+            "diagramKind": "magnet-bond-two",
+            "shortLabelEn": "Forge new bond",
+            "enCue": "Build warm new friendships in a fresh city or class",
+            "microContrastEn": "Plural 'friends' even when bonding broadly."
+          },
+          {
+            "phraseId": "have-in-common",
+            "diagramKind": "snap-pieces-together",
+            "shortLabelEn": "Overlapping core",
+            "enCue": "Discover shared hobbies, taste, or values inside both",
+            "microContrastEn": "Shared overlap already existing between two people."
+          },
+          {
+            "phraseId": "have-a-chat",
+            "diagramKind": "ring-signal-wave",
+            "shortLabelEn": "Light casual talk",
+            "enCue": "Sit down for an easy, friendly catch-up conversation",
+            "microContrastEn": "Warmer and lighter than a formal meeting."
+          },
+          {
+            "phraseId": "get-together",
+            "diagramKind": "magnet-bond-two",
+            "shortLabelEn": "Gather into one",
+            "enCue": "Friends converge at one café or house to catch up",
+            "microContrastEn": "Movement pulling separate people into one group."
+          },
+          {
+            "phraseId": "get-along-with",
+            "diagramKind": "align-waves",
+            "shortLabelEn": "Smooth harmony",
+            "enCue": "Live or work comfortably with easy zero friction",
+            "microContrastEn": "Parallel synchronized waves — effortless rapport."
+          }
+        ]
+      },
+      {
+        "id": "fb-social-joy",
+        "title": "Hospitality & Warm Vibes",
+        "subtitleEn": "Welcoming inside, dropping by, relaxing, and lighting up the mood",
+        "subtitleVi": "Mời vào nhà, ghé tạt qua, thoải mái tự nhiên và tạo bầu không khí vui",
+        "leftAnchorEn": "Step Inside",
+        "rightAnchorEn": "Joyful Mood",
+        "items": [
+          {
+            "phraseId": "come-in",
+            "diagramKind": "arrow-into-home",
+            "shortLabelEn": "Step inside door",
+            "enCue": "Invite a guest across the threshold into your room",
+            "microContrastEn": "Warm 'Come on in!' welcomes toward the speaker."
+          },
+          {
+            "phraseId": "come-by",
+            "diagramKind": "orbit-back-to-corner",
+            "shortLabelEn": "Quick casual drop",
+            "enCue": "Swing past briefly for coffee or to drop something off",
+            "microContrastEn": "Shorter and more casual than 'come over'."
+          },
+          {
+            "phraseId": "make-yourself-at-home",
+            "diagramKind": "home-welcome-ring",
+            "shortLabelEn": "Relax like home",
+            "enCue": "Tell a guest to kick back and feel totally comfortable",
+            "microContrastEn": "Fixed warm host phrase — never change 'yourself'."
+          },
+          {
+            "phraseId": "make-sb-feel",
+            "diagramKind": "ripple-impact-rings",
+            "shortLabelEn": "Spark their mood",
+            "enCue": "Cause someone to feel welcome, laugh, or smile",
+            "microContrastEn": "MAKE + person + bare verb/feel + adjective."
+          },
+          {
+            "phraseId": "have-a-good-time",
+            "diagramKind": "rising-spark",
+            "shortLabelEn": "Savor fun moment",
+            "enCue": "Thoroughly enjoy a party, concert, or weekend trip",
+            "microContrastEn": "Notice article 'a': have A great time."
+          }
+        ]
+      },
+      {
+        "id": "fb-outing-greeting",
+        "title": "Outings, Check-ins & Farewells",
+        "subtitleEn": "Tagging along, activities, trips away, reaching out, and warm goodbyes",
+        "subtitleVi": "Đi cùng cho vui, hoạt động +V-ing, đi xa, liên lạc và chào tạm biệt",
+        "leftAnchorEn": "Join & Go",
+        "rightAnchorEn": "Reach & Care",
+        "items": [
+          {
+            "phraseId": "come-along",
+            "diagramKind": "pace-sync-runners",
+            "shortLabelEn": "Tag along together",
+            "enCue": "Join a friend who's already heading somewhere fun",
+            "microContrastEn": "Invites someone to move WITH your group."
+          },
+          {
+            "phraseId": "go-v-ing",
+            "diagramKind": "double-exit-home",
+            "shortLabelEn": "Head out for sport",
+            "enCue": "Go running, swimming, hiking, or shopping",
+            "microContrastEn": "Trap: GO + V-ing directly (never 'go to swim')."
+          },
+          {
+            "phraseId": "go-home-away",
+            "diagramKind": "retreat-away",
+            "shortLabelEn": "Head away / home",
+            "enCue": "Leave for home, abroad, or a weekend getaway",
+            "microContrastEn": "No 'to' before home / abroad / away."
+          },
+          {
+            "phraseId": "get-in-touch-with",
+            "diagramKind": "ring-signal-wave",
+            "shortLabelEn": "Initiate contact",
+            "enCue": "Reach out and reconnect with someone you haven't seen",
+            "microContrastEn": "Starts contact (vs 'keep in touch' to maintain it)."
+          },
+          {
+            "phraseId": "hows-it-going",
+            "diagramKind": "ping-pong-wave",
+            "shortLabelEn": "Friendly check-in",
+            "enCue": "Casual greeting asking how life or an event went",
+            "microContrastEn": "Natural everyday greeting replacing 'How are you?'."
+          },
+          {
+            "phraseId": "take-care",
+            "diagramKind": "watchful-eye-arc",
+            "shortLabelEn": "Warm farewell care",
+            "enCue": "Friendly goodbye wishing someone health and safety",
+            "microContrastEn": "Fixed farewell — never needs an object."
+          }
+        ]
+      },
+      {
+        "id": "fb-trends-momentum",
+        "title": "Trends, Thresholds & Cheers",
+        "subtitleEn": "Up/down curves, near misses, smooth runs, green lights, and toasts",
+        "subtitleVi": "Tăng/giảm, suýt chạm ngưỡng, chạy mượt, bật đèn xanh và nâng ly",
+        "leftAnchorEn": "Shift / Near",
+        "rightAnchorEn": "Smooth & Celebrate",
+        "items": [
+          {
+            "phraseId": "go-down",
+            "diagramKind": "dial-lower-down",
+            "shortLabelEn": "Curve drops down",
+            "enCue": "Prices fall nicely or a server suddenly crashes",
+            "microContrastEn": "Downward trend vector."
+          },
+          {
+            "phraseId": "go-up",
+            "diagramKind": "dial-boost-up",
+            "shortLabelEn": "Curve climbs up",
+            "enCue": "Rent, scores, or temperatures rise steadily",
+            "microContrastEn": "Upward trend vector."
+          },
+          {
+            "phraseId": "come-close",
+            "diagramKind": "finish-tape-cross",
+            "shortLabelEn": "Inches from target",
+            "enCue": "Almost won or nearly missed a flight by seconds",
+            "microContrastEn": "Trap: come close TO + V-ing."
+          },
+          {
+            "phraseId": "go-well",
+            "diagramKind": "gentle-flat-wave",
+            "shortLabelEn": "Glide smoothly",
+            "enCue": "Presentation, dinner, or trip unfolds without a hitch",
+            "microContrastEn": "Uses adverb WELL (never 'go good')."
+          },
+          {
+            "phraseId": "go-ahead",
+            "diagramKind": "launch-arrow",
+            "shortLabelEn": "Green light proceed",
+            "enCue": "Give warm permission: sure, feel free to start!",
+            "microContrastEn": "Everyday green light before someone acts."
+          },
+          {
+            "phraseId": "come-on",
+            "diagramKind": "rising-spark",
+            "shortLabelEn": "Nudge forward!",
+            "enCue": "Playful encouragement: hurry up or give it a try!",
+            "microContrastEn": "Tone shifts meaning from cheering to playful disbelief."
+          },
+          {
+            "phraseId": "make-a-toast",
+            "diagramKind": "magnet-bond-two",
+            "shortLabelEn": "Raise glasses high",
+            "enCue": "Lift drinks together to celebrate a milestone",
+            "microContrastEn": "Always MAKE a toast TO someone."
+          }
+        ]
+      }
+    ],
+    "storyboards": [
+      {
+        "id": "sb-get-traffic-rush",
+        "chainId": "chain-get-traffic-rush",
+        "moodTagEn": "Airport Dash",
+        "panels": [
+          {
+            "index": 0,
+            "imageName": "sb_get_traffic_rush_p1",
+            "enCue": "Frozen in bumper-to-bumper jam checking watch"
+          },
+          {
+            "index": 1,
+            "imageName": "sb_get_traffic_rush_p2",
+            "enCue": "Hopping onto a fast elevated express train"
+          },
+          {
+            "index": 2,
+            "imageName": "sb_get_traffic_rush_p3",
+            "enCue": "Leaping joyfully through the airport gate on time"
+          }
+        ]
+      },
+      {
+        "id": "sb-get-lost-recovery",
+        "chainId": "chain-get-lost-recovery",
+        "moodTagEn": "Happy Detour",
+        "panels": [
+          {
+            "index": 0,
+            "imageName": "sb_get_lost_recovery_p1",
+            "enCue": "Puzzled with a paper map in a twisting alley"
+          },
+          {
+            "index": 1,
+            "imageName": "sb_get_lost_recovery_p2",
+            "enCue": "Shrugging cluelessly by opposite street signs"
+          },
+          {
+            "index": 2,
+            "imageName": "sb_get_lost_recovery_p3",
+            "enCue": "Stumbling joyfully onto a hidden flower cafe"
+          }
+        ]
+      },
+      {
+        "id": "sb-take-look-bug",
+        "chainId": "chain-take-look-bug",
+        "moodTagEn": "Quick Bike Fix",
+        "panels": [
+          {
+            "index": 0,
+            "imageName": "sb_take_look_bug_p1",
+            "enCue": "Mechanic crouching closely to inspect the wheel"
+          },
+          {
+            "index": 1,
+            "imageName": "sb_take_look_bug_p2",
+            "enCue": "Spotting the snapped brake cable with alarm"
+          },
+          {
+            "index": 2,
+            "imageName": "sb_take_look_bug_p3",
+            "enCue": "Fixing the brake right away with a wrench"
+          }
+        ]
+      },
+      {
+        "id": "sb-take-responsibility-trust",
+        "chainId": "chain-take-responsibility-trust",
+        "moodTagEn": "Cake Rescue",
+        "panels": [
+          {
+            "index": 0,
+            "imageName": "sb_take_responsibility_trust_p1",
+            "enCue": "Owning up honestly beside an empty cake stand"
+          },
+          {
+            "index": 1,
+            "imageName": "sb_take_responsibility_trust_p2",
+            "enCue": "Sprinting back from the bakery with a fresh box"
+          },
+          {
+            "index": 2,
+            "imageName": "sb_take_responsibility_trust_p3",
+            "enCue": "Arriving heroically with the cake just in time"
+          }
+        ]
+      },
+      {
+        "id": "sb-make-mess-clean",
+        "chainId": "chain-make-mess-clean",
+        "moodTagEn": "Kitchen Reset",
+        "panels": [
+          {
+            "index": 0,
+            "imageName": "sb_make_mess_clean_p1",
+            "enCue": "Shocked by flour clouds and stacked kitchen chaos"
+          },
+          {
+            "index": 1,
+            "imageName": "sb_make_mess_clean_p2",
+            "enCue": "Sweeping up and clearing away empty boxes"
+          },
+          {
+            "index": 2,
+            "imageName": "sb_make_mess_clean_p3",
+            "enCue": "Walking out proudly carrying tied trash bags"
+          }
+        ]
+      },
+      {
+        "id": "sb-make-decision-risk",
+        "chainId": "chain-make-decision-risk",
+        "moodTagEn": "Dream Cafe Leap",
+        "panels": [
+          {
+            "index": 0,
+            "imageName": "sb_make_decision_risk_p1",
+            "enCue": "Firmly pointing down the sunlit path at a crossroads"
+          },
+          {
+            "index": 1,
+            "imageName": "sb_make_decision_risk_p2",
+            "enCue": "Leaping boldly across the sparkling chasm"
+          },
+          {
+            "index": 2,
+            "imageName": "sb_make_decision_risk_p3",
+            "enCue": "Pouring latte art in her brand-new dream cafe"
+          }
+        ]
+      },
+      {
+        "id": "sb-have-chat-clear",
+        "chainId": "chain-have-chat-clear",
+        "moodTagEn": "Smooth Party Plan",
+        "panels": [
+          {
+            "index": 0,
+            "imageName": "sb_have_chat_clear_p1",
+            "enCue": "Three friends huddling over warm mugs to talk"
+          },
+          {
+            "index": 1,
+            "imageName": "sb_have_chat_clear_p2",
+            "enCue": "Pointing at a crystal-clear icon checklist"
+          },
+          {
+            "index": 2,
+            "imageName": "sb_have_chat_clear_p3",
+            "enCue": "Clinking glasses at an effortless joyful party"
+          }
+        ]
+      },
+      {
+        "id": "sb-have-plate-reset",
+        "chainId": "chain-have-plate-reset",
+        "moodTagEn": "Busy Week Pause",
+        "panels": [
+          {
+            "index": 0,
+            "imageName": "sb_have_plate_reset_p1",
+            "enCue": "Balancing a towering wobbling stack of tasks"
+          },
+          {
+            "index": 1,
+            "imageName": "sb_have_plate_reset_p2",
+            "enCue": "Prying packed schedule blocks open for yourself"
+          },
+          {
+            "index": 2,
+            "imageName": "sb_have_plate_reset_p3",
+            "enCue": "Leaning back peacefully for a sunny coffee pause"
+          }
+        ]
+      },
+      {
+        "id": "sb-go-price-deal",
+        "chainId": "chain-go-price-deal",
+        "moodTagEn": "Beach Getaway",
+        "panels": [
+          {
+            "index": 0,
+            "imageName": "sb_go_price_deal_p1",
+            "enCue": "Spotting a green downward price arrow on phone"
+          },
+          {
+            "index": 1,
+            "imageName": "sb_go_price_deal_p2",
+            "enCue": "Excitedly grabbing the deal with both hands"
+          },
+          {
+            "index": 2,
+            "imageName": "sb_go_price_deal_p3",
+            "enCue": "Packing bright suitcases for a sunny beach trip"
+          }
+        ]
+      },
+      {
+        "id": "sb-go-tough-support",
+        "chainId": "chain-go-tough-support",
+        "moodTagEn": "Storm to Sun",
+        "panels": [
+          {
+            "index": 0,
+            "imageName": "sb_go_tough_support_p1",
+            "enCue": "Walking alone across a bridge in heavy rain"
+          },
+          {
+            "index": 1,
+            "imageName": "sb_go_tough_support_p2",
+            "enCue": "Best friend shielding you with an umbrella behind"
+          },
+          {
+            "index": 2,
+            "imageName": "sb_go_tough_support_p3",
+            "enCue": "Stepping out of the tunnel into golden sunlight"
+          }
+        ]
+      },
+      {
+        "id": "sb-come-over-welcome",
+        "chainId": "chain-come-over-welcome",
+        "moodTagEn": "Warm Dinner Host",
+        "panels": [
+          {
+            "index": 0,
+            "imageName": "sb_come_over_welcome_p1",
+            "enCue": "Friend walking up the porch steps with a gift box"
+          },
+          {
+            "index": 1,
+            "imageName": "sb_come_over_welcome_p2",
+            "enCue": "Slipping sneakers neatly onto the wooden rack"
+          },
+          {
+            "index": 2,
+            "imageName": "sb_come_over_welcome_p3",
+            "enCue": "Lounging barefoot and relaxed on the cozy sofa"
+          }
+        ]
+      },
+      {
+        "id": "sb-come-flu-recovery",
+        "chainId": "chain-come-flu-recovery",
+        "moodTagEn": "Cold Recovery",
+        "panels": [
+          {
+            "index": 0,
+            "imageName": "sb_come_flu_recovery_p1",
+            "enCue": "Wrapped in a blanket with tea and thermometer"
+          },
+          {
+            "index": 1,
+            "imageName": "sb_come_flu_recovery_p2",
+            "enCue": "Taking a calm restful day off to recharge"
+          },
+          {
+            "index": 2,
+            "imageName": "sb_come_flu_recovery_p3",
+            "enCue": "Stretching arms wide with fresh healthy energy"
+          }
+        ]
       }
     ]
   }

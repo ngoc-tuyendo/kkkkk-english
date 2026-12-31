@@ -25,9 +25,14 @@ Built around **3-layer chunking** (Fixed, Semi-fixed, and Core chunks) and **6 h
 
 ## Quick Start
 
-### Run on macOS
+### Run on macOS (Debug — fast, does not overwrite installed app)
 ```bash
-./scripts/run_mac.sh
+./scripts/build_mac_app.sh --debug --open
+```
+
+### Install on macOS (Release — single app in `/Applications/Speaking.app`)
+```bash
+./scripts/build_mac_app.sh --install --open
 ```
 
 ### Open in Xcode (iOS / macOS)

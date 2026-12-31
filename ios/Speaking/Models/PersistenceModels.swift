@@ -12,6 +12,7 @@ public struct ContentPackDocument: Codable, Identifiable, Hashable, Sendable {
     public let chains: [StoryChain]
     public let axes: [NuanceAxis]?
     public let academic: AcademicPack?
+    public let visuals: VisualAtlasPack?
 
     public var id: String { packId }
 
@@ -24,7 +25,8 @@ public struct ContentPackDocument: Codable, Identifiable, Hashable, Sendable {
         lanes: [SpectrumLane],
         chains: [StoryChain],
         axes: [NuanceAxis]? = nil,
-        academic: AcademicPack? = nil
+        academic: AcademicPack? = nil,
+        visuals: VisualAtlasPack? = nil
     ) {
         self.schemaVersion = schemaVersion
         self.packId = packId
@@ -35,6 +37,7 @@ public struct ContentPackDocument: Codable, Identifiable, Hashable, Sendable {
         self.chains = chains
         self.axes = axes
         self.academic = academic
+        self.visuals = visuals
     }
 }
 
@@ -43,6 +46,7 @@ public struct AppSettings: Codable, Hashable, Sendable {
     public var preferredVoiceId: String?
     public var themeMode: ThemeMode
     public var defaultTierFilter: Int?
+    public var atlasThinkInEnglish: Bool
 
     public static let supportedRates: [Double] = [0.8, 1.0, 1.15]
 
@@ -50,12 +54,33 @@ public struct AppSettings: Codable, Hashable, Sendable {
         ttsRate: Double = 1.0,
         preferredVoiceId: String? = nil,
         themeMode: ThemeMode = .system,
-        defaultTierFilter: Int? = nil
+        defaultTierFilter: Int? = nil,
+        atlasThinkInEnglish: Bool = true
     ) {
         self.ttsRate = Self.sanitizedRate(ttsRate)
         self.preferredVoiceId = preferredVoiceId
         self.themeMode = themeMode
         self.defaultTierFilter = (defaultTierFilter == 1 || defaultTierFilter == 2) ? defaultTierFilter : nil
+        self.atlasThinkInEnglish = atlasThinkInEnglish
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case ttsRate
+        case preferredVoiceId
+        case themeMode
+        case defaultTierFilter
+        case atlasThinkInEnglish
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let rawRate = try container.decodeIfPresent(Double.self, forKey: .ttsRate) ?? 1.0
+        self.ttsRate = Self.sanitizedRate(rawRate)
+        self.preferredVoiceId = try container.decodeIfPresent(String.self, forKey: .preferredVoiceId)
+        self.themeMode = try container.decodeIfPresent(ThemeMode.self, forKey: .themeMode) ?? .system
+        let rawTier = try container.decodeIfPresent(Int.self, forKey: .defaultTierFilter)
+        self.defaultTierFilter = (rawTier == 1 || rawTier == 2) ? rawTier : nil
+        self.atlasThinkInEnglish = try container.decodeIfPresent(Bool.self, forKey: .atlasThinkInEnglish) ?? true
     }
 
     public static func sanitizedRate(_ rate: Double) -> Double {
@@ -90,6 +115,7 @@ public struct UserProfile: Codable, Hashable, Sendable {
 public struct PersistedUserState: Codable, Hashable, Sendable {
     public var schemaVersion: Int
     public var masteredIds: [String]
+    public var studioMasteredIds: [String]?
     public var academicMasteredIds: [String]?
     public var academicNeedsPracticeIds: [String]?
     public var pinnedAcademicCombos: [PinnedAcademicCombo]?
@@ -98,6 +124,7 @@ public struct PersistedUserState: Codable, Hashable, Sendable {
     public init(
         schemaVersion: Int = 1,
         masteredIds: [String] = [],
+        studioMasteredIds: [String]? = nil,
         academicMasteredIds: [String]? = nil,
         academicNeedsPracticeIds: [String]? = nil,
         pinnedAcademicCombos: [PinnedAcademicCombo]? = nil,
@@ -105,6 +132,7 @@ public struct PersistedUserState: Codable, Hashable, Sendable {
     ) {
         self.schemaVersion = schemaVersion
         self.masteredIds = masteredIds
+        self.studioMasteredIds = studioMasteredIds
         self.academicMasteredIds = academicMasteredIds
         self.academicNeedsPracticeIds = academicNeedsPracticeIds
         self.pinnedAcademicCombos = pinnedAcademicCombos
@@ -116,6 +144,7 @@ public struct UserBackupDocument: Codable, Sendable {
     public let schemaVersion: Int
     public let exportedAt: Date
     public let masteredIds: [String]
+    public let studioMasteredIds: [String]?
     public let settings: AppSettings
     public let importedPacks: [ContentPackDocument]
     public let profile: UserProfile?
@@ -129,6 +158,7 @@ public struct UserBackupDocument: Codable, Sendable {
         schemaVersion: Int = 1,
         exportedAt: Date = Date(),
         masteredIds: [String],
+        studioMasteredIds: [String]? = nil,
         settings: AppSettings,
         importedPacks: [ContentPackDocument],
         profile: UserProfile? = nil,
@@ -141,6 +171,7 @@ public struct UserBackupDocument: Codable, Sendable {
         self.schemaVersion = schemaVersion
         self.exportedAt = exportedAt
         self.masteredIds = masteredIds
+        self.studioMasteredIds = studioMasteredIds
         self.settings = settings
         self.importedPacks = importedPacks
         self.profile = profile

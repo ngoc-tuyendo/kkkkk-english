@@ -652,6 +652,94 @@ def validate_content_pack(
                 "academicPresets": len(preset_ids),
             }
 
+    # Visual Atlas Pack validation (optional extension field)
+    visuals = data.get("visuals")
+    visual_stats: dict[str, int] = {}
+    if visuals is not None:
+        if not isinstance(visuals, dict):
+            errors.append("[Rule 7] visuals must be an object when provided")
+        else:
+            vp_list = visuals.get("verbPhysics", [])
+            sc_list = visuals.get("scenes", [])
+            fb_list = visuals.get("forceBoards", [])
+            sb_list = visuals.get("storyboards", [])
+
+            seen_vp_verbs: set[str] = set()
+            for vp in vp_list:
+                v = vp.get("verb", "")
+                if v in seen_vp_verbs:
+                    errors.append(f"[Rule 2] Duplicate verbPhysics verb: {v}")
+                seen_vp_verbs.add(v)
+                for pid in vp.get("featuredPhraseIds", []):
+                    if pid not in phrase_map:
+                        errors.append(f"[Rule 5] verbPhysics '{v}' references missing phrase '{pid}'")
+
+            seen_scene_ids: set[str] = set()
+            hotspot_total = 0
+            for sc in sc_list:
+                sid = sc.get("id", "")
+                if not isinstance(sid, str) or not KEBAB_RE.match(sid):
+                    errors.append(f"[Rule 2] Invalid scene id: {sid!r}")
+                elif sid in seen_scene_ids:
+                    errors.append(f"[Rule 2] Duplicate scene id: {sid}")
+                seen_scene_ids.add(sid)
+                hs_ids: set[str] = set()
+                for hs in sc.get("hotspots", []):
+                    hid = hs.get("id", "")
+                    if hid in hs_ids:
+                        errors.append(f"[Rule 2] Scene '{sid}' duplicate hotspot id '{hid}'")
+                    hs_ids.add(hid)
+                    pid = hs.get("phraseId", "")
+                    if pid not in phrase_map:
+                        errors.append(f"[Rule 5] Scene '{sid}' hotspot '{hid}' references missing phrase '{pid}'")
+                    x = hs.get("x", -1)
+                    y = hs.get("y", -1)
+                    if not (0.03 <= x <= 0.97 and 0.03 <= y <= 0.97):
+                        errors.append(f"[Rule 7] Scene '{sid}' hotspot '{hid}' coords ({x}, {y}) out of range")
+                    hotspot_total += 1
+
+            seen_fb_ids: set[str] = set()
+            fb_item_total = 0
+            for fb in fb_list:
+                bid = fb.get("id", "")
+                if not isinstance(bid, str) or not KEBAB_RE.match(bid):
+                    errors.append(f"[Rule 2] Invalid forceBoard id: {bid!r}")
+                elif bid in seen_fb_ids:
+                    errors.append(f"[Rule 2] Duplicate forceBoard id: {bid}")
+                seen_fb_ids.add(bid)
+                seen_item_ids: set[str] = set()
+                for item in fb.get("items", []):
+                    pid = item.get("phraseId", "")
+                    if pid in seen_item_ids:
+                        errors.append(f"[Rule 2] ForceBoard '{bid}' duplicate phraseId '{pid}'")
+                    seen_item_ids.add(pid)
+                    if pid not in phrase_map:
+                        errors.append(f"[Rule 5] ForceBoard '{bid}' references missing phrase '{pid}'")
+                    fb_item_total += 1
+
+            seen_sb_ids: set[str] = set()
+            for sb in sb_list:
+                sbid = sb.get("id", "")
+                if not isinstance(sbid, str) or not KEBAB_RE.match(sbid):
+                    errors.append(f"[Rule 2] Invalid storyboard id: {sbid!r}")
+                elif sbid in seen_sb_ids:
+                    errors.append(f"[Rule 2] Duplicate storyboard id: {sbid}")
+                seen_sb_ids.add(sbid)
+                cid = sb.get("chainId", "")
+                if cid not in chain_ids:
+                    errors.append(f"[Rule 5] Storyboard '{sbid}' references missing chain '{cid}'")
+                if len(sb.get("panels", [])) != 3:
+                    errors.append(f"[Rule 6] Storyboard '{sbid}' must have exactly 3 panels")
+
+            visual_stats = {
+                "visualVerbPhysics": len(seen_vp_verbs),
+                "visualScenes": len(seen_scene_ids),
+                "visualHotspots": hotspot_total,
+                "visualForceBoards": len(seen_fb_ids),
+                "visualForceItems": fb_item_total,
+                "visualStoryboards": len(seen_sb_ids),
+            }
+
     stats = {
         "phrases": len(phrase_map),
         "verbs": dict(sorted(verb_counts.items())),
@@ -669,6 +757,7 @@ def validate_content_pack(
         "axes": len(axis_ids),
         "axisStops": axis_stop_total,
         **academic_stats,
+        **visual_stats,
     }
     return errors, warnings, stats
 

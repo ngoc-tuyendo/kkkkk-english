@@ -213,20 +213,86 @@ public struct SettingsModalView: View {
                     }
                 }
 
+                // Atlas Mode (Think in English)
+                sectionCard(title: "ATLAS") {
+                    HStack(spacing: 12) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack(spacing: 5) {
+                                Image(systemName: repository.settings.atlasThinkInEnglish ? "brain.head.profile.fill" : "globe")
+                                    .font(.system(size: 12, weight: .bold))
+                                    .foregroundStyle(
+                                        repository.settings.atlasThinkInEnglish
+                                            ? DomainPalette.emerald.solid
+                                            : AppTheme.textMuted
+                                    )
+                                Text("Think EN")
+                                    .font(AppTheme.FontStyle.bodyMedium)
+                                    .foregroundStyle(AppTheme.textPrimary)
+                            }
+                            Text(repository.settings.atlasThinkInEnglish
+                                ? "Visuals & English cues only (hide Vietnamese by default)"
+                                : "Show Vietnamese hints alongside visuals")
+                                .font(AppTheme.FontStyle.caption)
+                                .foregroundStyle(AppTheme.textMuted)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+
+                        Toggle(
+                            "Think EN",
+                            isOn: Binding(
+                                get: { repository.settings.atlasThinkInEnglish },
+                                set: { newValue in
+                                    withAnimation(AppTheme.Motion.quick) {
+                                        repository.updateSettings {
+                                            $0.atlasThinkInEnglish = newValue
+                                        }
+                                    }
+                                    toast.show(
+                                        newValue
+                                            ? "Think EN ON — visuals & English cues only"
+                                            : "Bilingual hints ON"
+                                    )
+                                }
+                            )
+                        )
+                        .labelsHidden()
+                        .toggleStyle(.switch)
+                        .tint(DomainPalette.emerald.solid)
+                    }
+                }
+
                 // Study Defaults
                 sectionCard(title: "DEFAULT FILTER") {
-                    SegmentedPillControl(
-                        selection: Binding<Int>(
-                            get: { repository.settings.defaultTierFilter ?? 0 },
-                            set: { val in
-                                repository.updateSettings { $0.defaultTierFilter = val == 0 ? nil : val }
-                            }
-                        ),
-                        options: [
-                            SegmentedPillOption(value: 0, title: "All Chunks"),
-                            SegmentedPillOption(value: 1, title: "80/20 Only")
-                        ]
-                    )
+                    VStack(alignment: .leading, spacing: 8) {
+                        SegmentedPillControl(
+                            selection: Binding<Int>(
+                                get: { repository.settings.defaultTierFilter ?? 0 },
+                                set: { val in
+                                    let newTier = val == 0 ? nil : val
+                                    repository.updateSettings { $0.defaultTierFilter = newTier }
+                                    toast.show(
+                                        newTier == 1
+                                            ? "80/20 Only ON — Atlas, Spectrum & Studio"
+                                            : "All Chunks ON — showing Tier 1 & Tier 2"
+                                    )
+                                }
+                            ),
+                            options: [
+                                SegmentedPillOption(value: 0, title: "All Chunks"),
+                                SegmentedPillOption(value: 1, title: "80/20 Only")
+                            ]
+                        )
+
+                        Text(
+                            repository.settings.defaultTierFilter == 1
+                                ? "Focusing on high-frequency 80/20 Tier 1 chunks across Atlas, Spectrum & Studio."
+                                : "Showing all Tier 1 & Tier 2 chunks across Atlas, Spectrum & Studio."
+                        )
+                        .font(AppTheme.FontStyle.caption)
+                        .foregroundStyle(AppTheme.textMuted)
+                        .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
 
                 // In-Modal Sub-View Navigation Row -> Data & Backup

@@ -24,9 +24,11 @@ public struct NuanceStopInspectorView: View {
     public let stop: NuanceAxisStop
     public let phrase: PhraseItem
     public let dataset: MergedDataset
+    public let isMastered: Bool
     public let ttsRate: Double
     public let preferredVoiceId: String?
     public let paletteResolver: (VerbID) -> DomainPalette
+    public let onToggleMastered: () -> Void
     public let onSelectNeighbor: (String) -> Void
     public let onClose: () -> Void
     public let onIdealHeightChange: ((CGFloat) -> Void)?
@@ -41,9 +43,11 @@ public struct NuanceStopInspectorView: View {
         stop: NuanceAxisStop,
         phrase: PhraseItem,
         dataset: MergedDataset,
+        isMastered: Bool = false,
         ttsRate: Double,
         preferredVoiceId: String?,
         paletteResolver: @escaping (VerbID) -> DomainPalette,
+        onToggleMastered: @escaping () -> Void = {},
         onSelectNeighbor: @escaping (String) -> Void,
         onClose: @escaping () -> Void,
         onIdealHeightChange: ((CGFloat) -> Void)? = nil
@@ -53,9 +57,11 @@ public struct NuanceStopInspectorView: View {
         self.stop = stop
         self.phrase = phrase
         self.dataset = dataset
+        self.isMastered = isMastered
         self.ttsRate = ttsRate
         self.preferredVoiceId = preferredVoiceId
         self.paletteResolver = paletteResolver
+        self.onToggleMastered = onToggleMastered
         self.onSelectNeighbor = onSelectNeighbor
         self.onClose = onClose
         self.onIdealHeightChange = onIdealHeightChange
@@ -127,6 +133,12 @@ public struct NuanceStopInspectorView: View {
                 }
                 .disabled(nextStop == nil)
                 .opacity(nextStop == nil ? 0.4 : 1.0)
+
+                MasteredToggleButton(
+                    isMastered: isMastered,
+                    size: 32,
+                    action: onToggleMastered
+                )
 
                 IconActionButton(
                     systemName: "xmark",
